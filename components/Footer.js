@@ -24,9 +24,9 @@ function SocialIcon({ type }) {
   return <svg {...common}><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 123.8 90.7 226.4 209.3 245V327.7h-63V256h63v-54.6c0-62.2 37-96.5 93.7-96.5 27.1 0 55.5 4.8 55.5 4.8v61h-31.3c-30.8 0-40.4 19.1-40.4 38.7V256h68.8l-11 71.7h-57.8V501C421.3 482.4 512 379.8 512 256z" /></svg>;
 }
 
-function ContactLink({ href, children, type = 'phone' }) {
+function ContactLink({ href, children, type = 'phone', external = false }) {
   const style = type === 'phone' ? 'bg-emerald-500/10 text-emerald-500' : type === 'email' ? 'bg-[#8356fb]/10 text-[#8356fb]' : 'bg-[#8356fb]/10 text-[#8356fb]';
-  return <a href={href} className="group flex items-center gap-3 transition-colors duration-300 hover:text-textHeading"><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 ring-inset ring-white/5 transition duration-300 group-hover:scale-105 ${style}`}><ContactIcon type={type} /></span><span>{children}</span></a>;
+  return <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className="group flex items-center gap-3 transition-colors duration-300 hover:text-textHeading"><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 ring-inset ring-white/5 transition duration-300 group-hover:scale-105 ${style}`}><ContactIcon type={type} /></span><span>{children}</span></a>;
 }
 export default function Footer() {
   return (
@@ -55,7 +55,7 @@ export default function Footer() {
             <h2 className="mt-3 font-headingfont text-3xl font-bold tracking-tight sm:text-4xl">Zentrix Infotech</h2>
             <p className="mt-3 font-bodyfont text-base leading-7 text-[#525252] dark:text-[#adadad] lg:text-textDescription">Transforming ideas into useful digital products, memorable experiences, and sustainable growth.</p>
             <div className="mt-7 space-y-4 font-bodyfont text-sm leading-6 text-[#525252] dark:text-[#adadad] lg:text-textDescription">
-              <ContactLink type="map" href="https://maps.google.com/?q=12/11+Buddhi+Vihar+Phase+2+Moradabad+Uttar+Pradesh+244001">12/11, Buddhi Vihar Phase 2, Moradabad, Uttar Pradesh 244001</ContactLink>
+              <ContactLink type="map" external href="https://www.google.com/maps/search/?api=1&query=28.8366414%2C78.7241805">12/11, Buddhi Vihar Phase 2, Moradabad, Uttar Pradesh 244001</ContactLink>
               <span className="hidden"><ContactLink href="tel:+917248800839">+91 72488 00839</ContactLink></span>
               <span className="hidden"><ContactLink href="tel:+916397036898">+91 63970 36898</ContactLink></span>
               <span className="hidden md:contents"><ContactLink type="email" href="mailto:info@zentrixinfotech.com">info@zentrixinfotech.com</ContactLink></span>
