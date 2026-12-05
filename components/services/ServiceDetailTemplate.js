@@ -10,6 +10,10 @@ import SoftwareDevelopmentShowcase from './SoftwareDevelopmentShowcase';
 import AppDevelopmentShowcase from './AppDevelopmentShowcase';
 import ServiceExploreCarousel from './ServiceExploreCarousel';
 import MarketingOrbit from './MarketingOrbit';
+import SeoBanner from './SeoBanner';
+import AdsManagementBanner from './AdsManagementBanner';
+import SmoBanner from './SmoBanner';
+import VideoBanner from './VideoBanner';
 
 export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = true, showImpact = true, dashboard = null, marketingContent = null }) {
   const service = servicesData[serviceKey];
@@ -21,6 +25,7 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
   ).filter((s) => s.slug !== service?.slug);
 
   const isAppDev = serviceKey === 'app-development' || service?.slug === 'app-development';
+  const isFullBanner = ['digital-marketing/seo', 'digital-marketing/ads-management', 'digital-marketing/social-media-optimization'].includes(service?.slug);
   const displayPreviousWork = showPreviousWork && !isAppDev && service?.hidePreviousWork !== true;
   const displayImpact = showImpact && !isAppDev && service?.hideImpact !== true;
 
@@ -153,12 +158,12 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
             {/* Hero Banner Section */}
             <div className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
               <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x p-3 sm:p-6">
-                <div className={`border border-border bg-cardBg w-full ${serviceKey === 'digital-marketing' ? 'min-h-[420px] sm:aspect-[2/1] sm:min-h-0' : 'aspect-[21/9] sm:aspect-[2/1]'} max-h-[560px] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 overflow-hidden relative shadow-sm`}>
+                <div className={`border border-border bg-cardBg w-full ${serviceKey === 'digital-marketing' ? 'min-h-[420px] sm:aspect-[2/1] sm:min-h-0' : service.slug === 'video-shoot-editing' ? '' : service.slug === 'digital-marketing/social-media-optimization' ? 'h-[730px] sm:h-[850px] lg:h-[560px]' : isFullBanner ? 'aspect-[16/9]' : 'aspect-[21/9] sm:aspect-[2/1]'} ${isFullBanner || service.slug === 'video-shoot-editing' ? '' : 'max-h-[560px]'} rounded-xl sm:rounded-2xl p-1 sm:p-1.5 overflow-hidden relative shadow-sm`}>
                   <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
-                    {serviceKey === 'digital-marketing' ? <MarketingOrbit /> : <img
+                    {serviceKey === 'digital-marketing' ? <MarketingOrbit /> : service.slug === 'digital-marketing/seo' ? <SeoBanner /> : service.slug === 'digital-marketing/ads-management' ? <AdsManagementBanner /> : service.slug === 'digital-marketing/social-media-optimization' ? <SmoBanner /> : service.slug === 'video-shoot-editing' ? <VideoBanner /> : <img
                       alt={`${service.title} — Zentrix Infotech`}
                       src={service.image}
-                      className="object-cover w-full h-full"
+                      className={`${isFullBanner ? 'object-contain' : 'object-cover'} w-full h-full`}
                       style={{ position: 'absolute', height: '100%', width: '100%', left: '0', top: '0', right: '0', bottom: '0', color: 'transparent' }}
                     />}
                   </div>
