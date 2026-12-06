@@ -487,8 +487,8 @@ export function MobileServicesAccordion({ onItemClick }) {
                             onClick={() => onItemClick?.()}
                             className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
                               isSubActive
-                                ? 'text-navTextHover bg-navBtnsBG font-bold'
-                                : 'text-textDescription hover:text-navTextHover hover:bg-white/5'
+                                ? 'text-textHeading bg-navBtnsBG font-bold'
+                                : 'text-textHeading hover:text-navTextHover hover:bg-white/5'
                             }`}
                           >
                             {sub.name}
