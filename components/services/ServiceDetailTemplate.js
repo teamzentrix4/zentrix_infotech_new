@@ -14,6 +14,7 @@ import SeoBanner from './SeoBanner';
 import AdsManagementBanner from './AdsManagementBanner';
 import SmoBanner from './SmoBanner';
 import VideoBanner from './VideoBanner';
+import WebBanner from './WebBanner';
 
 export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = true, showImpact = true, dashboard = null, marketingContent = null }) {
   const service = servicesData[serviceKey];
@@ -25,6 +26,7 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
   ).filter((s) => s.slug !== service?.slug);
 
   const isAppDev = serviceKey === 'app-development' || service?.slug === 'app-development';
+  const isHtmlBanner = ['video-shoot-editing', 'software-development', 'web-development', 'app-development', 'mvp-development'].includes(service?.slug);
   const isFullBanner = ['digital-marketing/seo', 'digital-marketing/ads-management', 'digital-marketing/social-media-optimization'].includes(service?.slug);
   const displayPreviousWork = showPreviousWork && !isAppDev && service?.hidePreviousWork !== true;
   const displayImpact = showImpact && !isAppDev && service?.hideImpact !== true;
@@ -158,9 +160,9 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
             {/* Hero Banner Section */}
             <div className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
               <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x p-3 sm:p-6">
-                <div className={`border border-border bg-cardBg w-full ${serviceKey === 'digital-marketing' ? 'min-h-[420px] sm:aspect-[2/1] sm:min-h-0' : service.slug === 'video-shoot-editing' ? '' : service.slug === 'digital-marketing/social-media-optimization' ? 'h-[730px] sm:h-[850px] lg:h-[560px]' : isFullBanner ? 'aspect-[16/9]' : 'aspect-[21/9] sm:aspect-[2/1]'} ${isFullBanner || service.slug === 'video-shoot-editing' ? '' : 'max-h-[560px]'} rounded-xl sm:rounded-2xl p-1 sm:p-1.5 overflow-hidden relative shadow-sm`}>
+                <div className={`border border-border bg-cardBg w-full ${serviceKey === 'digital-marketing' ? 'min-h-[420px] sm:aspect-[2/1] sm:min-h-0' : isHtmlBanner ? '' : service.slug === 'digital-marketing/social-media-optimization' ? 'h-[730px] sm:h-[850px] lg:h-[560px]' : isFullBanner ? 'aspect-[16/9]' : 'aspect-[21/9] sm:aspect-[2/1]'} ${isFullBanner || isHtmlBanner ? '' : 'max-h-[560px]'} rounded-xl sm:rounded-2xl p-1 sm:p-1.5 overflow-hidden relative shadow-sm`}>
                   <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
-                    {serviceKey === 'digital-marketing' ? <MarketingOrbit /> : service.slug === 'digital-marketing/seo' ? <SeoBanner /> : service.slug === 'digital-marketing/ads-management' ? <AdsManagementBanner /> : service.slug === 'digital-marketing/social-media-optimization' ? <SmoBanner /> : service.slug === 'video-shoot-editing' ? <VideoBanner /> : <img
+                    {serviceKey === 'digital-marketing' ? <MarketingOrbit /> : service.slug === 'digital-marketing/seo' ? <SeoBanner /> : service.slug === 'digital-marketing/ads-management' ? <AdsManagementBanner /> : service.slug === 'digital-marketing/social-media-optimization' ? <SmoBanner /> : service.slug === 'video-shoot-editing' ? <VideoBanner /> : service.slug === 'software-development' ? <VideoBanner src="/software-banner-2.html" selector=".sw2" title="Software development animation" /> : service.slug === 'web-development' ? <WebBanner /> : service.slug === 'app-development' ? <VideoBanner src="/app-banner-2.html" selector=".a2" title="App development animation" /> : service.slug === 'mvp-development' ? <VideoBanner src="/mvp-banner-2.html" selector=".mx" title="MVP development animation" /> : <img
                       alt={`${service.title} — Zentrix Infotech`}
                       src={service.image}
                       className={`${isFullBanner ? 'object-contain' : 'object-cover'} w-full h-full`}

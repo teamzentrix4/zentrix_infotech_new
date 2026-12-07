@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Development Banner - Style 2</title>
+<style>
+/* ===== Software banner (style 2, bright 3D): copy from here ===== */
+.sw2 {
+  --bg: #f3f6ff; --ink: #0f172a; --muted: #5b6785; --indigo: #4f46e5; --sky: #0ea5e9; --pink: #ec4899; --green: #10b981;
+  --w: min(500px, 92vw);
+  position: relative; overflow: hidden;
+  padding: clamp(48px, 8vw, 100px) clamp(20px, 5vw, 64px);
+  background:
+    radial-gradient(560px 380px at 86% 38%, rgba(79,70,229,.2), transparent 70%),
+    radial-gradient(480px 320px at 4% 92%, rgba(14,165,233,.2), transparent 70%),
+    radial-gradient(360px 240px at 40% 0%, rgba(236,72,153,.1), transparent 70%),
+    var(--bg);
+  color: var(--ink); font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+}
+.sw2 *, .sw2 *::before, .sw2 *::after { box-sizing: border-box; }
+.sw2::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(79,70,229,.2) 1.2px, transparent 1.4px); background-size: 28px 28px;
+  -webkit-mask: radial-gradient(ellipse at 65% 45%, #000 10%, transparent 70%); mask: radial-gradient(ellipse at 65% 45%, #000 10%, transparent 70%); }
+.sw2-wrap { position: relative; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.02fr 1fr; align-items: center; gap: clamp(32px, 5vw, 64px); }
+
+/* ---- text ---- */
+.sw2 h1 { margin: 0 0 16px; font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.1; font-weight: 800; letter-spacing: -.035em; }
+.sw2 h1 span { display: inline-block; opacity: 0; transform: translateY(30px); animation: sw2-up .8s cubic-bezier(.2,.9,.2,1) forwards; animation-delay: calc(var(--k) * 90ms + 150ms); }
+.sw2 h1 .g { background: linear-gradient(100deg, #4f46e5, #0ea5e9 55%, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@keyframes sw2-up { to { opacity: 1; transform: none; } }
+.sw2 h1::after { content: ""; display: block; width: 96px; height: 4px; margin-top: 22px; border-radius: 4px; background: linear-gradient(90deg, #4f46e5, #ec4899);
+  transform: scaleX(0); transform-origin: left; animation: sw2-line .9s cubic-bezier(.2,.9,.2,1) 1.3s forwards; }
+@keyframes sw2-line { to { transform: scaleX(1); } }
+.sw2-sub { margin: 0 0 34px; max-width: 46ch; color: var(--muted); line-height: 1.7; font-size: 1.05rem; opacity: 0; animation: sw2-up .8s 1s forwards; }
+.sw2-stats { display: flex; gap: clamp(18px, 4vw, 44px); opacity: 0; animation: sw2-up .8s 1.2s forwards; }
+.sw2-stats > div { padding-left: 16px; border-left: 3px solid; border-image: linear-gradient(180deg, #4f46e5, transparent) 1; }
+.sw2-stats b { display: block; font-size: 1.9rem; font-weight: 800; letter-spacing: -.03em; }
+.sw2-stats small { color: var(--muted); font-size: .85rem; }
+
+/* ---- visual ---- */
+.sw2-visual { position: relative; width: var(--w); height: var(--w); margin: 0 auto; }
+.sw2-iso { position: absolute; left: 50%; top: 54%; width: 52%; aspect-ratio: 1; transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-42deg); animation: sw2-turn 12s ease-in-out infinite alternate; }
+@keyframes sw2-turn { to { transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-34deg); } }
+.sw2-ground { position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(rgba(79,70,229,.4), transparent 65%); transform: translateZ(-30px); }
+
+.sw2-slab { --z: calc(var(--w) * .2 * var(--l)); position: absolute; inset: 0; border-radius: 24px; transform: translateZ(var(--z));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 30%, #fff), color-mix(in srgb, var(--c) 9%, #fff));
+  border: 2px solid color-mix(in srgb, var(--c) 55%, #fff);
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--c) 45%, #1e1b4b), 22px 26px 40px rgba(30,27,75,.22);
+  animation: sw2-lift 5s ease-in-out infinite; animation-delay: calc(var(--l) * -1.2s); overflow: hidden; }
+@keyframes sw2-lift { 50% { transform: translateZ(calc(var(--z) + var(--w) * .035)); } }
+.sw2-slab::before { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgba(255,255,255,.55) 1px, transparent 1px) 0 0 / 12.5% 12.5%, linear-gradient(90deg, rgba(255,255,255,.55) 1px, transparent 1px) 0 0 / 12.5% 12.5%; }
+.sw2-slab::after { content: ""; position: absolute; inset: -20% 0; background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.75) 50%, transparent 60%);
+  background-size: 250% 100%; animation: sw2-shine 4s linear infinite; animation-delay: calc(var(--l) * .7s); }
+@keyframes sw2-shine { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+.sw2-core { position: absolute; inset: 29%; z-index: 1; display: grid; place-items: center; border-radius: 22px;
+  font: 800 clamp(1rem, 3.4vw, 1.7rem)/1 ui-monospace, Consolas, monospace; color: #fff; letter-spacing: -.04em;
+  background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #000)); box-shadow: 0 0 0 6px rgba(255,255,255,.55), 0 14px 30px color-mix(in srgb, var(--c) 55%, transparent);
+  animation: sw2-pulse 3s ease-in-out infinite; animation-delay: calc(var(--l) * -.8s); }
+@keyframes sw2-pulse { 50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(255,255,255,.35), 0 18px 40px color-mix(in srgb, var(--c) 70%, transparent); } }
+.sw2-led { position: absolute; z-index: 1; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #fff; animation: sw2-blink 1.6s steps(2) infinite; }
+.sw2-led:nth-of-type(1) { left: 9%; top: 9%; } .sw2-led:nth-of-type(2) { left: 9%; top: 19%; animation-delay: .4s; } .sw2-led:nth-of-type(3) { left: 9%; top: 29%; animation-delay: .8s; }
+
+/* light beams between layers */
+.sw2-beam { position: absolute; left: var(--x); bottom: var(--b); width: 4px; height: calc(var(--w) * .4); transform-origin: 50% 100%; transform: rotateX(-90deg);
+  background: rgba(79,70,229,.25); border-radius: 4px; overflow: hidden; }
+.sw2-beam::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, transparent, #22d3ee 50%, transparent) 0 0 / 100% 45% no-repeat;
+  animation: sw2-climb 2.2s linear infinite; animation-delay: var(--dl); }
+@keyframes sw2-climb { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
+
+/* labels + floating cards (flat, over the 3D scene) */
+.sw2-lab { position: absolute; right: -2%; z-index: 3; display: flex; align-items: center; gap: 9px; padding: 9px 14px; border-radius: 14px; font-size: .78rem; font-weight: 700; white-space: nowrap;
+  background: rgba(255,255,255,.9); border: 1px solid rgba(79,70,229,.18); box-shadow: 0 12px 30px rgba(30,27,75,.15); animation: sw2-bob 6s ease-in-out infinite; animation-delay: var(--dl); }
+.sw2-lab i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); }
+.sw2-lab small { color: var(--muted); font-weight: 600; }
+@keyframes sw2-bob { 50% { transform: translateY(-9px); } }
+.sw2-code { position: absolute; left: -5%; top: 2%; width: 38%; z-index: 3; padding: 12px 12px 14px; border-radius: 16px; background: #0f172a;
+  box-shadow: 0 22px 44px rgba(15,23,42,.35); animation: sw2-bob 7s ease-in-out infinite; }
+.sw2-code .d { display: flex; gap: 5px; margin-bottom: 10px; } .sw2-code .d i { width: 7px; height: 7px; border-radius: 50%; background: #ff5f57; }
+.sw2-code .d i:nth-child(2) { background: #febc2e; } .sw2-code .d i:nth-child(3) { background: #28c840; }
+.sw2-code u { display: block; height: 7px; margin-bottom: 8px; border-radius: 5px; background: var(--c); width: var(--wd); transform-origin: left; animation: sw2-type 5s ease-in-out infinite; animation-delay: calc(var(--n) * .35s); }
+@keyframes sw2-type { 0% { transform: scaleX(0); } 20%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.sw2-toast { position: absolute; left: -2%; bottom: 7%; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 11px 16px 11px 12px; border-radius: 16px;
+  background: #fff; font-size: .78rem; font-weight: 700; box-shadow: 0 16px 36px rgba(30,27,75,.2); animation: sw2-bob 6.5s ease-in-out infinite -2s; }
+.sw2-toast i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; font-size: .8rem; animation: sw2-ok 2.4s ease-in-out infinite; }
+@keyframes sw2-ok { 50% { box-shadow: 0 0 0 8px rgba(16,185,129,.22); } }
+.sw2-toast small { display: block; color: var(--muted); font-weight: 600; font-size: .66rem; }
+
+@media (max-width: 860px) {
+  .sw2-wrap { grid-template-columns: 1fr; text-align: center; } .sw2-sub { margin-inline: auto; } .sw2-stats { justify-content: center; }
+  .sw2-lab { right: 0; } .sw2-code { left: 0; } .sw2-toast { left: 0; } .sw2-stats > div { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw2 *, .sw2 *::before, .sw2 *::after { animation: none !important; }
+  .sw2 h1 span, .sw2-sub, .sw2-stats { opacity: 1 !important; transform: none !important; } .sw2 h1::after { transform: none; } .sw2-code u { transform: none; }
+}
+/* ===== end ===== */
+body { margin: 0; background: #f3f6ff; }
+/* Match the website theme while preserving the original banner layout. */
+.sw2 { --bg: #faf8ff; --ink: #211a31; --muted: #6f687e; --indigo: #8356fb; --sky: #a783ff; --pink: #c771d7; background: radial-gradient(560px 380px at 86% 38%, rgba(131,86,251,.18), transparent 70%), radial-gradient(480px 320px at 4% 92%, rgba(168,131,255,.13), transparent 70%), radial-gradient(360px 240px at 40% 0%, rgba(199,113,215,.08), transparent 70%), var(--bg); }
+.sw2 h1 .g { background-image: linear-gradient(100deg,#7041df,#a16aff 55%,#cf71d9); }
+.sw2 h1::after { background: linear-gradient(90deg,#8356fb,#cf71d9); }
+.sw2-stats > div { border-image: linear-gradient(180deg,#8356fb,transparent) 1; }
+html[data-theme="dark"] .sw2 { --bg: #100e19; --ink: #f7f3ff; --muted: #b8adc9; background: radial-gradient(560px 380px at 86% 38%,rgba(131,86,251,.25),transparent 70%), radial-gradient(480px 320px at 4% 92%,rgba(131,86,251,.12),transparent 70%), radial-gradient(360px 240px at 40% 0%,rgba(199,113,215,.08),transparent 70%),var(--bg); }
+html[data-theme="dark"] .sw2-lab, html[data-theme="dark"] .sw2-toast { color: #f7f3ff; background: #211a30; border-color: #534266; }
+</style>
+</head>
+<body>
+
+<section class="sw2" aria-label="Software development services">
+  <div class="sw2-wrap">
+
+    <div>
+      <h1><span style="--k:0">Software</span> <span style="--k:1">built</span> <span style="--k:2">to</span> <span class="g" style="--k:3">scale,</span> <span style="--k:4">designed</span> <span style="--k:5">to</span> <span class="g" style="--k:6">impress</span></h1>
+      <p class="sw2-sub">We design, build and launch custom web apps, mobile apps and enterprise software, with clean code, fast delivery and support that doesn't end at go-live.</p>
+      <div class="sw2-stats">
+        <div><b data-count="150" data-suffix="+">0</b><small>Projects shipped</small></div>
+        <div><b data-count="99" data-suffix=".9%">0</b><small>Uptime delivered</small></div>
+        <div><b data-count="30" data-suffix="+">0</b><small>Expert engineers</small></div>
+      </div>
+    </div>
+
+    <div class="sw2-visual" aria-hidden="true">
+      <div class="sw2-iso">
+        <div class="sw2-ground"></div>
+        <div class="sw2-beam" style="--x:8%;--b:92%;--dl:0s"></div>
+        <div class="sw2-beam" style="--x:92%;--b:92%;--dl:.7s"></div>
+        <div class="sw2-beam" style="--x:8%;--b:8%;--dl:1.4s"></div>
+        <div class="sw2-beam" style="--x:92%;--b:8%;--dl:.3s"></div>
+        <div class="sw2-slab" style="--l:0;--c:#10b981"><div class="sw2-core">DB</div></div>
+        <div class="sw2-slab" style="--l:1;--c:#7c3aed"><div class="sw2-core">API</div></div>
+        <div class="sw2-slab" style="--l:2;--c:#4f46e5"><i class="sw2-led"></i><i class="sw2-led"></i><i class="sw2-led"></i><div class="sw2-core">&lt;/&gt;</div></div>
+      </div>
+
+      <div class="sw2-code">
+        <div class="d"><i></i><i></i><i></i></div>
+        <u style="--wd:80%;--c:#c084fc;--n:0"></u><u style="--wd:60%;--c:#38bdf8;--n:1"></u><u style="--wd:90%;--c:#34d399;--n:2"></u><u style="--wd:45%;--c:#fbbf24;--n:3"></u>
+      </div>
+
+      <div class="sw2-lab" style="top:14%;--c:#4f46e5;--dl:0s"><i></i>Frontend <small>React · Next.js</small></div>
+      <div class="sw2-lab" style="top:40%;--c:#7c3aed;--dl:-2s"><i></i>Backend <small>Node · Python</small></div>
+      <div class="sw2-lab" style="top:66%;--c:#10b981;--dl:-4s"><i></i>Cloud DB <small>AWS · Postgres</small></div>
+
+      <div class="sw2-toast"><i>✓</i><span>Deployed to production<small>All tests passed</small></span></div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".sw2 [data-count]").forEach(function (el) {
+    var end = +el.dataset.count, suf = el.dataset.suffix || "", t0 = null;
+    function show(v) { el.textContent = Math.round(v) + suf; }
+    if (reduce) return show(end);
+    function tick(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 2000, 1); show(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); }
+    setTimeout(function () { requestAnimationFrame(tick); }, 900);
+  });
+})();
+</script>
+</body>
+</html>

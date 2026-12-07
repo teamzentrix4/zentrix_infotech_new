@@ -45,8 +45,11 @@ export default function ServiceExploreCarousel({ currentService }) {
             <div key={service.slug} className="min-w-0 shrink-0 grow-0 basis-[88%] pl-4 sm:basis-1/2 sm:pl-5 xl:basis-1/3">
               <Link href={`/services/${service.slug}`} className="group relative flex h-full min-h-[390px] flex-col overflow-hidden rounded-2xl border border-border bg-cardBg p-3 sm:p-4 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none transition-all duration-300 hover:-translate-y-1 hover:border-[#8356FB] hover:shadow-[0_16px_35px_rgba(131,86,251,.18)]">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border bg-background">
-                  <img src={service.image} alt={service.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                  <span className="absolute left-2.5 top-2.5 rounded-full border border-white/15 bg-black/65 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">{service.category}</span>
+                  <img src="/images/ServiceBGDark.webp" alt="" className="absolute inset-0 hidden h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 dark:block" loading="lazy" />
+                  <img src="/images/ServiceBGLight.webp" alt="" className="absolute inset-0 block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 dark:hidden" loading="lazy" />
+                  <div className="absolute inset-0 flex items-center justify-center p-4">
+                    <span className="text-center font-clashdisplay text-2xl font-semibold leading-tight text-white drop-shadow-lg transition-colors duration-200 group-hover:text-navTextHover sm:text-3xl xl:text-4xl">{service.title}</span>
+                  </div>
                 </div>
                 <div className="flex flex-1 flex-col px-1 pt-4">
                   <p className="font-bodyfont text-xs font-medium text-textDescription">{service.timeline}</p>

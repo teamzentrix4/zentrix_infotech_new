@@ -102,7 +102,7 @@ export default function ServicesPage() {
           src="/images/ServiceBGDark.webp"
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-3 z-10">
-          <h2 id={service.slug} className="text-textHeading font-clashdisplay font-semibold text-[32px] leading-none text-center drop-shadow-lg xxxs:text-2xl xxs:text-3xl sm:text-3xl xs:text-4xl xl:text-4xl 2xl:text-5xl whitespace-pre-line group-hover:text-navTextHover transition-colors duration-200">
+          <h2 id={service.slug} className="text-white font-clashdisplay font-semibold text-[32px] leading-none text-center drop-shadow-lg xxxs:text-2xl xxs:text-3xl sm:text-3xl xs:text-4xl xl:text-4xl 2xl:text-5xl whitespace-pre-line group-hover:text-navTextHover transition-colors duration-200">
             {service.title}
           </h2>
         </div>

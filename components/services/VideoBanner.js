@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-export default function VideoBanner() {
+export default function VideoBanner({ src = '/video-banner-2.html', selector = '.vb2', title = 'Video shoot and editing animation' }) {
   const frame = useRef(null);
   const [height, setHeight] = useState(600);
   useEffect(() => {
@@ -13,7 +13,7 @@ export default function VideoBanner() {
     };
     const onLoad = () => {
       syncTheme();
-      const section = frame.current?.contentDocument?.querySelector('.vb2');
+      const section = frame.current?.contentDocument?.querySelector(selector);
       if (!section) return;
       resizeObserver?.disconnect();
       const resize = () => setHeight(Math.ceil(section.getBoundingClientRect().height));
@@ -27,6 +27,6 @@ export default function VideoBanner() {
     currentFrame?.addEventListener('load', onLoad);
     if (currentFrame?.contentDocument?.readyState === 'complete') onLoad();
     return () => { observer.disconnect(); resizeObserver?.disconnect(); currentFrame?.removeEventListener('load', onLoad); };
-  }, []);
-  return <iframe ref={frame} src="/video-banner-2.html" title="Video shoot and editing animation" scrolling="no" style={{ display: 'block', width: '100%', height, border: 0 }} />;
+  }, [selector]);
+  return <iframe ref={frame} src={src} title={title} scrolling="no" style={{ display: 'block', width: '100%', height, border: 0 }} />;
 }
