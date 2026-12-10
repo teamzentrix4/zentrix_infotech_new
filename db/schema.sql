@@ -70,10 +70,12 @@ CREATE TABLE IF NOT EXISTS blog_images (
 );
 CREATE TABLE IF NOT EXISTS seo_pages (
   id SERIAL PRIMARY KEY,
-  slug TEXT NOT NULL UNIQUE CHECK (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  slug TEXT NOT NULL UNIQUE,
   title TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','published')),
   data JSONB NOT NULL DEFAULT '{}',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE seo_pages DROP CONSTRAINT IF EXISTS seo_pages_slug_check;
+ALTER TABLE seo_pages ADD CONSTRAINT seo_pages_slug_check CHECK (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)*$');

@@ -11,8 +11,9 @@ function safeUrl(value) {
 }
 export function validateSeo(input) {
   const data = input && typeof input === 'object' ? input : {};
-  const slug = str(data.slug, 100).toLowerCase(), title = str(data.title, 200);
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || reserved.has(slug)) throw new Error('Enter an available URL slug that does not conflict with an existing page.');
+  const slug = str(data.slug, 240).toLowerCase().replace(/^\/+|\/+$/g,''), title = str(data.title, 200);
+  const firstSegment=slug.split('/')[0];
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/.test(slug) || reserved.has(firstSegment)) throw new Error('Enter an available URL path that does not conflict with an existing page.');
   if (!title) throw new Error('H1 page title is required.');
   const schemaText = str(data.schema, 30000);
   if (schemaText) { let schema; try { schema=JSON.parse(schemaText); } catch { throw new Error('Schema must be valid JSON.'); } if (!schema || typeof schema !== 'object') throw new Error('Schema must be a JSON object or array.'); }

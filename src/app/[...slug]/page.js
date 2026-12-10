@@ -4,7 +4,8 @@ import { seoServices } from '@/lib/seoServices';
 import { pool } from '@/lib/db';
 import './seo-landing.css';
 export const dynamic='force-dynamic';
-async function find(slug){try{return await publishedSeo(slug);}catch{return null;}}
+const pathFrom = value => Array.isArray(value) ? value.join('/') : value;
+async function find(slug){try{return await publishedSeo(pathFrom(slug));}catch{return null;}}
 export async function generateMetadata({params}){const p=await find(params.slug);if(!p)return {};const d=p.data;return {title:d.metaTitle||p.title,description:d.metaDescription||d.subtitle,keywords:d.keywords,alternates:{canonical:d.canonical||'/'+p.slug},openGraph:{title:d.metaTitle||p.title,description:d.metaDescription||d.subtitle,...(d.ogImage?{images:[d.ogImage]}:{})}};}
 export default async function SeoLanding({params}){
   const p=await find(params.slug);if(!p)notFound();const d=p.data;let related=[];if(d.related?.length){try{related=(await pool.query("SELECT slug,title FROM seo_pages WHERE status='published' AND slug=ANY($1::text[])",[d.related])).rows;}catch{}}
