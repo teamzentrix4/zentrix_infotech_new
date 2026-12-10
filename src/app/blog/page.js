@@ -7,13 +7,16 @@ const CATEGORIES = ['All', 'Business & Growth', 'Digital Marketing', 'Web & Tech
 const POSTS_PER_PAGE = 12;
 
 export default function BlogPage() {
+  const [dynamicPosts, setDynamicPosts] = useState([]);
+  const allPosts = useMemo(() => [...dynamicPosts, ...ALL_POSTS], [dynamicPosts]);
+  useEffect(() => { fetch('/api/blog').then(r => r.ok ? r.json() : { posts: [] }).then(data => setDynamicPosts(data.posts || [])).catch(() => {}); }, []);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
   // Filter posts based on category and search query
   const filteredPosts = useMemo(() => {
-    return ALL_POSTS.filter(post => {
+    return allPosts.filter(post => {
       const matchesCategory = selectedCategory === 'All' || post.category.toLowerCase() === selectedCategory.toLowerCase();
       const matchesSearch = searchQuery.trim() === '' || 
         post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -21,7 +24,7 @@ export default function BlogPage() {
         post.category.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [allPosts, selectedCategory, searchQuery]);
 
   // Reset to page 1 whenever search query or category changes
   useEffect(() => {
@@ -39,7 +42,7 @@ export default function BlogPage() {
 
   // Featured post is shown only on page 1 when no search query is active
   const showFeatured = currentPage === 1 && searchQuery.trim() === '' && selectedCategory === 'All';
-  const featuredPost = ALL_POSTS[0];
+  const featuredPost = allPosts[0];
 
   const handlePageChange = (pageNum) => {
     setCurrentPage(pageNum);

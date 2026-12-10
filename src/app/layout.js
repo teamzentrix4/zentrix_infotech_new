@@ -1,9 +1,5 @@
 import './globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import CustomCursor from '@/components/CustomCursor';
-import LogoIntro from '@/components/LogoIntro';
-import ConsultationPopup from '@/components/ConsultationPopup';
+import SiteChrome from '@/components/SiteChrome';
 
 export const metadata = {
   metadataBase: new URL('https://www.zentrixinfotech.com'),
@@ -57,12 +53,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="min-h-screen bg-background font-headingfont text-textHeading antialiased relative">
-        <LogoIntro />
-        <ConsultationPopup />
-        <CustomCursor />
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );
