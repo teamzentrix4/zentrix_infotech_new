@@ -1,5 +1,6 @@
 node_modules
 .next
+.next-dev
 .next_scraped_backup
 .env
 .env*.local

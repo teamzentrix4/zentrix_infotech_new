@@ -12,6 +12,10 @@ CREATE TABLE IF NOT EXISTS lead_status (
   lead_id INTEGER PRIMARY KEY REFERENCES leads(id) ON DELETE CASCADE,
   status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'contacted', 'closed'))
 );
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS seo_page_id INTEGER;
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS seo_page_title TEXT;
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS seo_page_slug TEXT;
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS seo_page_url TEXT;
 CREATE TABLE IF NOT EXISTS admin_login_guard (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   attempts INTEGER NOT NULL DEFAULT 0,
@@ -77,5 +81,6 @@ CREATE TABLE IF NOT EXISTS seo_pages (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE seo_pages ADD COLUMN IF NOT EXISTS published_at TIMESTAMPTZ;
 ALTER TABLE seo_pages DROP CONSTRAINT IF EXISTS seo_pages_slug_check;
 ALTER TABLE seo_pages ADD CONSTRAINT seo_pages_slug_check CHECK (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)*$');

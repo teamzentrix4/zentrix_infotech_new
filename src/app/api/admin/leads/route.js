@@ -7,7 +7,7 @@ const statuses = ['new', 'contacted', 'closed'];
 export async function GET() {
   if (!sessionValid()) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 });
   try {
-    const { rows } = await pool.query("SELECT l.id, l.name, l.email, l.phone, l.service, l.message, l.source, l.created_at, COALESCE(s.status, 'new') AS status FROM leads l LEFT JOIN lead_status s ON s.lead_id = l.id ORDER BY l.created_at DESC LIMIT 500");
+    const { rows } = await pool.query("SELECT l.id, l.name, l.email, l.phone, l.service, l.message, l.source, l.seo_page_id, l.seo_page_title, l.seo_page_slug, l.seo_page_url, l.created_at, COALESCE(s.status, 'new') AS status FROM leads l LEFT JOIN lead_status s ON s.lead_id = l.id ORDER BY l.created_at DESC LIMIT 500");
     return NextResponse.json({ leads: rows }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     console.error('Admin leads error:', error.message);

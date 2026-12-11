@@ -1,0 +1,37 @@
+const escape = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+export function parseSeoExample(text) {
+  const page={status:'draft',stats:[],sections:[],faqs:[],services:[],related:[],links:[]}, warnings=[], unmapped=[];
+  let section=null, faq=null, inFaq=false;
+  function finishSection(){if(!section)return;section.bodyHtml=section.parts.join('');delete section.parts;page.sections.push(section);section=null;}
+  function finishFaq(){if(!faq)return;page.faqs.push(faq);faq=null;}
+  for(const raw of String(text||'').split(/\r?\n/)){
+    const line=raw.trim().replace(/\*\*/g,'');if(!line)continue;
+    const heading=line.match(/^#{1,4}\s+(.+)$/);
+    if(heading){finishSection();finishFaq();const title=heading[1].trim();inFaq=/^(frequently asked questions|faqs?)\b/i.test(title);if(!inFaq)section={heading:title,headingTag:'h2',layout:'standard',bullets:[],parts:[]};continue;}
+    const q=line.match(/^Q(?:uestion)?\s*:\s*(.+)$/i);
+    if(q){finishSection();finishFaq();inFaq=true;faq={question:q[1],answer:''};continue;}
+    const a=line.match(/^A(?:nswer)?\s*:\s*(.+)$/i);
+    if(a&&inFaq){if(faq)faq.answer=a[1];else warnings.push('Answer without a question was skipped.');continue;}
+    const match=line.match(/^([^:]{1,100}):\s*(.*)$/);
+    if(match){const key=match[1].trim().toLowerCase(), value=match[2].trim();if(!value)continue;
+      if(key==='url'||key==='url slug'){page.slug=value.replace(/^https?:\/\/[^/]+\/?/i,'').replace(/^\/+|\/+$/g,'');continue;}
+      if(key==='meta title'){page.metaTitle=value;continue;}
+      if(key==='meta description'){page.metaDescription=value;continue;}
+      if(key==='keywords'){page.keywords=value;continue;}
+      if(key==='badge'){page.badge=value;continue;}
+      if(key==='h1'){page.title=value;page.pageTitle=value;continue;}
+      if(key==='subtitle'){page.subtitle=value;continue;}
+      if(key==='chips'){page.stats=value.split(';').map(item=>{const [label,...rest]=item.split('|');return {label:(label||'').trim(),value:rest.join('|').trim()};}).filter(item=>item.label&&item.value);continue;}
+      if(key==='services'){page.services=value.split(',').map(x=>x.trim()).filter(Boolean);continue;}
+      if(key==='related'){page.links=value.split(',').map(x=>x.trim()).filter(Boolean).map(url=>({title:url.split('/').filter(Boolean).pop().replace(/-/g,' '),url:url.startsWith('/')||/^https?:\/\//i.test(url)?url:'/'+url}));continue;}
+      if(/^why choose\b/.test(key)){finishSection();section={heading:match[1].trim(),headingTag:'h2',layout:'highlight',callout:match[1].trim(),bullets:[],parts:['<p>'+escape(value)+'</p>']};continue;}
+      if(section&&/^step\s*\d+/i.test(key)){section.parts.push('<h3>'+escape(line)+'</h3>');continue;}
+    }
+    if(inFaq&&faq){faq.answer+=(faq.answer?' ':'')+line;continue;}
+    if(section){const bullet=line.match(/^[-•]\s+(.+)$/);if(bullet)section.bullets.push(bullet[1]);else section.parts.push('<p>'+escape(line)+'</p>');}else if(!inFaq)unmapped.push(line);
+  }
+  finishSection();finishFaq();
+  if(!page.slug)warnings.push('URL is missing. Add it before saving.');
+  if(!page.title)warnings.push('H1 is missing. Add it before saving.');
+  return {page,warnings,unmapped};
+}

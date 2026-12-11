@@ -6,7 +6,7 @@ const cities = ['Agra', 'Aligarh', 'Bareilly', 'Delhi', 'Ghaziabad', 'Gurugram',
 const inputClass = 'w-full py-3 px-4 rounded-xl border border-border bg-background/60 dark:bg-black/30 text-textHeading placeholder:text-textDescription/60 focus:outline-none focus:ring-2 focus:ring-[#8356FB] font-bodyfont text-xs sm:text-sm transition-all';
 const labelClass = 'font-headingfont font-bold text-xs sm:text-sm text-textHeading tracking-wide';
 
-export default function ContactForm() {
+export default function ContactForm({ seoPage = null }) {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   async function submit(event) {
@@ -15,7 +15,7 @@ export default function ContactForm() {
     const data = Object.fromEntries(new FormData(event.currentTarget));
     const message = data.city ? `City: ${data.city}\n\n${data.message}` : data.message;
     try {
-      const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, message, source: 'contact-page' }) });
+      const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, message, source: seoPage ? 'SEO Page' : 'contact-page', seoPage: seoPage ? { ...seoPage, url: window.location.href } : undefined }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Something went wrong. Please try again.');
       setStatus('sent');
