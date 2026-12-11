@@ -1,15 +1,16 @@
 'use client';
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { ALL_POSTS } from '@/lib/blogSummaries';
 
 const CATEGORIES = ['All', 'Business & Growth', 'Digital Marketing', 'Web & Tech'];
 const POSTS_PER_PAGE = 12;
 
 export default function BlogPage() {
   const [dynamicPosts, setDynamicPosts] = useState([]);
-  const allPosts = useMemo(() => [...dynamicPosts, ...ALL_POSTS], [dynamicPosts]);
-  useEffect(() => { fetch('/api/blog').then(r => r.ok ? r.json() : { posts: [] }).then(data => setDynamicPosts(data.posts || [])).catch(() => {}); }, []);
+  const [postsLoading, setPostsLoading] = useState(true);
+  const [postsError, setPostsError] = useState(false);
+  const allPosts = dynamicPosts;
+  useEffect(() => { fetch('/api/blog').then(r => { if (!r.ok) throw new Error('Unable to load posts'); return r.json(); }).then(data => setDynamicPosts(data.posts || [])).catch(() => setPostsError(true)).finally(() => setPostsLoading(false)); }, []);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
@@ -41,7 +42,7 @@ export default function BlogPage() {
   }, [filteredPosts, currentPage]);
 
   // Featured post is shown only on page 1 when no search query is active
-  const showFeatured = currentPage === 1 && searchQuery.trim() === '' && selectedCategory === 'All';
+  const showFeatured = allPosts.length > 0 && currentPage === 1 && searchQuery.trim() === '' && selectedCategory === 'All';
   const featuredPost = allPosts[0];
 
   const handlePageChange = (pageNum) => {
@@ -228,7 +229,7 @@ export default function BlogPage() {
             {currentPosts.length === 0 ? (
               <div className="blueprint-row spotlight-line w-full flex justify-center relative border-b py-16">
                 <div className="spotlight-line w-10/12 text-center text-textDescription py-8 font-bodyfont">
-                  No blog articles found matching &quot;{searchQuery || selectedCategory}&quot;.
+                    {postsLoading ? 'Loading articles…' : postsError ? 'Unable to load articles. Please try again later.' : `No blog articles found matching "${searchQuery || selectedCategory}".`}
                 </div>
               </div>
             ) : (

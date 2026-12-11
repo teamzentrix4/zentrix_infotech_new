@@ -8,6 +8,7 @@
     "start": "next start",
     "db:setup": "node scripts/setup-db.mjs",
     "db:migrate-seo": "node scripts/migrate-hardcoded-seo.mjs",
+    "db:migrate-blogs": "node scripts/migrate-legacy-blogs.mjs",
     "admin:credentials": "node scripts/admin-credentials.mjs",
     "admin:setup": "node scripts/setup-admin.mjs"
   },

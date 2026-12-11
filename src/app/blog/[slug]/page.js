@@ -1,22 +1,25 @@
 import { notFound } from 'next/navigation';
 import BlogDetailTemplate from '@/components/blog/BlogDetailTemplate';
-import { blogsData } from '@/lib/blogsData';
 import { pool } from '@/lib/db';
 import './dynamic-blog.css';
 
 export const dynamic = 'force-dynamic';
-async function findPost(slug) {
-  try { const { rows } = await pool.query("SELECT * FROM blog_posts WHERE slug=$1 AND status='published' AND published_at<=now()", [slug]); return rows[0] || null; }
-  catch { return null; }
+async function getPost(slug) {
+  const {rows}=await pool.query("SELECT * FROM blog_posts WHERE slug=$1 AND status='published' AND published_at<=now()",[slug]);
+  return rows[0] || null;
 }
-export async function generateMetadata({ params }) {
-  const post = await findPost(params.slug);
-  if (!post) { const legacy = blogsData[params.slug]; return legacy ? { title: legacy.title, description: legacy.description } : {}; }
-  const title = post.seo_title || post.title, description = post.seo_description || post.excerpt;
-  return { title, description, alternates:{canonical:post.canonical_url || '/blog/' + post.slug}, openGraph: { title, description, type:'article', ...(post.featured_image ? { images:[post.featured_image] } : {}) } };
+function formatPost(row){
+  const legacy=row.legacy_data||{};
+  const structured=!!row.legacy_data && row.legacy_body===row.body_content;
+  return {...legacy,slug:row.slug,title:row.title,description:row.excerpt,cover:row.featured_image||'/HeroBG1.svg',category:row.category||'Business & Growth',date:row.published_at?new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'}).format(new Date(row.published_at)):'',author:legacy.author||'Zentrix Infotech',readTime:legacy.readTime||'Read more',sections:structured?(legacy.sections||[]):[],faqs:structured?(legacy.faqs||[]):[],introduction:structured?legacy.introduction:'',bodyHtml:structured?'':row.body_content};
 }
-export default async function BlogPostPage({ params }) {
-  const post = await findPost(params.slug);
-  if (!post) { const legacy=blogsData[params.slug]; if (!legacy) notFound(); return <BlogDetailTemplate post={legacy}/>; }
-  return <article className="blog-dynamic"><p>{post.category} · {new Date(post.published_at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p><h1>{post.title}</h1><p>{post.excerpt}</p>{post.featured_image && <img src={post.featured_image} alt={post.title}/>}<div className="blog-dynamic-body" dangerouslySetInnerHTML={{__html:post.body_content}}/></article>;
+export async function generateMetadata({params}){
+ const post=await getPost(params.slug);if(!post)return {};
+ const title=post.seo_title||post.title,description=post.seo_description||post.excerpt;
+ return {title,description,alternates:{canonical:post.canonical_url||'/blog/'+post.slug},openGraph:{title,description,type:'article',...(post.featured_image?{images:[post.featured_image]}:{})}};
+}
+export default async function BlogPostPage({params}){
+ const post=await getPost(params.slug);if(!post)notFound();
+ const {rows}=await pool.query("SELECT * FROM blog_posts WHERE status='published' AND published_at<=now() AND slug<>$1 ORDER BY published_at DESC LIMIT 4",[params.slug]);
+ return <BlogDetailTemplate post={formatPost(post)} relatedPosts={rows.map(formatPost)}/>;
 }

@@ -65,6 +65,8 @@ CREATE TABLE IF NOT EXISTS blog_posts (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CHECK (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$')
 );
+ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS legacy_data JSONB;
+ALTER TABLE blog_posts ADD COLUMN IF NOT EXISTS legacy_body TEXT;
 CREATE INDEX IF NOT EXISTS blog_posts_publication_idx ON blog_posts (published_at DESC) WHERE status = 'published';
 CREATE TABLE IF NOT EXISTS blog_images (
   id UUID PRIMARY KEY,

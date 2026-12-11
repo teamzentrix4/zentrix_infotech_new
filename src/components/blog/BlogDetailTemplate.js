@@ -1,15 +1,14 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { ALL_POSTS } from '@/lib/blogsData';
 import BlogEnquiryForm from '@/components/blog/BlogEnquiryForm';
 import BlogContactCard from '@/components/blog/BlogContactCard';
 
-export default function BlogDetailTemplate({ post }) {
+export default function BlogDetailTemplate({ post, relatedPosts = [] }) {
   const [copied, setCopied] = useState(false);
 
   // Other articles for "More Articles" bottom section
-  const otherPosts = ALL_POSTS.filter((p) => p.slug !== post.slug).slice(0, 4);
+  const otherPosts = relatedPosts.filter((p) => p.slug !== post.slug).slice(0, 4);
 
   const copyUrl = () => {
     if (typeof window !== 'undefined') {
@@ -120,7 +119,7 @@ export default function BlogDetailTemplate({ post }) {
                     <article className="w-full font-bodyfont">
                       <div className="prose prose-lg dark:prose-invert max-w-none text-textHeading font-bodyfont">
                         {/* Introduction */}
-                        {post.introduction && (
+                        {!post.bodyHtml && post.introduction && (
                           <div className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-8 p-4 sm:p-6 rounded-2xl bg-cardBg/40 border border-border">
                             <p className="m-0 leading-relaxed text-textHeading font-medium">
                               {post.introduction}
@@ -129,7 +128,8 @@ export default function BlogDetailTemplate({ post }) {
                         )}
 
                         {/* Article Sections */}
-                        {post.sections.map((section) => (
+                        {post.bodyHtml && <div className="blog-database-body" dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />}
+                        {!post.bodyHtml && (post.sections || []).map((section) => (
                           <div key={section.id} className="mb-12">
                             <h2
                               id={section.id}
@@ -238,7 +238,7 @@ export default function BlogDetailTemplate({ post }) {
                         ))}
 
                         {/* FAQs Section inside blog (if present) */}
-                        {post.faqs && post.faqs.length > 0 && (
+                        {!post.bodyHtml && post.faqs && post.faqs.length > 0 && (
                           <div className="mt-14 pt-8 border-t border-border">
                             <h2 className="font-headingfont text-2xl sm:text-3xl font-bold mb-6 text-textHeading">
                               Frequently Asked Questions

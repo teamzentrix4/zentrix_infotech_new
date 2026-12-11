@@ -6,7 +6,7 @@ import { sessionValid, sameOrigin } from '@/lib/adminAuth';
 export const dynamic = 'force-dynamic';
 export async function GET() {
   if (!sessionValid()) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 });
-  try { const { rows } = await pool.query('SELECT * FROM blog_posts ORDER BY updated_at DESC'); return NextResponse.json({ posts: rows }, { headers: { 'Cache-Control': 'no-store' } }); }
+  try { const { rows } = await pool.query('SELECT id,title,slug,excerpt,body_content,featured_image,category,tags,status,published_at,seo_title,seo_description,canonical_url,created_at,updated_at FROM blog_posts ORDER BY updated_at DESC'); return NextResponse.json({ posts: rows }, { headers: { 'Cache-Control': 'no-store' } }); }
   catch { return NextResponse.json({ error: 'Unable to load posts. Check database setup.' }, { status: 503 }); }
 }
 export async function POST(request) {
