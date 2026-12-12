@@ -86,3 +86,4 @@ CREATE TABLE IF NOT EXISTS seo_pages (
 ALTER TABLE seo_pages ADD COLUMN IF NOT EXISTS published_at TIMESTAMPTZ;
 ALTER TABLE seo_pages DROP CONSTRAINT IF EXISTS seo_pages_slug_check;
 ALTER TABLE seo_pages ADD CONSTRAINT seo_pages_slug_check CHECK (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)*$');
+CREATE INDEX IF NOT EXISTS seo_pages_status_updated_idx ON seo_pages (status, updated_at DESC);
