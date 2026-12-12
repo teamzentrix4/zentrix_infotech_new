@@ -7,6 +7,7 @@ import ServicesSection from '@/components/ServicesSection';
 import ServiceExploreCarousel from '@/components/services/ServiceExploreCarousel';
 import BuildTogetherCTA from '@/components/BuildTogetherCTA';
 import ContactForm from '@/components/ContactForm';
+import ClientLogosMarquee from '@/components/ClientLogosMarquee';
 import './seo-page.css';
 
 function safeHref(value) {
@@ -32,6 +33,7 @@ export default function SEOPageRenderer({ page, relatedPages=[] }) {
       <span className="seo-hero-overlay" aria-hidden="true"/>
     <header className="seo-introduction seo-introduction-custom" style={{backgroundColor:h.backgroundColor}}>{h.badge&&<span className="seo-intro-badge">{h.badge}</span>}<h1>{h.h1}</h1>{h.subtitle&&<p>{h.subtitle}</p>}{h.description&&<p>{h.description}</p>}<div className="seo-intro-actions">{h.primaryButtonText&&safeHref(h.primaryButtonLink)&&<Link href={safeHref(h.primaryButtonLink)}>{h.primaryButtonText} →</Link>}{h.secondaryButtonText&&safeHref(h.secondaryButtonLink)&&<Link href={safeHref(h.secondaryButtonLink)}>{h.secondaryButtonText}</Link>}{h.phoneWhatsapp&&/^[+0-9\s()-]{7,25}$/.test(h.phoneWhatsapp)&&<a href={'tel:'+h.phoneWhatsapp.replace(/[^+0-9]/g,'')}>Call {h.phoneWhatsapp}</a>}</div>{h.stats?.length>0&&<div className="seo-intro-stats">{h.stats.map((s,i)=><div key={i}><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>}</header>
     </div>
+    <ClientLogosMarquee/>
     <div className="seo-content-grid"><div className="seo-content">{p.contentSections.map((s,i)=>{const Heading=s.headingTag;const html=s.bodyHtml?sanitizeHtml(s.bodyHtml,{allowedTags:['p','br','h2','h3','h4','strong','b','em','i','u','s','strike','code','pre','ul','ol','li','a','blockquote','img','table','thead','tbody','tr','th','td'],allowedAttributes:{a:['href','title'],img:['src','alt']},allowedSchemes:['http','https','mailto'],allowProtocolRelative:false}):'';return <section key={i} className={s.layoutType==='highlight'?'seo-content-highlight':''}><Heading>{s.heading}</Heading>{s.callout&&<h3>{s.callout}</h3>}{html?<div className="seo-rich-content" dangerouslySetInnerHTML={{__html:html}}/>:s.body?.split(/\n\s*\n/).map((v,j)=><p key={j}>{v}</p>)}{s.imageUrl&&<img src={s.imageUrl} alt={s.imageAlt||''}/>} {s.bullets?.length>0&&<ul>{s.bullets.filter(Boolean).map((v,j)=><li key={j}>{v}</li>)}</ul>}</section>;})}</div><aside className="seo-form-card"><h2>Get a Free Consultation</h2><p>Tell us about your project and our team will get in touch.</p><ContactForm seoPage={{id:p.id,title:p.pageTitle,slug:p.slug}}/></aside></div>
     {p.pageSections.showQuickServices&&<ServicesSection/>}
     {p.pageSections.showMainServices&&<div className="seo-related"><ServiceExploreCarousel/></div>}
