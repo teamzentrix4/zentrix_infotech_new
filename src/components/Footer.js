@@ -51,8 +51,8 @@ export default function Footer() {
               <img className="hidden h-9 w-auto dark:block" src="/images/zentrix-logo-white.png" width="232" height="56" alt="Zentrix Infotech" />
               <img className="h-9 w-auto dark:hidden" src="/images/zentrix-logo.png" width="232" height="56" alt="Zentrix Infotech" />
             </Link>
-            <div className="mt-6 flex items-center gap-3"><span className="h-px w-8 bg-[#8356fb]" /><p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-[#bca8ff]">Digital growth partner</p></div>
-            <h2 className="mt-3 font-headingfont text-3xl font-bold tracking-tight sm:text-4xl">Zentrix Infotech</h2>
+            {/* <div className="mt-6 flex items-center gap-3"><span className="h-px w-8 bg-[#8356fb]" /><p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-[#bca8ff]">Digital growth partner</p></div>
+            <h2 className="mt-3 font-headingfont text-3xl font-bold tracking-tight sm:text-4xl">Zentrix Infotech</h2> */}
             <p className="mt-3 font-bodyfont text-base leading-7 text-[#525252] dark:text-[#adadad] lg:text-textDescription">Transforming ideas into useful digital products, memorable experiences, and sustainable growth.</p>
             <div className="mt-7 space-y-4 font-bodyfont text-sm leading-6 text-[#525252] dark:text-[#adadad] lg:text-textDescription">
               <ContactLink type="map" external href="https://www.google.com/maps/search/?api=1&query=28.8366414%2C78.7241805">12/11, Buddhi Vihar Phase 2, Moradabad, Uttar Pradesh 244001</ContactLink>
@@ -79,7 +79,7 @@ export default function Footer() {
             <div className="mt-5 flex gap-3">{socialLinks.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow Zentrix Infotech on ${social.label}`} className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-textDescription transition duration-300 hover:-translate-y-1 hover:border-[#8356fb]/50 hover:bg-[#8356fb]/10 hover:text-[#bca8ff]"><SocialIcon type={social.icon} /></a>)}</div>
           </section>
         </div>
-        <div className="flex flex-col gap-3 pt-3 font-bodyfont text-xs text-textDescription sm:flex-row sm:items-center sm:justify-between lg:pt-6"><p>&copy; {new Date().getFullYear()} Zentrix Infotech LLP. All rights reserved.</p><p className="flex items-center gap-2">Built with <span className="text-[#bca8ff]">clarity, creativity, and care.</span></p></div>
+        <div className="flex flex-col gap-3 pt-3 font-bodyfont text-xs text-textDescription sm:flex-row sm:items-center sm:justify-between lg:pt-6"><p>&copy; {new Date().getFullYear()} Zentrix Infotech LLP.   All rights reserved.</p></div>
       </div>
     </footer>
   );

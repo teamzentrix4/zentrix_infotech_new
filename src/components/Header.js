@@ -65,7 +65,7 @@ export default function Header() {
 
   // Only the primary landing pages use a transparent header. Nested/detail
   // routes intentionally keep the regular solid navigation treatment.
-  const transparentRoutes = ['/', '/services', '/products', '/projects', '/about', '/about-us', '/blog', '/contact'];
+  const transparentRoutes = ['/', '/services', '/products', '/projects', '/about', '/about-us', '/contact'];
   const isTransparentNav = transparentRoutes.includes(pathname);
   // These pages start with a visual hero, so the navigation should sit on top
   // of that artwork rather than reserve a separate dark strip above it.
