@@ -94,7 +94,7 @@ export default function BlogDetailTemplate({ post, relatedPosts = [] }) {
             </div>
 
             {/* Cover Banner Image */}
-            <div className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
+            <div className="blueprint-row spotlight-line w-full flex justify-center relative">
               <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x p-3 sm:p-6">
                 <div className="border border-border bg-cardBg w-full aspect-[21/9] sm:aspect-[2/1] max-h-[560px] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 overflow-hidden relative shadow-sm">
                   <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
@@ -110,8 +110,8 @@ export default function BlogDetailTemplate({ post, relatedPosts = [] }) {
             </div>
 
             {/* Content & Sidebar Section */}
-            <div className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
-              <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x px-4 sm:px-8 py-8 sm:py-14">
+            <div className="blueprint-row spotlight-line w-full flex justify-center relative">
+              <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 px-4 sm:px-8 py-8 sm:py-14">
                 <div className="w-full flex flex-col lg:flex-row items-start gap-10 lg:gap-12 xl:gap-14 relative">
                   
                   {/* Left: Main Article Body */}
@@ -120,7 +120,7 @@ export default function BlogDetailTemplate({ post, relatedPosts = [] }) {
                       <div className="prose prose-lg dark:prose-invert max-w-none text-textHeading font-bodyfont">
                         {/* Introduction */}
                         {!post.bodyHtml && post.introduction && (
-                          <div className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-8 p-4 sm:p-6 rounded-2xl bg-cardBg/40 border border-border">
+                          <div className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-8">
                             <p className="m-0 leading-relaxed text-textHeading font-medium">
                               {post.introduction}
                             </p>

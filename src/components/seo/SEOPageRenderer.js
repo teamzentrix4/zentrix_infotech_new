@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import sanitizeHtml from 'sanitize-html';
-import { normalizeSeoPage, DEFAULT_SEO_IMAGE } from '@/lib/seoNormalize';
+import { normalizeSeoPage } from '@/lib/seoNormalize';
 import { seoServices } from '@/lib/seoServices';
 import ServicesSection from '@/components/ServicesSection';
 import ServiceExploreCarousel from '@/components/services/ServiceExploreCarousel';
@@ -15,8 +15,15 @@ function safeHref(value) {
   if (/^\/(?![\/\\])/.test(value)) return value;
   try { const url=new URL(value); return ['http:','https:'].includes(url.protocol)?url.href:''; } catch { return ''; }
 }
+function isLightColor(value) {
+  const match=/^#([0-9a-f]{6})$/i.exec(value||'');
+  if(!match)return false;
+  const color=parseInt(match[1],16),r=(color>>16)&255,g=(color>>8)&255,b=color&255;
+  return (r*299+g*587+b*114)/1000>155;
+}
 export default function SEOPageRenderer({ page, relatedPages=[] }) {
   const p=normalizeSeoPage(page), h=p.hero;
+  const lightHero=!h.imageUrl&&isLightColor(h.backgroundColor);
   const faqs=p.faqs.filter(f=>f.question?.trim()&&f.answer?.trim());
   let custom=null;try{custom=p.schemaJson?JSON.parse(p.schemaJson):null;}catch{}
   const customList=Array.isArray(custom)?custom:custom?[custom]:[];
@@ -28,9 +35,8 @@ export default function SEOPageRenderer({ page, relatedPages=[] }) {
   return <div className="seo-page">
     {schemas.length>0&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schemas.length===1?schemas[0]:schemas).replace(/</g,'\\u003c')}}/>}
     <nav className="seo-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true"> / </span><span>{p.pageTitle}</span></nav>
-    <div className="seo-hero" style={{backgroundColor:h.backgroundColor}}>
-      {h.imageUrl&&<img className="seo-hero-background" src={h.imageUrl} alt="" aria-hidden="true" onError={e=>{if(e.currentTarget.getAttribute('src')!==DEFAULT_SEO_IMAGE)e.currentTarget.src=DEFAULT_SEO_IMAGE;}}/>}
-      <span className="seo-hero-overlay" aria-hidden="true"/>
+    <div className={'seo-hero'+(lightHero?' seo-hero-light':'')} style={{backgroundColor:h.backgroundColor}}>
+      {h.imageUrl&&<><img className="seo-hero-background" src={h.imageUrl} alt="" aria-hidden="true" onError={e=>{e.currentTarget.style.display='none';if(e.currentTarget.nextElementSibling)e.currentTarget.nextElementSibling.style.display='none';if(isLightColor(h.backgroundColor))e.currentTarget.closest('.seo-hero')?.classList.add('seo-hero-light');}}/><span className="seo-hero-overlay" aria-hidden="true"/></>}
     <header className="seo-introduction seo-introduction-custom" style={{backgroundColor:h.backgroundColor}}>{h.badge&&<span className="seo-intro-badge">{h.badge}</span>}<h1>{h.h1}</h1>{h.subtitle&&<p>{h.subtitle}</p>}{h.description&&<p>{h.description}</p>}<div className="seo-intro-actions">{h.primaryButtonText&&safeHref(h.primaryButtonLink)&&<Link href={safeHref(h.primaryButtonLink)}>{h.primaryButtonText} →</Link>}{h.secondaryButtonText&&safeHref(h.secondaryButtonLink)&&<Link href={safeHref(h.secondaryButtonLink)}>{h.secondaryButtonText}</Link>}{h.phoneWhatsapp&&/^[+0-9\s()-]{7,25}$/.test(h.phoneWhatsapp)&&<a href={'tel:'+h.phoneWhatsapp.replace(/[^+0-9]/g,'')}>Call {h.phoneWhatsapp}</a>}</div>{h.stats?.length>0&&<div className="seo-intro-stats">{h.stats.map((s,i)=><div key={i}><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>}</header>
     </div>
     <ClientLogosMarquee/>
