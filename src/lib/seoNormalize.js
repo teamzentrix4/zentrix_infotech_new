@@ -5,7 +5,8 @@ export function normalizeSeoPage(input={}) {
   const meta=data.metadata || {}, hero=data.hero || {};
   const sections=data.contentSections || data.sections || [];
   const faqs=data.faqs || [];
-  const banner=hero.imageUrl || data.heroImageUrl || data.heroImage || '';
+  const hasAdminHeroImage=Object.prototype.hasOwnProperty.call(data,'heroImage');
+  const banner=hasAdminHeroImage ? (data.heroImage || '') : (hero.imageUrl || data.heroImageUrl || '');
   return {
     id:input.id || data.id || null, slug:input.slug || data.slug || '', pageTitle:data.pageTitle || input.title || data.title || '', shortDescription:data.shortDescription || '',
     status:input.status || data.status || 'draft', createdAt:input.created_at || data.createdAt || null, updatedAt:input.updated_at || data.updatedAt || null, publishedAt:input.published_at || data.publishedAt || null,
