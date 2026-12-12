@@ -28,7 +28,7 @@ export async function GET(req){
   const listValues=[...values,limit,(requestedPage-1)*limit],limitParam=listValues.length-1,offsetParam=listValues.length;
   const result=await pool.query(`WITH filtered AS (SELECT * FROM seo_pages ${clause}),
     counted AS (SELECT count(*)::int AS total FROM filtered),
-    paged AS (SELECT id,slug,title,status,created_at,updated_at,published_at,
+    paged AS (SELECT id,slug,title,status,created_at,updated_at,
       jsonb_build_object('heroImage',COALESCE(data->>'heroImage',data#>>'{hero,imageUrl}'),'subtitle',COALESCE(data->>'subtitle',data->>'shortDescription')) AS data
       FROM filtered ORDER BY ${sort} ${direction},id DESC LIMIT $${limitParam} OFFSET $${offsetParam})
     SELECT paged.*,counted.total AS result_total FROM counted LEFT JOIN paged ON true`,listValues);
