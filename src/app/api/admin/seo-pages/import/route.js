@@ -16,7 +16,7 @@ export async function POST(req){
   else {
    if(!file||typeof file.arrayBuffer!=='function'||file.size>2*1024*1024||!(/\.(docx|txt)$/i.test(file.name)))return NextResponse.json({error:'Choose a DOCX or TXT file under 2 MB.'},{status:400});
    const buffer=Buffer.from(await file.arrayBuffer());
-   if(/\.docx$/i.test(file.name)){if(buffer[0]!==0x50||buffer[1]!==0x4b)return NextResponse.json({error:'Invalid DOCX file.'},{status:400});const result=await mammoth.convertToHtml({buffer});const markup=result.value.replace(/<li[^>]*>/gi,'- ').replace(/<h[1-4][^>]*>/gi,'\n## ').replace(/<\/(?:h[1-4]|p|li|tr)>/gi,'\n').replace(/<br\s*\/?\s*>/gi,'\n');value=sanitizeHtml(markup,{allowedTags:[],allowedAttributes:{}});}
+   if(/\.docx$/i.test(file.name)){if(buffer[0]!==0x50||buffer[1]!==0x4b)return NextResponse.json({error:'Invalid DOCX file.'},{status:400});const result=await mammoth.convertToHtml({buffer});const markup=result.value.replace(/<li[^>]*>/gi,'- ').replace(/<h1[^>]*>/gi,'\n# ').replace(/<h2[^>]*>/gi,'\n## ').replace(/<h3[^>]*>/gi,'\n### ').replace(/<h4[^>]*>/gi,'\n#### ').replace(/<\/(?:h[1-4]|p|li|tr)>/gi,'\n').replace(/<br\s*\/?\s*>/gi,'\n');value=sanitizeHtml(markup,{allowedTags:[],allowedAttributes:{}});}
    else{value=buffer.toString('utf8');if(value.includes('\u0000'))return NextResponse.json({error:'Invalid text file.'},{status:400});}
   }
   if(/^\s*(?:URL|H1)\s*:/im.test(value)){
