@@ -69,7 +69,7 @@ export default function VideoWorkCarousel({ videos = VIDEO_SLOTS }) {
         </div>
       </div>
 
-      <div ref={emblaRef} className="w-full overflow-hidden pt-2 pb-2">
+      <div ref={emblaRef} className="w-full overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing select-none pt-2 pb-2">
         <div className="flex -ml-5">
           {videos.map((video) => (
             <div key={video.id} className="min-w-0 shrink-0 grow-0 pl-5 basis-[82%] sm:basis-1/2 lg:basis-1/4 xl:basis-1/5">
@@ -81,12 +81,12 @@ export default function VideoWorkCarousel({ videos = VIDEO_SLOTS }) {
                   setActiveVideo(video);
                   safePlay();
                 }}
-                className="group block w-full overflow-hidden rounded-2xl border border-border bg-cardBg text-left shadow-sm hover:border-[#8356FB] hover:shadow-[0_0_25px_rgba(131,86,251,0.25)] transition-all disabled:cursor-default"
+                className="group block w-full touch-pan-y overflow-hidden rounded-2xl border border-border bg-cardBg text-left shadow-sm hover:border-[#8356FB] hover:shadow-[0_0_25px_rgba(131,86,251,0.25)] transition-all disabled:cursor-default"
                 aria-label={video.src ? `Play ${video.title}` : `${video.title} video coming soon`}
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-[linear-gradient(135deg,#16152f,#2a1e53_55%,#103d50)]">
                   {video.src ? (
-                    <video src={video.src} autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
+                    <video src={video.src} autoPlay muted loop playsInline preload="metadata" className="pointer-events-none w-full h-full object-cover" />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center text-white/80">
                       <span className="grid place-items-center w-14 h-14 rounded-full border border-white/25 bg-white/10 text-2xl" aria-hidden="true">▶</span>
