@@ -12,6 +12,6 @@ export async function GET(request){
    if(split>0&&(/^(URL|META TITLE|META DESCRIPTION|KEYWORDS|BADGE|H1|SUBTITLE|CHIPS|SERVICES|RELATED|Why Choose Zentrix Infotech|Q|A)$/i).test(line.slice(0,split)))return new Paragraph({children:[new TextRun({text:line.slice(0,split+2),bold:true,color:'6D45DE'}),new TextRun(line.slice(split+2))],spacing:{after:160}});
    return new Paragraph({text:line,spacing:{after:140}});
  });
- const doc=new Document({sections:[{children:[new Paragraph({children:[new TextRun({text:'ZENTRIX INFOTECH',bold:true,color:'6D45DE',size:22})]}),new Paragraph({children:[new TextRun({text:'SEO Page Content Template',bold:true,size:34})],spacing:{after:160}}),new Paragraph({text:'Example based on our SEO service. Replace the example URL and content before importing.',spacing:{after:280}}),...children]}]});
+ const doc=new Document({sections:[{children}]});
  return new Response(await Packer.toBuffer(doc),{headers:{'Content-Type':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','Content-Disposition':'attachment; filename="zentrix-seo-template.docx"','Cache-Control':'no-store'}});
 }

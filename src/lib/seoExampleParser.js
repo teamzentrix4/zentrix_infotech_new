@@ -23,6 +23,7 @@ export function parseSeoExample(text) {
   for(const raw of String(text||'').split(/\r?\n/)){
     const line=raw.trim().replace(/\*\*/g,'');
     if(!line)continue;
+    if(isSeoTemplateLabel(line.replace(/^#{1,4}\s+/, '').replace(/:$/, '')))continue;
     if(/^(?:frequently asked questions|faqs?)\s*:?\s*$/i.test(line)){
       finishSection();
       finishFaq();
@@ -78,3 +79,4 @@ export function parseSeoExample(text) {
   if(!page.title)warnings.push('H1 is missing. Add it before saving.');
   return {page,warnings,unmapped};
 }
+import { isSeoTemplateLabel } from './seoTemplateLabels.js';
