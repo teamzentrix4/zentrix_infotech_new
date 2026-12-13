@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
-import { randomUUID } from 'crypto';
 import sharp from 'sharp';
-import { pool } from '@/lib/db';
 import { sessionValid, sameOrigin } from '@/lib/adminAuth';
+import { uploadImageToCloudinary } from '@/lib/cloudinaryUpload';
 
 export async function POST(request) {
   if (!sessionValid()) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 });
@@ -16,7 +15,10 @@ export async function POST(request) {
     const meta = await sharp(input, { limitInputPixels: 40000000 }).metadata();
     if (!['jpeg','png','webp'].includes(meta.format) || meta.pages > 1) throw new Error('Invalid image.');
     const image = await sharp(input, { limitInputPixels: 40000000 }).rotate().resize({ width: 2200, height: 2200, fit: 'inside', withoutEnlargement: true }).webp({ quality: 85 }).toBuffer();
-    const id = randomUUID(); await pool.query('INSERT INTO blog_images (id, content_type, data) VALUES ($1,$2,$3)', [id, 'image/webp', image]);
-    return NextResponse.json({ url: '/api/blog/images/' + id });
-  } catch { return NextResponse.json({ error: 'Unable to process or save image.' }, { status: 400 }); }
+    const uploaded = await uploadImageToCloudinary(image, { folder: 'zentrix/admin-uploads', filename: file.name || 'image.webp' });
+    return NextResponse.json(uploaded, { headers: { 'Cache-Control': 'no-store' } });
+  } catch (error) {
+    console.error('Cloudinary image upload error:', error.message);
+    return NextResponse.json({ error: error.message === 'Cloudinary is not configured.' ? error.message : 'Unable to process or upload image.' }, { status: 503 });
+  }
 }
