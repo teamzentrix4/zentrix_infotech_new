@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { servicesData } from '@/lib/servicesData';
 import PreviousWorkCarousel from './PreviousWorkCarousel';
+import VideoWorkCarousel from './VideoWorkCarousel';
 import WebDevelopmentProjectsCarousel from './WebDevelopmentProjectsCarousel';
 import AdsManagementShowcase from './AdsManagementShowcase';
 import InstagramProfileShowcase from './InstagramProfileShowcase';
@@ -188,6 +189,8 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                 <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x px-4 sm:px-8 py-8 sm:py-12">
                   {service.slug === 'web-development' ? (
                     <WebDevelopmentProjectsCarousel />
+                  ) : service.slug === 'video-shoot-editing' ? (
+                    <VideoWorkCarousel />
                   ) : service.slug === 'software-development' ? (
                     <SoftwareDevelopmentShowcase />
                   ) : service.slug === 'digital-marketing/ads-management' ? (
