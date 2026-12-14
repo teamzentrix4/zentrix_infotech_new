@@ -1,5 +1,6 @@
+import { seoServices } from './seoServices';
 export const DEFAULT_SEO_IMAGE = '/images/web-development-hero.png';
-export const DEFAULT_PAGE_SECTIONS = { showQuickServices:true, showMainServices:true, showCalculator:true, showFinalCTA:true, showFooter:true };
+export const DEFAULT_PAGE_SECTIONS = {  showMainServices:true, showCalculator:true,  showFooter:true };
 export function normalizeSeoPage(input={}) {
   const data=input.data || input;
   const meta=data.metadata || {}, hero=data.hero || {};
@@ -14,7 +15,7 @@ export function normalizeSeoPage(input={}) {
     hero:{badge:hero.badge || data.badge || '',h1:hero.h1 || data.h1 || data.title || input.title || '',subtitle:hero.subtitle || data.subtitle || '',description:hero.description || data.heroDescription || '',imageUrl:banner,imageAlt:hero.imageAlt || data.heroImageAlt || '',backgroundColor:hero.backgroundColor || '#ffffff',primaryButtonText:hero.primaryButtonText || data.buttonText || 'Get Free Quote',primaryButtonLink:hero.primaryButtonLink || data.buttonLink || '/contact',secondaryButtonText:hero.secondaryButtonText || '',secondaryButtonLink:hero.secondaryButtonLink || '',phoneWhatsapp:hero.phoneWhatsapp || '',stats:data.stats || hero.stats || []},
     contentSections:sections.map((s,i)=>({...s,headingTag:['h2','h3','h4'].includes(s.headingTag)?s.headingTag:'h2',layoutType:s.layoutType || s.layout || 'standard',bodyHtml:s.bodyHtml || '',body:s.body || '',displayOrder:s.displayOrder ?? i})).sort((a,b)=>a.displayOrder-b.displayOrder),
     faqs:faqs.map((f,i)=>({...f,displayOrder:f.displayOrder ?? i})).sort((a,b)=>a.displayOrder-b.displayOrder),
-    relatedServices:data.relatedServices || data.services || [], relatedLinks:data.relatedLinks || data.links || [], related:data.related || [],
+    relatedServices:data.relatedServices || data.services || seoServices.map(s => s.slug), relatedLinks:data.relatedLinks || data.links || [], related:data.related || [],
     pageSections:{...DEFAULT_PAGE_SECTIONS,...Object.fromEntries(Object.entries(data.pageSections || {}).filter(([,v])=>v!=null))}, schemaJson:data.schemaJson || data.schema || ''
   };
 }

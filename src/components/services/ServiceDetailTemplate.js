@@ -67,15 +67,18 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
             
             {/* Header Block */}
             <div className="blueprint-row spotlight-line w-full flex justify-center relative border-y">
-              <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x px-4 sm:px-8 pt-3.5 pb-4 sm:pt-4 sm:pb-4.5">
-                <div className="w-full flex flex-col gap-3 sm:gap-3.5">
+              <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x px-4 sm:px-8 py-6 sm:py-9 lg:py-10">
+                <div className="w-full flex flex-col gap-5 sm:gap-6">
                   
                   {/* Top Pill & Action Button */}
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex flex-col gap-2">
                       {/* Pill Badge displaying Service Name */}
-                      <span className="rounded-full border border-border bg-cardBg py-1 px-3.5 text-xs sm:text-sm font-semibold text-textHeading font-bodyfont shadow-sm flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-navTextHover animate-pulse"></span>
+                      <span className="text-[11px] sm:text-xs uppercase tracking-[0.18em] font-bold text-navTextHover font-bodyfont">
+                        {service.category || 'Digital solutions'}
+                      </span>
+                      <span className="flex items-center gap-2 text-sm sm:text-base font-semibold text-textHeading font-bodyfont">
+                        <span className="w-2 h-2 rounded-full bg-navTextHover"></span>
                         {service.title}
                       </span>
                     </div>
@@ -109,39 +112,39 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                   </div>
 
                   {/* Headline Tagline (Bada / Large Heading) */}
-                  <h1 className="text-3xl sm:text-4xl md:text-[46px] lg:text-[50px] font-bold leading-[1.08] tracking-tight text-textHeading font-headingfont">
+                  <h1 className="max-w-5xl text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold leading-[1.04] tracking-[-0.03em] text-textHeading font-headingfont">
                     {service.headline || service.title}
                   </h1>
 
                   {/* Catchy Tagline (Chota / Sub-heading) */}
-                  <p className="font-bodyfont text-sm sm:text-base leading-relaxed text-textDescription max-w-[54rem]">
+                  <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription max-w-[58rem]">
                     {service.tagline}
                   </p>
 
                   {/* Timeline, Engagement, Deliverables, Outcome */}
-                  <dl className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-2.5 pt-2.5 spotlight-line border-t font-bodyfont">
-                    <div className="flex flex-col gap-0.5 min-w-0">
-                      <dt className="text-[10px] sm:text-[11px] uppercase tracking-wider text-textDescription font-semibold">Timeline</dt>
+                  <dl className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-4 spotlight-line border-t font-bodyfont">
+                    <div className="flex flex-col gap-1 min-w-0 rounded-xl border border-border bg-cardBg/60 p-3 sm:p-4">
+                      <dt className="text-[10px] sm:text-[11px] uppercase tracking-wider text-textDescription font-semibold">Typical timeline</dt>
                       <dd className="text-xs sm:text-[13px] lg:text-sm font-semibold text-textHeading leading-snug">{service.timeline}</dd>
                     </div>
-                    <div className="flex flex-col gap-0.5 min-w-0">
+                    <div className="flex flex-col gap-1 min-w-0 rounded-xl border border-border bg-cardBg/60 p-3 sm:p-4">
                       <dt className="text-[10px] sm:text-[11px] uppercase tracking-wider text-textDescription font-semibold">Engagement</dt>
                       <dd className="text-xs sm:text-[13px] lg:text-sm font-semibold text-textHeading leading-snug">{service.engagement}</dd>
                     </div>
-                    <div className="flex flex-col gap-0.5 min-w-0">
+                    <div className="flex flex-col gap-1 min-w-0 rounded-xl border border-border bg-cardBg/60 p-3 sm:p-4">
                       <dt className="text-[10px] sm:text-[11px] uppercase tracking-wider text-textDescription font-semibold">Deliverables</dt>
                       <dd className="text-xs sm:text-[13px] lg:text-sm font-semibold text-textHeading leading-snug">{service.deliverables}</dd>
                     </div>
-                    <div className="flex flex-col gap-0.5 min-w-0">
+                    <div className="flex flex-col gap-1 min-w-0 rounded-xl border border-border bg-cardBg/60 p-3 sm:p-4">
                       <dt className="text-[10px] sm:text-[11px] uppercase tracking-wider text-textDescription font-semibold">Outcome</dt>
                       <dd className="text-xs sm:text-[13px] lg:text-sm font-semibold text-navTextHover leading-snug">{service.outcome}</dd>
                     </div>
                   </dl>
 
                   {/* Technologies Label & Tags */}
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 pt-1">
-                    <span className="text-[11px] sm:text-xs uppercase tracking-wider font-bold text-textHeading font-headingfont shrink-0">
-                      Technologies:
+                  <div className="flex flex-col gap-2.5 pt-1">
+                    <span className="text-[11px] sm:text-xs uppercase tracking-[0.16em] font-bold text-textDescription font-headingfont shrink-0">
+                      Our capabilities &amp; toolkit
                     </span>
                     <ul className="flex flex-wrap gap-1.5 sm:gap-2 list-none p-0 m-0">
                       {service.tags.map((tag, idx) => (

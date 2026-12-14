@@ -1,3 +1,4 @@
+import { seoServices } from '@/lib/seoServices';
 const escape = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const metadataKeys = new Set(['url','url slug','meta title','meta description','keywords','badge','h1','subtitle','chips','services','related']);
 
@@ -14,7 +15,7 @@ function looksLikeSectionHeading(value) {
 }
 
 export function parseSeoExample(text) {
-  const page={status:'draft',stats:[],sections:[],faqs:[],services:[],related:[],links:[]},warnings=[],unmapped=[];
+  const page={status:'draft',stats:[],sections:[],faqs:[],services:seoServices.map(service => service.slug),related:[],links:[]},warnings=[],unmapped=[];
   let section=null,faq=null,inFaq=false;
   function finishSection(){if(!section)return;section.bodyHtml=section.parts.join('');delete section.parts;if(section.heading||section.bodyHtml||section.bullets.length)page.sections.push(section);section=null;}
   function finishFaq(){if(!faq)return;page.faqs.push(faq);faq=null;}
