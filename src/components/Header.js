@@ -73,7 +73,7 @@ export default function Header() {
 
   return (
     <header
-      className={`w-full ${isOverlayNav ? 'absolute' : 'sticky'} top-0 z-50 transition-all duration-300 flex flex-col justify-between items-center ${
+      className={`site-header w-full ${isOverlayNav ? 'absolute' : 'sticky'} top-0 z-50 transition-all duration-300 flex flex-col justify-between items-center ${
         isTransparentNav
           ? 'bg-transparent border-b border-transparent py-2 sm:py-2.5 xl:py-3'
           : `bg-white dark:bg-black border-b border-border/20 dark:border-white/10 py-3 sm:py-4 lg:py-5 ${
