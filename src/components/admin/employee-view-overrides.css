@@ -1,0 +1,1 @@
+.employee-modal:has(.employee-profile-grid) .employee-modal-actions{display:none}.employee-actions button{font-size:0!important;width:32px;height:32px;padding:0!important;border-radius:7px!important}.employee-actions button:first-child::before{content:'◉';font-size:17px}.employee-actions button:last-child::before{content:'✎';font-size:18px}

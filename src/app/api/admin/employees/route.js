@@ -45,6 +45,8 @@ export async function PATCH(request) {
   if (Array.isArray(body.permissions)) { values.push(cleanPermissions(body.permissions)); fields.push(`permissions=$${values.length}`); }
   if (typeof body.is_active === 'boolean') { values.push(body.is_active); fields.push(`is_active=$${values.length}`); }
   if (typeof body.password === 'string' && body.password) { if (body.password.length < 10 || body.password.length > 256) return NextResponse.json({ error: 'Password must be at least 10 characters.' }, { status: 400 }); values.push(hashPassword(body.password)); fields.push(`password_hash=$${values.length}`); }
+  if (typeof body.name === 'string' && body.name.trim()) { values.push(body.name.trim().slice(0, 120)); fields.push(`name=$${values.length}`); }
+  if (typeof body.email === 'string' && /^\S+@\S+\.\S+$/.test(body.email.trim())) { values.push(body.email.trim().toLowerCase()); fields.push(`email=$${values.length}`); }
   for (const key of ['phone', 'designation', 'department']) if (typeof body[key] === 'string') { values.push(body[key].trim().slice(0, key === 'phone' ? 30 : 100)); fields.push(`${key}=$${values.length}`); }
   if (!fields.length) return NextResponse.json({ error: 'No changes supplied.' }, { status: 400 });
   values.push(body.id);

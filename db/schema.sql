@@ -49,6 +49,13 @@ CREATE TABLE IF NOT EXISTS admin_activity (
   occurred_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS admin_activity_employee_date_idx ON admin_activity (employee_id, occurred_at DESC);
+CREATE TABLE IF NOT EXISTS website_content (
+  section TEXT PRIMARY KEY CHECK (section IN ('home','services','products','clients','projects','blog','about','contact','faq','testimonials')),
+  data JSONB NOT NULL DEFAULT '{}',
+  status TEXT NOT NULL DEFAULT 'published' CHECK (status IN ('draft','published')),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_by UUID REFERENCES admin_users(id) ON DELETE SET NULL
+);
 CREATE TABLE IF NOT EXISTS projects (
   id SERIAL PRIMARY KEY,
   slug TEXT UNIQUE NOT NULL,
