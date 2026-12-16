@@ -44,6 +44,26 @@ export default function ConsultationPopup() {
     return () => window.clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const { documentElement, body } = document;
+    const previousHtmlOverflow = documentElement.style.overflow;
+    const previousBodyOverflow = body.style.overflow;
+    const previousBodyPaddingRight = body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - documentElement.clientWidth;
+
+    documentElement.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) body.style.paddingRight = `${scrollbarWidth}px`;
+
+    return () => {
+      documentElement.style.overflow = previousHtmlOverflow;
+      body.style.overflow = previousBodyOverflow;
+      body.style.paddingRight = previousBodyPaddingRight;
+    };
+  }, [open]);
+
   async function submit(event) {
     event.preventDefault();
     if (!service) {
@@ -107,15 +127,15 @@ export default function ConsultationPopup() {
               <div className="consultation-grid">
                 <label className="consultation-field">
                   <span>Name <b>*</b></span>
-                  <input name="name" placeholder="Your name" autoComplete="name" required />
+                  <input name="name" placeholder="Name" autoComplete="name" required />
                 </label>
                 <label className="consultation-field">
                   <span>Phone <b>*</b></span>
-                  <input name="phone" type="tel" placeholder="Your phone number" autoComplete="tel" required />
+                  <input name="phone" type="tel" placeholder="Phone No." autoComplete="tel" required />
                 </label>
                 <label className="consultation-field">
                   <span>Email <b>*</b></span>
-                  <input name="email" type="email" placeholder="you@example.com" autoComplete="email" required />
+                  <input name="email" type="email" placeholder="your@gmail.com" autoComplete="email" required />
                 </label>
                 <label className="consultation-field">
                   <span>City</span>

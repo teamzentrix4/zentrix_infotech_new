@@ -85,7 +85,7 @@ export default function BlogEnquiryForm() {
                 required
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Your Name"
+                placeholder="Name"
                 className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#8356FB] text-sm sm:text-base transition-all"
               />
             </div>

@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 import sharp from 'sharp';
-import { sessionValid, sameOrigin } from '@/lib/adminAuth';
+import { currentAdminUser, hasPermission, sameOrigin } from '@/lib/adminAuth';
 import { uploadImageToCloudinary } from '@/lib/cloudinaryUpload';
 
 export async function POST(request) {
-  if (!sessionValid()) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 });
+  const user = await currentAdminUser(); if (!user) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 }); if (!hasPermission(user, 'blog')) return NextResponse.json({ error: 'Permission denied.' }, { status: 403 });
   if (!sameOrigin(request)) return NextResponse.json({ error: 'Invalid request.' }, { status: 403 });
   const length = Number(request.headers.get('content-length') || 0);
   if (length > 5 * 1024 * 1024 + 65536) return NextResponse.json({ error: 'Image must be 5 MB or smaller.' }, { status: 413 });

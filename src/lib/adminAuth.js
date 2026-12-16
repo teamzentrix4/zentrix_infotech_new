@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'crypto';
 import { cookies } from 'next/headers';
+import { pool } from './db';
 
 const COOKIE = 'zentrix_admin';
 const MAX_AGE = 8 * 60 * 60;
@@ -24,20 +25,48 @@ export function verifyPassword(password) {
   return timingSafeEqual(actual, expected);
 }
 
+export function hashPassword(password) {
+  const salt = randomBytes(16).toString('hex');
+  return `${salt}:${scryptSync(password, salt, 64).toString('hex')}`;
+}
+
 function sign(value) { return createHmac('sha256', process.env.ADMIN_SESSION_SECRET).update(value).digest('hex'); }
 
-export function createSession(duration = MAX_AGE) {
-  const payload = `${Math.floor(Date.now() / 1000) + duration}.${randomBytes(24).toString('hex')}`;
+export function createSession(duration = MAX_AGE, userId = 'owner') {
+  const payload = `${Math.floor(Date.now() / 1000) + duration}.${userId}.${randomBytes(24).toString('hex')}`;
   return `${payload}.${sign(payload)}`;
 }
 
-export function sessionValid() {
+function readSession() {
   if (!isConfigured()) return false;
   const parts = (cookies().get(COOKIE)?.value || '').split('.');
-  if (parts.length !== 3 || !/^\d+$/.test(parts[0]) || !/^[a-f0-9]{48}$/.test(parts[1]) || !/^[a-f0-9]{64}$/.test(parts[2])) return false;
+  if (parts.length !== 4 || !/^\d+$/.test(parts[0]) || !/^(owner|[a-f0-9-]{36})$/i.test(parts[1]) || !/^[a-f0-9]{48}$/.test(parts[2]) || !/^[a-f0-9]{64}$/.test(parts[3])) return false;
   const expiry = Number(parts[0]);
   if (expiry <= Date.now() / 1000 || expiry > Date.now() / 1000 + MAX_REMEMBER_AGE) return false;
-  return timingSafeEqual(Buffer.from(parts[2], 'hex'), Buffer.from(sign(`${parts[0]}.${parts[1]}`), 'hex'));
+  if (!timingSafeEqual(Buffer.from(parts[3], 'hex'), Buffer.from(sign(`${parts[0]}.${parts[1]}.${parts[2]}`), 'hex'))) return false;
+  return { userId: parts[1] };
+}
+
+export function sessionValid() { return Boolean(readSession()); }
+
+export async function currentAdminUser() {
+  const session = readSession();
+  if (!session) return null;
+  if (session.userId === 'owner') return { id: 'owner', name: 'Administrator', email: process.env.ADMIN_LOGIN_ID, role: 'owner', permissions: ['*'] };
+  try {
+    const { rows } = await pool.query('SELECT id, name, email, permissions FROM admin_users WHERE id = $1 AND is_active = true', [session.userId]);
+    if (!rows[0]) return null;
+    return { ...rows[0], role: 'employee', permissions: rows[0].permissions || [] };
+  } catch { return null; }
+}
+
+export function hasPermission(user, permission) {
+  return Boolean(user && (user.role === 'owner' || user.permissions?.includes('*') || user.permissions?.includes(permission)));
+}
+
+export async function recordAdminActivity(user, action, resourceType = 'session', resourceId = null, details = {}) {
+  if (!user || user.role === 'owner') return;
+  try { await pool.query('INSERT INTO admin_activity (employee_id,action,resource_type,resource_id,details) VALUES ($1,$2,$3,$4,$5)', [user.id, action, resourceType, resourceId, details]); } catch { /* Activity reporting must not block the requested work. */ }
 }
 
 export function setSession(response, value, duration = MAX_AGE) {

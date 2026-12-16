@@ -7,7 +7,7 @@ export async function POST(req) {
   const email = String(b.email || '').trim().slice(0, 200);
   const message = String(b.message || '').trim().slice(0, 4000);
   if (!name || !message || !/^\S+@\S+\.\S+$/.test(email)) {
-    return NextResponse.json({ error: 'Enter your name, a valid email and a message.' }, { status: 400 });
+    return NextResponse.json({ error: 'Enter Name, a valid email and a message.' }, { status: 400 });
   }
   try {
     await pool.query(

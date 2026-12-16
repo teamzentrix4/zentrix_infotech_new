@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
-import { sessionValid } from '@/lib/adminAuth';
+import { currentAdminUser, hasPermission } from '@/lib/adminAuth';
 import { pool } from '@/lib/db';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -12,7 +12,9 @@ export const metadata = {
 };
 
 export default async function SeoPagePreview({ params }) {
-  if (!sessionValid()) redirect('/admin');
+  const user = await currentAdminUser();
+  if (!user) redirect('/admin');
+  if (!hasPermission(user, 'seo')) redirect('/admin/dashboard');
   if (!/^[1-9]\d*$/.test(params.id)) notFound();
 
   let row = null;

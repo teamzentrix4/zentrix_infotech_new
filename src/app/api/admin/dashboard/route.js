@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
-import { sessionValid } from '@/lib/adminAuth';
+import { currentAdminUser } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  if (!sessionValid()) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 });
+  if (!await currentAdminUser()) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 });
   try {
     const { rows } = await pool.query(`
       SELECT

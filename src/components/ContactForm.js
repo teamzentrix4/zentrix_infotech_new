@@ -25,9 +25,9 @@ export default function ContactForm({ seoPage = null }) {
   return <form onSubmit={submit} className="w-full flex-1 flex flex-col justify-between gap-5">
     <label className="flex flex-col gap-2"><span className={labelClass}>Service</span><select name="service" defaultValue="" required className={inputClass}><option value="" disabled>Select Service</option>{services.map(service => <option key={service} value={service}>{service}</option>)}</select></label>
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-      <label className="flex flex-col gap-1"><span className={labelClass}>Name *</span><input className={inputClass} name="name" placeholder="Your name" autoComplete="name" required /></label>
-      <label className="flex flex-col gap-1"><span className={labelClass}>Phone *</span><input className={inputClass} name="phone" type="tel" placeholder="Your phone number" autoComplete="tel" required /></label>
-      <label className="flex flex-col gap-1"><span className={labelClass}>Email *</span><input className={inputClass} name="email" type="email" placeholder="you@example.com" autoComplete="email" required /></label>
+      <label className="flex flex-col gap-1"><span className={labelClass}>Name *</span><input className={inputClass} name="name" placeholder="Name" autoComplete="name" required /></label>
+      <label className="flex flex-col gap-1"><span className={labelClass}>Phone *</span><input className={inputClass} name="phone" type="tel" placeholder="Phone No." autoComplete="tel" required /></label>
+      <label className="flex flex-col gap-1"><span className={labelClass}>Email *</span><input className={inputClass} name="email" type="email" placeholder="your@gmail.com" autoComplete="email" required /></label>
       <label className="flex flex-col gap-1"><span className={labelClass}>City</span><select className={inputClass} name="city" defaultValue=""><option value="">Select City</option>{cities.map(city => <option key={city} value={city}>{city}</option>)}</select></label>
     </div>
     <label className="flex flex-1 flex-col gap-1.5 min-h-[140px]"><span className={labelClass}>Message *</span><textarea name="message" placeholder="Tell us about your requirements..." required className={`${inputClass} flex-1 min-h-[120px] resize-y`} /></label>

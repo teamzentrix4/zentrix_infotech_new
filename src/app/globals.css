@@ -134,7 +134,9 @@ input:focus, textarea:focus, select:focus {
   place-items: center;
   padding: 20px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: rgba(6, 6, 12, .78);
+  -webkit-backdrop-filter: blur(9px);
   backdrop-filter: blur(9px);
   animation: consultationFade .35s ease-out both;
 }

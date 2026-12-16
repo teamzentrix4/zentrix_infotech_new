@@ -455,14 +455,14 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                         >
                           Our Process
                         </h2>
-                        <ol className="font-bodyfont list-decimal pl-6 my-4 space-y-3 text-base sm:text-lg text-textDescription marker:text-navTextHover">
+                        <ul className="font-bodyfont my-4 space-y-3 text-base sm:text-lg text-textDescription">
                           {service.sections.ourProcess.map((proc, idx) => (
                             <li key={idx} className="leading-relaxed">
                               <strong className="font-bold text-textHeading">{proc.step}: </strong>
                               {proc.desc}
                             </li>
                           ))}
-                        </ol>
+                        </ul>
 
                         {/* Quote Block */}
                         <blockquote className="font-bodyfont text-lg sm:text-xl pl-5 py-3 font-normal border-l-4 border-navTextHover italic my-8 text-textHeading bg-cardBg/60 border-y border-r border-border rounded-r-2xl shadow-sm">

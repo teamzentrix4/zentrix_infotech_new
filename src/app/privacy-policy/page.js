@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
             <div className="flex flex-col gap-3">
               <h2 className="font-headingfont font-bold text-xl sm:text-2xl text-textHeading">2. Information We Collect</h2>
               <p className="font-bodyfont text-textDescription text-sm sm:text-base leading-relaxed">
-                We may collect personal information that you provide voluntarily, such as your name, email address, phone number, company name, and details about your project requirements when you fill out contact forms or communicate with us.
+                We may collect personal information that you provide voluntarily, such as Name, email address, phone number, company name, and details about your project requirements when you fill out contact forms or communicate with us.
               </p>
             </div>
 

@@ -1,3 +1,4 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE TABLE IF NOT EXISTS leads (
   id SERIAL PRIMARY KEY,
   name TEXT NOT NULL,
@@ -21,6 +22,33 @@ CREATE TABLE IF NOT EXISTS admin_login_guard (
   attempts INTEGER NOT NULL DEFAULT 0,
   locked_until TIMESTAMPTZ
 );
+CREATE TABLE IF NOT EXISTS admin_users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  permissions TEXT[] NOT NULL DEFAULT '{}',
+  is_active BOOLEAN NOT NULL DEFAULT true,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK (email = lower(email))
+);
+CREATE INDEX IF NOT EXISTS admin_users_active_idx ON admin_users (is_active);
+ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS phone TEXT;
+ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS designation TEXT;
+ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS department TEXT;
+ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS last_login TIMESTAMPTZ;
+ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS last_logout TIMESTAMPTZ;
+CREATE TABLE IF NOT EXISTS admin_activity (
+  id BIGSERIAL PRIMARY KEY,
+  employee_id UUID REFERENCES admin_users(id) ON DELETE SET NULL,
+  action TEXT NOT NULL,
+  resource_type TEXT NOT NULL DEFAULT 'session',
+  resource_id TEXT,
+  details JSONB NOT NULL DEFAULT '{}',
+  occurred_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS admin_activity_employee_date_idx ON admin_activity (employee_id, occurred_at DESC);
 CREATE TABLE IF NOT EXISTS projects (
   id SERIAL PRIMARY KEY,
   slug TEXT UNIQUE NOT NULL,

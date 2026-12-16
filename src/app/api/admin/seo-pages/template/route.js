@@ -1,8 +1,8 @@
 import { Document,Packer,Paragraph,TextRun,HeadingLevel } from 'docx';
-import { sessionValid } from '@/lib/adminAuth';
+import { currentAdminUser,hasPermission } from '@/lib/adminAuth';
 import { seoTemplateLines } from '@/lib/seoTemplate';
 export async function GET(request){
- if(!sessionValid())return new Response('Please sign in.',{status:401});
+ const user=await currentAdminUser();if(!user)return new Response('Please sign in.',{status:401});if(!hasPermission(user,'seo'))return new Response('Permission denied.',{status:403});
  const lines=seoTemplateLines;
  if(new URL(request.url).searchParams.get('format')==='txt')return new Response(lines.join('\n'),{headers:{'Content-Type':'text/plain; charset=utf-8','Content-Disposition':'attachment; filename="zentrix-seo-template.txt"','Cache-Control':'no-store'}});
  const headings=new Set(['What is Search Engine Optimization?','Key Benefits of SEO','Our Step-by-Step SEO Process','Frequently Asked Questions']);

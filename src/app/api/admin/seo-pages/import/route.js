@@ -1,13 +1,13 @@
 import { seoServices } from '@/lib/seoServices';
 import mammoth from 'mammoth';
 import { NextResponse } from 'next/server';
-import { sessionValid,sameOrigin } from '@/lib/adminAuth';
+import { currentAdminUser,hasPermission,sameOrigin } from '@/lib/adminAuth';
 import { DEFAULT_SEO_IMAGE } from '@/lib/seoNormalize';
 import { validateSeo } from '@/lib/seoPages';
 import { parseSeoExample } from '@/lib/seoExampleParser';
 import sanitizeHtml from 'sanitize-html';
 export async function POST(req){
- if(!sessionValid())return NextResponse.json({error:'Please sign in.'},{status:401});
+ const user=await currentAdminUser();if(!user)return NextResponse.json({error:'Please sign in.'},{status:401});if(!hasPermission(user,'seo'))return NextResponse.json({error:'Permission denied.'},{status:403});
  if(!sameOrigin(req))return NextResponse.json({error:'Invalid request.'},{status:403});
  if(Number(req.headers.get('content-length')||0)>2*1024*1024+65536)return NextResponse.json({error:'Document must be under 2 MB.'},{status:413});
  try{

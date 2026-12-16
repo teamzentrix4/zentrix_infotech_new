@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { servicesNavConfig } from './NavServicesDropdown';
 
 // The footer uses its own mobile light/dark surface; lg: keeps the desktop styling unchanged.
@@ -35,6 +36,8 @@ function ContactLink({ href, children, type = 'phone', external = false }) {
   return <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className="group flex items-center gap-3 transition-colors duration-300 hover:text-textHeading"><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 ring-inset ring-white/5 transition duration-300 group-hover:scale-105 ${style}`}><ContactIcon type={type} /></span><span>{children}</span></a>;
 }
 export default function Footer() {
+  const pathname = usePathname();
+
   return (
     <footer className="relative mt-20 overflow-hidden border-t border-border bg-white text-[#212121] dark:bg-[#0b0b0d] dark:text-white lg:bg-white lg:text-textHeading dark:lg:bg-[#0b0b0d] dark:lg:text-textHeading">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8356fb]/80 to-transparent" />
@@ -42,7 +45,7 @@ export default function Footer() {
       <div aria-hidden="true" className="pointer-events-none absolute -right-28 bottom-0 hidden h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl lg:block" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:42px_42px] lg:block" />
       <div className="relative mx-auto hidden w-11/12 max-w-[1440px] py-12 sm:w-10/12 lg:block lg:py-16">
-        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#1b1530] via-[#121218] to-[#0d2427] px-6 py-8 text-white shadow-2xl shadow-black/20 [&>div>p:last-child]:text-white sm:px-9 lg:flex lg:items-center lg:justify-between lg:px-12 lg:py-9 lg:text-white lg:[&>div>p:last-child]:text-white">
+        {pathname !== '/contact' && <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#1b1530] via-[#121218] to-[#0d2427] px-6 py-8 text-white shadow-2xl shadow-black/20 [&>div>p:last-child]:text-white sm:px-9 lg:flex lg:items-center lg:justify-between lg:px-12 lg:py-9 lg:text-white lg:[&>div>p:last-child]:text-white">
           <div aria-hidden="true" className="absolute -right-12 -top-20 h-56 w-56 rounded-full bg-[#8356fb]/30 blur-3xl" />
           <div className="relative max-w-2xl">
             <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.24em] text-[#bca8ff]">Let’s create what’s next</p>
@@ -50,8 +53,8 @@ export default function Footer() {
             <p className="mt-2 font-bodyfont text-sm text-textDescription sm:text-base">Bring us your challenge. We’ll turn it into a clear, high-impact digital experience.</p>
           </div>
           <Link href="/contact" className="relative mt-6 inline-flex items-center justify-center gap-3 rounded-xl bg-[#8356fb] px-6 py-3 font-bodyfont text-sm font-bold text-white shadow-lg shadow-[#8356fb]/25 transition duration-300 hover:-translate-y-1 hover:bg-[#9674ff] lg:mt-0">Start a conversation <span aria-hidden="true" className="text-lg leading-none">↗</span></Link>
-        </section>
-        <div className="mt-14 grid grid-cols-2 gap-x-3 gap-y-12 border-b border-white/10 pb-6 [&>section:last-child]:col-span-2 lg:grid-cols-[1.35fr_1fr_.8fr_.8fr] lg:gap-10 lg:pb-12 lg:[&>section:last-child]:col-auto">
+        </section>}
+        <div className={`${pathname === '/contact' ? 'mt-0' : 'mt-14'} grid grid-cols-2 gap-x-3 gap-y-12 border-b border-white/10 pb-6 [&>section:last-child]:col-span-2 lg:grid-cols-[1.35fr_1fr_.8fr_.8fr] lg:gap-10 lg:pb-12 lg:[&>section:last-child]:col-auto`}>
           <section className="col-span-2 max-w-md lg:col-auto">
             <Link href="/" aria-label="Zentrix Infotech home" className="inline-flex transition-transform hover:-translate-y-1">
               <img className="hidden h-9 w-auto dark:block" src="/images/zentrix-logo-white.png" width="232" height="56" alt="Zentrix Infotech" />
