@@ -56,6 +56,14 @@ CREATE TABLE IF NOT EXISTS website_content (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_by UUID REFERENCES admin_users(id) ON DELETE SET NULL
 );
+CREATE TABLE IF NOT EXISTS sitemap_custom_urls (
+  id SERIAL PRIMARY KEY,
+  url TEXT UNIQUE NOT NULL,
+  changefreq TEXT NOT NULL DEFAULT 'weekly',
+  priority NUMERIC(2,1) NOT NULL DEFAULT .8 CHECK (priority >= 0.1 AND priority <= 1.0),
+  last_modified DATE NOT NULL DEFAULT CURRENT_DATE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 CREATE TABLE IF NOT EXISTS projects (
   id SERIAL PRIMARY KEY,
   slug TEXT UNIQUE NOT NULL,
