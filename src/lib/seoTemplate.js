@@ -1,3 +1,4 @@
+import { seoServices } from './seoServices';
 // Replace the example URL and copy with the details for each new landing page.
 export const seoTemplateLines = [
   'URL: seo-services-in-moradabad',
@@ -35,6 +36,6 @@ export const seoTemplateLines = [
   'A: Yes. We can help improve local search signals and optimize your Google Business Profile.',
   'Q: Do you provide SEO performance reports?',
   'A: Yes. Regular reports can help track search visibility and identify next steps.',
-  'SERVICES: search-engine-optimization, web-development, digital-marketing',
+  `SERVICES: ${seoServices.map(service => service.slug).join(', ')}`,
   'RELATED: /services/digital-marketing/seo, /services/web-development'
 ];

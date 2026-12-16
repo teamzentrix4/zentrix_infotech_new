@@ -4,9 +4,7 @@ import sanitizeHtml from 'sanitize-html';
 import { normalizeSeoPage } from '@/lib/seoNormalize';
 import { isSeoTemplateLabel } from '@/lib/seoTemplateLabels';
 import { seoServices } from '@/lib/seoServices';
-import ServicesSection from '@/components/ServicesSection';
 import ServiceExploreCarousel from '@/components/services/ServiceExploreCarousel';
-import BuildTogetherCTA from '@/components/BuildTogetherCTA';
 import ContactForm from '@/components/ContactForm';
 import ClientLogosMarquee from '@/components/ClientLogosMarquee';
 import './seo-page.css';
@@ -47,13 +45,20 @@ export default function SEOPageRenderer({ page, relatedPages=[] }) {
       const Heading=s.headingTag;const html=s.bodyHtml?sanitizeHtml(s.bodyHtml,{allowedTags:['p','br','h2','h3','h4','strong','b','em','i','u','s','strike','code','pre','ul','ol','li','a','blockquote','img','table','thead','tbody','tr','th','td'],allowedAttributes:{a:['href','title'],img:['src','alt']},allowedSchemes:['http','https','mailto'],allowProtocolRelative:false}):'';
       const body=html?<div className="seo-rich-content" dangerouslySetInnerHTML={{__html:html}}/>:s.body?.split(/\n\s*\n/).map((v,j)=><p key={j}>{v}</p>);
       const extra=<>{s.imageUrl&&<img src={s.imageUrl} alt={s.imageAlt||''}/>} {s.bullets?.length>0&&<ul>{s.bullets.filter(Boolean).map((v,j)=><li key={j}>{v}</li>)}</ul>}</>;
-      return <section key={i} className={s.layoutType==='highlight'?'seo-content-highlight':''}>{s.layoutType==='highlight'?<div className="seo-highlight-box">{callout&&<h3>{callout}</h3>}{body}{extra}</div>:<>{heading&&<Heading>{heading}</Heading>}{callout&&<h3>{callout}</h3>}{body}{extra}</>}</section>;})}
+      const highlighted = s.layoutType === 'highlight';
+      const content = <>
+        {heading && <Heading>{heading}</Heading>}
+        {callout && callout.trim() !== heading?.trim() && <h3>{callout}</h3>}
+        {body}
+        {extra}
+      </>;
+      return <section key={i} className={highlighted ? 'seo-content-highlight' : ''}>
+        {highlighted ? <div className="seo-highlight-box">{content}</div> : content}
+      </section>;
+    })}
     {faqs.length>0&&<section className="seo-related seo-article-faq"><h2>Frequently Asked Questions</h2>{faqs.map((f,i)=><details key={i}><summary>{f.question}</summary>{f.answerHtml?<div className="seo-rich-content" dangerouslySetInnerHTML={{__html:sanitizeHtml(f.answerHtml,{allowedTags:['p','br','h2','h3','h4','strong','b','em','i','u','s','strike','code','pre','ul','ol','li','a','blockquote','img','table','thead','tbody','tr','th','td'],allowedAttributes:{a:['href','title'],img:['src','alt']},allowedSchemes:['http','https','mailto'],allowProtocolRelative:false})}}/>:<p>{f.answer}</p>}</details>)}</section>}
     </div><aside className="seo-form-card"><h2>Get a Free Consultation</h2><p>Tell us about your project and our team will get in touch.</p><ContactForm seoPage={{id:p.id,title:p.pageTitle,slug:p.slug}}/></aside></div>
-    {p.pageSections.showQuickServices&&<ServicesSection/>}
-    {p.pageSections.showMainServices&&<div className="seo-related"><ServiceExploreCarousel/></div>}
-    {p.relatedServices.length>0&&<section className="seo-related"><h2>Related Services</h2><div className="seo-related-grid">{p.relatedServices.map(slug=>seoServices.find(s=>s.slug===slug)).filter(Boolean).map(s=><Link key={s.slug} href={s.href}>{s.title} →</Link>)}</div></section>}
+    {p.pageSections.showMainServices&&<div className="seo-related"><ServiceExploreCarousel catalog={p.relatedServices.length ? seoServices.filter(s => p.relatedServices.includes(s.slug)) : undefined}/></div>}
     {(p.relatedLinks.some(l=>safeHref(l.url))||relatedPages.length>0)&&<section className="seo-related"><h2>Related links</h2><div className="seo-related-grid">{relatedPages.map(l=><Link key={l.slug} href={'/'+l.slug}>{l.title} →</Link>)}{p.relatedLinks.map((l,i)=>{const href=safeHref(l.url);return !href?null:href.startsWith('/')?<Link key={i} href={href}>{l.title} →</Link>:<a key={i} href={href} target="_blank" rel="noopener noreferrer">{l.title} ↗</a>;})}</div></section>}
-    {p.pageSections.showFinalCTA&&<BuildTogetherCTA/>}
   </div>;
 }
