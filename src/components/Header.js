@@ -1,14 +1,49 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { DesktopServicesDropdown, MobileServicesAccordion } from './NavServicesDropdown';
+import { DesktopServicesDropdown, MobileServicesAccordion, servicesNavConfig } from './NavServicesDropdown';
 
 export default function Header() {
   const [theme, setTheme] = useState('dark');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  const [menuSearch, setMenuSearch] = useState('');
+  const panelRef = useRef(null);
+  const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) {
+      setMenuSearch('');
+      return;
+    }
+    const dismissOutside = (event) => {
+      if (!panelRef.current?.contains(event.target) && !menuButtonRef.current?.contains(event.target)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const handleKey = (event) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const handleResize = () => { if (desktop.matches) setMobileMenuOpen(false); };
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('keydown', handleKey);
+    desktop.addEventListener('change', handleResize);
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside);
+      document.removeEventListener('keydown', handleKey);
+      desktop.removeEventListener('change', handleResize);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -63,6 +98,14 @@ export default function Header() {
     return pathname.startsWith(href);
   };
 
+  const query = menuSearch.trim().toLowerCase();
+  const showContact = 'contact us'.includes(query);
+  const searchResults = query ? [
+    ...navItems.filter((item) => item.href !== '/services'),
+    { name: 'All Services Overview', href: '/services' },
+    ...servicesNavConfig.flatMap((item) => [item, ...(item.children || [])]),
+  ].filter((item) => item.name.toLowerCase().includes(query)) : [];
+
   // Only the primary landing pages use a transparent header. Nested/detail
   // routes intentionally keep the regular solid navigation treatment.
   const transparentRoutes = ['/', '/services', '/products', '/projects', '/about', '/about-us', '/contact'];
@@ -82,7 +125,7 @@ export default function Header() {
       }`}
     >
       <div
-        className={`navbar w-10/12 mx-auto flex flex-row justify-between items-center xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] ${
+        className={`navbar relative w-10/12 mx-auto flex flex-row justify-between items-center xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] ${
           isTransparentNav
             ? 'rounded-2xl border border-black/10 bg-white/55 px-3 py-3 backdrop-blur-md dark:border-white/15 dark:bg-black/55 lg:border-transparent lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none'
             : ''
@@ -143,7 +186,7 @@ export default function Header() {
           {/* Theme Toggle Button */}
           <button
             onClick={toggleTheme}
-            className="border border-border rounded-lg p-2 flex items-center justify-center hover:cursor-pointer bg-[rgba(var(--nav-bg),0.5)] bg-clip-padding backdrop-filter backdrop-blur-md lg:p-2 lg:h-9 lg:w-9 xl:h-12 xl:w-12 xl:p-3 text-textHeading hover:text-navTextHover transition-colors"
+            className="hidden lg:flex border border-border rounded-lg p-2 items-center justify-center hover:cursor-pointer bg-[rgba(var(--nav-bg),0.5)] bg-clip-padding backdrop-filter backdrop-blur-md lg:p-2 lg:h-9 lg:w-9 xl:h-12 xl:w-12 xl:p-3 text-textHeading hover:text-navTextHover transition-colors"
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
             {theme === 'dark' ? (
@@ -167,6 +210,7 @@ export default function Header() {
 
           {/* Mobile Menu Hamburger */}
           <button
+            ref={menuButtonRef}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="border border-border rounded-lg p-2 flex items-center justify-center hover:cursor-pointer bg-[rgba(var(--nav-bg),0.5)] bg-clip-padding backdrop-filter backdrop-blur-md lg:p-2 lg:h-9 lg:w-9 xl:h-12 xl:w-12 xl:p-3 lg:hidden text-textHeading"
             aria-label="Toggle navigation menu"
@@ -198,12 +242,17 @@ export default function Header() {
             </div>
           </div>
         </div>
-      </div>
-
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div id="mobile-navigation" className="mobile-navigation w-10/12 mx-auto xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 lg:hidden mt-3 p-4 bg-cardBg/95 dark:bg-[#121214]/95 backdrop-blur-2xl border border-border/60 rounded-2xl flex flex-col gap-3 shadow-2xl transition-all duration-300 animate-fadeIn">
-          {navItems.map((item) => {
+        <nav ref={panelRef} id="mobile-navigation" aria-label="Mobile navigation" className="mobile-navigation lg:hidden">
+          <label className="mobile-menu-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            <input type="search" aria-label="Search pages and services" placeholder="Search pages & services" value={menuSearch} onChange={(event) => setMenuSearch(event.target.value)} />
+          </label>
+          <button type="button" role="switch" aria-label="Dark mode" aria-checked={theme === 'dark'} onClick={toggleTheme} className="mobile-menu-theme">
+            Dark mode <span className="mobile-theme-track" aria-hidden="true" />
+          </button>
+          {(query ? searchResults : navItems).map((item) => {
             if (item.name === 'Services') {
               return (
                 <MobileServicesAccordion
@@ -216,8 +265,9 @@ export default function Header() {
             return (
               <Link
                 key={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`px-4 py-2 rounded-lg font-semibold transition-all ${
+                className={`mobile-menu-link px-4 py-2 rounded-lg font-semibold transition-all ${
                   active
                     ? 'text-navTextHover bg-navBtnsBG'
                     : 'text-textHeading hover:text-navTextHover hover:bg-white/5'
@@ -228,17 +278,17 @@ export default function Header() {
               </Link>
             );
           })}
-          <div className="pt-2 border-t border-navBorder">
-            <Link
-              onClick={() => setMobileMenuOpen(false)}
-              className="CTA-Button w-full py-3 rounded-xl flex justify-center items-center font-bold text-white shadow-lg"
-              href="/contact"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </div>
+          {query && !searchResults.length && !showContact && <p className="px-4 py-3 text-sm text-textDescription" role="status">No matching pages or services.</p>}
+          {showContact && (
+            <div className="mt-2 border-t border-navBorder pt-2">
+              <Link href="/contact" className="mobile-contact w-full justify-center" onClick={() => setMobileMenuOpen(false)}>
+                Contact Us
+              </Link>
+            </div>
+          )}
+        </nav>
       )}
+      </div>
     </header>
   );
 }

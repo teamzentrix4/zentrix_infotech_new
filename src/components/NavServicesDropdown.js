@@ -351,37 +351,24 @@ export function MobileServicesAccordion({ onItemClick }) {
   const [servicesExpanded, setServicesExpanded] = useState(false);
   const [digitalMarketingExpanded, setDigitalMarketingExpanded] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
 
   const isServicesActive = pathname.startsWith('/services');
 
   return (
     <div className="w-full flex flex-col">
       {/* Services Header Row */}
-      <div
-        className={`flex items-center justify-between px-4 py-2.5 rounded-lg font-semibold transition-all ${
+      <button
+        type="button"
+        onClick={() => setServicesExpanded((expanded) => !expanded)}
+        aria-expanded={servicesExpanded}
+        className={`flex w-full min-h-11 items-center justify-between px-4 py-2.5 rounded-lg text-left font-bold transition-all ${
           isServicesActive
             ? 'text-navTextHover bg-navBtnsBG'
             : 'text-textHeading hover:text-navTextHover hover:bg-white/5'
         }`}
       >
-        <Link
-          href="/services"
-          onClick={() => onItemClick?.()}
-          className="text-base font-bold flex-1"
-        >
-          Services
-        </Link>
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setServicesExpanded((prev) => !prev);
-          }}
-          className="p-1 hover:bg-white/10 rounded-md transition-colors"
-          aria-label="Toggle services list"
-          aria-expanded={servicesExpanded}
-        >
+        <span>Services</span>
+        <span className="p-1">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="18"
@@ -399,8 +386,8 @@ export function MobileServicesAccordion({ onItemClick }) {
           >
             <path d="m6 9 6 6 6-6" />
           </svg>
-        </button>
-      </div>
+        </span>
+      </button>
 
       {/* Accordion Content */}
       {servicesExpanded && (
