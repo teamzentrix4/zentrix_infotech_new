@@ -1,16 +1,24 @@
 'use client';
 import { useState } from 'react';
 
-const services = ['Digital Marketing', 'Software Development', 'Web Development', 'App Development', 'Video Shoot & Editing'];
-const cities = ['Agra', 'Aligarh', 'Bareilly', 'Delhi', 'Ghaziabad', 'Gurugram', 'Kanpur', 'Lucknow', 'Meerut', 'Moradabad', 'Mumbai', 'Noida', 'Other'];
+import ConsultationSelect, { services, cities } from './ConsultationSelect';
 const inputClass = 'w-full py-3 px-4 rounded-xl border border-border bg-background/60 dark:bg-black/30 text-textHeading placeholder:text-textDescription/60 focus:outline-none focus:ring-2 focus:ring-[#8356FB] font-bodyfont text-xs sm:text-sm transition-all';
 const labelClass = 'font-headingfont font-bold text-xs sm:text-sm text-textHeading tracking-wide';
 
 export default function ContactForm({ seoPage = null }) {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
+  const [activeSelect, setActiveSelect] = useState('');
+  const [service, setService] = useState('');
+  const [city, setCity] = useState('');
   async function submit(event) {
     event.preventDefault();
+    if (!service) {
+      setError('Please select a service.');
+      setActiveSelect('service');
+      event.currentTarget.querySelector('[aria-haspopup=listbox]').focus();
+      return;
+    }
     setStatus('sending'); setError('');
     const data = Object.fromEntries(new FormData(event.currentTarget));
     const message = data.city ? `City: ${data.city}\n\n${data.message}` : data.message;
@@ -23,12 +31,18 @@ export default function ContactForm({ seoPage = null }) {
   }
   if (status === 'sent') return <p role="status" className="font-bodyfont text-textHeading">Thank you! Your consultation request has been received. Our team will contact you shortly.</p>;
   return <form onSubmit={submit} className="w-full flex-1 flex flex-col justify-between gap-5">
-    <label className="flex flex-col gap-2"><span className={labelClass}>Service</span><select name="service" defaultValue="" required className={inputClass}><option value="" disabled>Select Service</option>{services.map(service => <option key={service} value={service}>{service}</option>)}</select></label>
+    <div className="flex flex-col gap-2">
+      <span className={labelClass}>Service</span>
+      <ConsultationSelect name="service" value={service} placeholder="Select Service" options={services} active={activeSelect} setActive={setActiveSelect} setValue={setService} />
+    </div>
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
       <label className="flex flex-col gap-1"><span className={labelClass}>Name *</span><input className={inputClass} name="name" placeholder="Name" autoComplete="name" required /></label>
       <label className="flex flex-col gap-1"><span className={labelClass}>Phone *</span><input className={inputClass} name="phone" type="tel" placeholder="Phone No." autoComplete="tel" required /></label>
       <label className="flex flex-col gap-1"><span className={labelClass}>Email *</span><input className={inputClass} name="email" type="email" placeholder="your@gmail.com" autoComplete="email" required /></label>
-      <label className="flex flex-col gap-1"><span className={labelClass}>City</span><select className={inputClass} name="city" defaultValue=""><option value="">Select City</option>{cities.map(city => <option key={city} value={city}>{city}</option>)}</select></label>
+      <div className="flex flex-col gap-2">
+        <span className={labelClass}>City</span>
+        <ConsultationSelect name="city" value={city} placeholder="Select City" options={cities} active={activeSelect} setActive={setActiveSelect} setValue={setCity} allowClear />
+      </div>
     </div>
     <label className="flex flex-1 flex-col gap-1.5 min-h-[140px]"><span className={labelClass}>Message *</span><textarea name="message" placeholder="Tell us about your requirements..." required className={`${inputClass} flex-1 min-h-[120px] resize-y`} /></label>
     {error && <p role="alert" className="text-sm text-red-500">{error}</p>}

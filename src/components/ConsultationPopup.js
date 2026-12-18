@@ -2,33 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-const cities = [
-  'Agra', 'Aligarh', 'Bareilly', 'Delhi', 'Ghaziabad', 'Gurugram', 'Kanpur',
-  'Lucknow', 'Meerut', 'Moradabad', 'Mumbai', 'Noida', 'Other',
-];
-
-const availableServices = [
-  'Digital Marketing',
-  'Software Development',
-  'Web Development',
-  'App Development',
-  'Video Shoot & Editing',
-];
-
-function PopupSelect({ name, value, placeholder, options, active, setActive, setValue, required = false }) {
-  const expanded = active === name;
-  return (
-    <div className="consultation-select-wrap">
-      <input type="hidden" name={name} value={value} required={required} />
-      <button type="button" className={`consultation-select-trigger${value ? ' is-selected' : ''}`} onClick={() => setActive(expanded ? '' : name)} aria-haspopup="listbox" aria-expanded={expanded}>
-        <span>{value || placeholder}</span><i aria-hidden="true" />
-      </button>
-      {expanded && <div className="consultation-select-menu" role="listbox" aria-label={placeholder}>
-        {options.map((option) => <button type="button" role="option" aria-selected={value === option} className={value === option ? 'is-selected' : ''} key={option} onClick={() => { setValue(option); setActive(''); }}>{option}</button>)}
-      </div>}
-    </div>
-  );
-}
+import ConsultationSelect, { services, cities } from './ConsultationSelect';
 
 export default function ConsultationPopup() {
   const [open, setOpen] = useState(false);
@@ -120,10 +94,10 @@ export default function ConsultationPopup() {
             </div>
 
             <form onSubmit={submit} className="consultation-form">
-              <label className="consultation-field consultation-wide">
+              <div className="consultation-field consultation-wide">
                 <span>Service</span>
-                <PopupSelect name="service" value={service} placeholder="Select Service" options={availableServices} active={activeSelect} setActive={setActiveSelect} setValue={setService} required />
-              </label>
+                <ConsultationSelect name="service" value={service} placeholder="Select Service" options={services} active={activeSelect} setActive={setActiveSelect} setValue={setService} />
+              </div>
               <div className="consultation-grid">
                 <label className="consultation-field">
                   <span>Name <b>*</b></span>
@@ -137,10 +111,10 @@ export default function ConsultationPopup() {
                   <span>Email <b>*</b></span>
                   <input name="email" type="email" placeholder="your@gmail.com" autoComplete="email" required />
                 </label>
-                <label className="consultation-field">
+                <div className="consultation-field">
                   <span>City</span>
-                  <PopupSelect name="city" value={city} placeholder="Select City" options={cities} active={activeSelect} setActive={setActiveSelect} setValue={setCity} />
-                </label>
+                  <ConsultationSelect name="city" value={city} placeholder="Select City" options={cities} active={activeSelect} setActive={setActiveSelect} setValue={setCity} />
+                </div>
               </div>
               <label className="consultation-field consultation-wide">
                 <span>Message <b>*</b></span>
