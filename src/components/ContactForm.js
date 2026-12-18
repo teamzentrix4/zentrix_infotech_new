@@ -30,7 +30,7 @@ export default function ContactForm({ seoPage = null }) {
     } catch (err) { setError(err.message || 'Something went wrong. Please try again.'); setStatus('idle'); }
   }
   if (status === 'sent') return <p role="status" className="font-bodyfont text-textHeading">Thank you! Your consultation request has been received. Our team will contact you shortly.</p>;
-  return <form onSubmit={submit} className="w-full flex-1 flex flex-col justify-between gap-5">
+  return <form onSubmit={submit} className={`w-full flex-1 flex flex-col justify-between gap-5 ${seoPage ? '' : 'lg:gap-3'}`}>
     <div className="flex flex-col gap-2">
       <span className={labelClass}>Service</span>
       <ConsultationSelect name="service" value={service} placeholder="Select Service" options={services} active={activeSelect} setActive={setActiveSelect} setValue={setService} />
@@ -39,7 +39,7 @@ export default function ContactForm({ seoPage = null }) {
       <label className="flex flex-col gap-1"><span className={labelClass}>Name *</span><input className={inputClass} name="name" placeholder="Name" autoComplete="name" required /></label>
       <label className="flex flex-col gap-1"><span className={labelClass}>Phone *</span><input className={inputClass} name="phone" type="tel" placeholder="Phone No." autoComplete="tel" required /></label>
       <label className="flex flex-col gap-1"><span className={labelClass}>Email *</span><input className={inputClass} name="email" type="email" placeholder="your@gmail.com" autoComplete="email" required /></label>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 lg:gap-1">
         <span className={labelClass}>City</span>
         <ConsultationSelect name="city" value={city} placeholder="Select City" options={cities} active={activeSelect} setActive={setActiveSelect} setValue={setCity} allowClear />
       </div>

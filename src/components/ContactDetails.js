@@ -5,7 +5,7 @@ const socials = [
 ];
 
 export default function ContactDetails() {
-  return <div className="w-full lg:col-span-5 flex flex-col gap-4 sm:gap-5">
+  return <div className="w-full lg:col-span-5 flex flex-col gap-4 sm:gap-5 lg:justify-between">
     <div className="bg-cardBg border border-border rounded-2xl p-5 sm:p-6 flex items-start gap-4 shadow-sm">
       <span className="w-11 h-11 rounded-xl bg-[#8356FB]/15 text-navTextHover flex items-center justify-center shrink-0"><svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
       <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wider text-navTextHover">Get in touch</p><h2 className="mt-1 font-bold text-lg text-textHeading">Email Us</h2><a href="mailto:info@zentrixinfotech.com" className="font-bodyfont text-sm text-textDescription hover:text-navTextHover break-all">info@zentrixinfotech.com</a></div>
