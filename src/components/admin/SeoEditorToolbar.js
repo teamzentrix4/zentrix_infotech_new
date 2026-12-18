@@ -27,6 +27,7 @@ function safeUrl(value, image = false) {
 }
 export default function SeoEditorToolbar({ activeEditor, inline = false, onToggleHtml, htmlMode = false }) {
   const selection = useRef(null);
+  const imageInput = useRef(null);
   const [message, setMessage] = useState('');
   const [tableOpen, setTableOpen] = useState(false);
   const [tableConfig, setTableConfig] = useState({ columns: 3, rows: 3, header: true });
@@ -71,10 +72,42 @@ export default function SeoEditorToolbar({ activeEditor, inline = false, onToggl
     else document.execCommand(tool.command === 'link' ? 'createLink' : tool.command === 'image' ? 'insertImage' : tool.command, false, value);
     active.onChange(active.element.innerHTML);
   }
+  async function uploadImage(file) {
+    const active = activeEditor.current;
+    if (!file || !active?.element?.isConnected) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 25 * 1024 * 1024) {
+      setMessage('Choose a JPG, PNG or WebP image up to 25 MB.');
+      return;
+    }
+    const selected = window.getSelection();
+    const savedRange = selected?.rangeCount && active.element.contains(selected.anchorNode)
+      ? selected.getRangeAt(0).cloneRange() : null;
+    setMessage('Uploading image…');
+    try {
+      const data = new FormData();
+      data.append('file', file);
+      const response = await fetch('/api/admin/blog/upload', { method: 'POST', body: data });
+      const result = await response.json();
+      if (!response.ok || !result.url) throw new Error(result.error || 'Image upload failed.');
+      active.element.focus();
+      if (savedRange) {
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(savedRange);
+      }
+      document.execCommand('insertImage', false, result.url);
+      active.onChange(active.element.innerHTML);
+      setMessage('');
+    } catch (error) {
+      setMessage(error.message || 'Image upload failed.');
+    }
+  }
   return <aside className={inline ? 'seo-inline-toolbar' : 'seo-format-toolbar'} aria-label="Content formatting tools">
     {!inline && <span className="seo-format-label">EDIT</span>}
     {inline && <select aria-label="Text style" title="Text style" disabled={htmlMode} defaultValue="" onChange={e => { if(e.target.value) run({label:'Text style',command:'formatBlock',value:e.target.value}); e.target.value=''; }}><option value="">Heading</option><option value="p">Paragraph</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="h4">Heading 4</option></select>}
     {tools.map(tool => <button key={tool.label} type="button" title={tool.label} aria-label={tool.label} disabled={htmlMode} onMouseDown={e => e.preventDefault()} onClick={() => run(tool)}>{tool.text}</button>)}
+    <button type="button" title="Upload image" aria-label="Upload image" disabled={htmlMode} onMouseDown={e => e.preventDefault()} onClick={() => imageInput.current?.click()}>⇧</button>
+    <input ref={imageInput} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={e => { uploadImage(e.target.files[0]); e.target.value = ''; }} />
     {inline && <button className="seo-html-toggle" type="button" aria-pressed={htmlMode} onMouseDown={e => e.preventDefault()} onClick={onToggleHtml}>⌘ HTML</button>}
     {message && <span className="seo-format-message" role="status">{message}</span>}
     {tableOpen && <div className="seo-table-modal-backdrop" role="presentation" onMouseDown={e => e.target === e.currentTarget && setTableOpen(false)}><div className="seo-table-modal" role="dialog" aria-modal="true" aria-labelledby="seo-table-title"><div className="seo-table-modal-head"><div><strong id="seo-table-title">▦ &nbsp; Insert Dynamic Table</strong><small>Specify rows, columns, and view the live website UI preview</small></div><button type="button" aria-label="Close" onClick={() => setTableOpen(false)}>×</button></div><div className="seo-table-modal-body"><div className="seo-table-inputs"><label>Columns (Width)<input type="number" min="1" max="10" value={tableConfig.columns} onChange={e => setTableConfig(c => ({...c, columns:e.target.value}))}/><small>1 to 10 columns</small></label><label>Rows (Height)<input type="number" min="1" max="20" value={tableConfig.rows} onChange={e => setTableConfig(c => ({...c, rows:e.target.value}))}/><small>1 to 20 rows</small></label></div><label className="seo-table-header-toggle"><input type="checkbox" checked={tableConfig.header} onChange={e => setTableConfig(c => ({...c, header:e.target.checked}))}/> Include Header Row (Teal Medical Style Header)</label><div className="seo-table-preview-title"><strong>Real Live Page Preview:</strong><b>{tableConfig.rows} Rows × {tableConfig.columns} Columns</b></div><div className="seo-table-preview"><table><tbody>{Array.from({length:Math.min(5, Math.max(1, Number(tableConfig.rows)||1))}, (_, r) => <tr key={r}>{Array.from({length:Math.min(6, Math.max(1, Number(tableConfig.columns)||1))}, (_, c) => r===0 && tableConfig.header ? <th key={c}>Header {c+1}</th> : <td key={c}>Cell ({r+1}, {c+1})</td>)}</tr>)}</tbody></table></div><div className="seo-table-modal-actions"><button type="button" onClick={() => setTableOpen(false)}>Cancel</button><button type="button" className="seo-table-create" onClick={createTable}>＋ Create Table</button></div></div></div></div>}

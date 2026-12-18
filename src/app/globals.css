@@ -377,7 +377,7 @@ main a, main p, main li, main dd, main td, main th { overflow-wrap: break-word; 
 @media (min-width: 1280px) { .about-page h1 { font-size: 68px; } .about-page h2, .about-page .about-faq h2 { font-size: 48px; } }
 @media (min-width: 1536px) { .about-page h1 { font-size: 72px; } .about-page h2, .about-page .about-faq h2 { font-size: 52px; } .about-page .about-lede, .about-page .about-story p:not(.about-eyebrow), .about-page .about-vision p:not(.about-eyebrow), .about-page .about-shell > div > p:not(.about-eyebrow), .about-page .about-values-head > p, .about-page .about-faq > div > p:not(.about-eyebrow), .about-page .about-cta p:not(.about-eyebrow) { font-size: 20px; } }
 
-/* Techwara-style Exact Intro Animation */
+/* Zentrix-style Exact Intro Animation */
 @keyframes introDraw {
   to {
     stroke-dashoffset: 0;
