@@ -67,7 +67,7 @@ export default function ClientLogosMarquee() {
         </div>
 
         {/* Continuous reverse marquee (animated to right) */}
-        <div className="group w-full overflow-hidden mask-gradient-x flex select-none py-2">
+        <div className="mobile-marquee group w-full overflow-hidden mask-gradient-x flex select-none py-2">
           <div className="flex shrink-0 items-center animate-marquee-right group-hover:[animation-play-state:paused] hover:[animation-play-state:paused] gap-8 sm:gap-12 md:gap-16 pr-8 sm:pr-12 md:pr-16">
             {clientLogos.map((logo, i) => (
               <div

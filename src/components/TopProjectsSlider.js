@@ -18,7 +18,7 @@ const sliderImages = [
 export default function TopProjectsSlider() {
   return (
     <div className="imgSlider-4 w-full flex justify-center items-center mt-16 mb-10 sm:mt-20 sm:mb-12 md:mt-24 md:mb-16 lg:mt-24 lg:mb-16 xl:mt-28 xl:mb-20 overflow-x-hidden">
-      <div className="w-full overflow-hidden mask-gradient-x py-2 flex select-none">
+      <div className="mobile-marquee w-full overflow-hidden mask-gradient-x py-2 flex select-none">
         {/* Infinite Loop Track (duplicated twice for seamless animation) */}
         <div className="flex shrink-0 items-center animate-marquee-left gap-4 pr-4 sm:gap-6 sm:pr-6 xl:gap-8 xl:pr-8">
           {sliderImages.map((img, i) => (
@@ -36,6 +36,7 @@ export default function TopProjectsSlider() {
           ))}
           {sliderImages.map((img, i) => (
             <div
+              aria-hidden="true"
               key={`track2-${i}`}
               className="relative shrink-0 w-[240px] aspect-[16/9] xs:w-[270px] sm:w-[320px] md:w-[360px] lg:w-[400px] xl:w-[440px] 2xl:w-[480px] rounded-2xl sm:rounded-3xl border-2 sm:border-[3px] lg:border-4 border-border overflow-hidden bg-[#0A0A0A] flex items-center justify-center shadow-lg group"
             >

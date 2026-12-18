@@ -56,8 +56,20 @@ export default function InstagramProfileShowcase() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % INSTAGRAM_PROFILES.length), 4200);
-    return () => window.clearInterval(timer);
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+    const update = () => {
+      window.clearInterval(timer);
+      if (!motion.matches) {
+        timer = window.setInterval(() => setActive((current) => (current + 1) % INSTAGRAM_PROFILES.length), 4200);
+      }
+    };
+    update();
+    motion.addEventListener('change', update);
+    return () => {
+      window.clearInterval(timer);
+      motion.removeEventListener('change', update);
+    };
   }, []);
 
   return (

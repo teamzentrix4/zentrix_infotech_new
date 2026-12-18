@@ -170,6 +170,7 @@ export default function Header() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="border border-border rounded-lg p-2 flex items-center justify-center hover:cursor-pointer bg-[rgba(var(--nav-bg),0.5)] bg-clip-padding backdrop-filter backdrop-blur-md lg:p-2 lg:h-9 lg:w-9 xl:h-12 xl:w-12 xl:p-3 lg:hidden text-textHeading"
             aria-label="Toggle navigation menu"
+            aria-controls="mobile-navigation"
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
@@ -201,7 +202,7 @@ export default function Header() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="w-10/12 mx-auto xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 lg:hidden mt-3 p-4 bg-cardBg/95 dark:bg-[#121214]/95 backdrop-blur-2xl border border-border/60 rounded-2xl flex flex-col gap-3 shadow-2xl transition-all duration-300 animate-fadeIn">
+        <div id="mobile-navigation" className="mobile-navigation w-10/12 mx-auto xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 lg:hidden mt-3 p-4 bg-cardBg/95 dark:bg-[#121214]/95 backdrop-blur-2xl border border-border/60 rounded-2xl flex flex-col gap-3 shadow-2xl transition-all duration-300 animate-fadeIn">
           {navItems.map((item) => {
             if (item.name === 'Services') {
               return (

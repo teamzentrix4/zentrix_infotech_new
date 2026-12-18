@@ -125,6 +125,15 @@ html[data-theme="dark"] .vb2-card em { color: #211a31; }
 html[data-theme="dark"] .vb2-card i::after, html[data-theme="dark"] .vb2-badge::before { border-left-color: #211a31; }
 .vb2 .mark { background: none; animation: none; color: inherit; }
 .vb2 .wave::after { display: none; }
+@media (max-width: 600px) {
+  .vb2 { --w: min(470px, calc(100vw - 32px)); padding-inline: 16px; padding-top: 30px; }
+  .vb2-wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .vb2 h1 { font-size: clamp(1.7rem, 8vw, 2.8rem); overflow-wrap: break-word; }
+  .vb2-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .vb2-stats > div { min-width: 0; padding-inline: 4px; }
+  .vb2-stats b { font-size: clamp(1.1rem, 5vw, 1.7rem); }
+  .vb2-stats small { font-size: .75rem; overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body>

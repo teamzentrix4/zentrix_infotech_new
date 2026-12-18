@@ -156,10 +156,10 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Mobile Carousel */}
-        <div className="sm:hidden w-full overflow-hidden testimonials-mask-x py-6 px-4">
+        <div className="mobile-marquee sm:hidden w-full overflow-hidden testimonials-mask-x py-6 px-4">
           <div className="flex gap-4 animate-scroll-left w-max">
             {[...allReviews, ...allReviews].map((r, i) => (
-              <div key={`mob-${i}`} className="w-[290px] flex-shrink-0">
+              <div key={`mob-${i}`} aria-hidden={i >= allReviews.length || undefined} className="w-[min(290px,76vw)] flex-shrink-0">
                 <TestimonialCard review={r} />
               </div>
             ))}

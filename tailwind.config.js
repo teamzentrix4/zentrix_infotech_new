@@ -4,7 +4,7 @@ module.exports = {
   darkMode: 'class',
   theme: {
     screens: {
-      'xxxs': '320px',
+      'xxxs': '0px',
       'xxs': '375px',
       'xs': '425px',
       'sm': '640px',

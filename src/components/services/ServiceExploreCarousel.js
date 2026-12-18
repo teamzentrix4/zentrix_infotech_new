@@ -21,13 +21,15 @@ export default function ServiceExploreCarousel({ currentService, catalog }) {
     () => catalog ? catalog.map(item => ({ ...servicesData[item.href.slice(10)], ...item })) : NAV_SERVICE_SLUGS.map((slug) => servicesData[slug]).filter((service) => service && service.slug !== currentService),
     [currentService, catalog]
   );
-  const autoplay = useRef(Autoplay({ delay: 3800, stopOnInteraction: false, stopOnMouseEnter: false }));
+  const autoplay = useRef(Autoplay({ breakpoints: { '(prefers-reduced-motion: reduce)': { active: false } }, delay: 3800, stopOnInteraction: false, stopOnMouseEnter: false }));
   const [emblaRef] = useEmblaCarousel(
     { loop: true, align: 'start', dragFree: true, skipSnaps: false },
     [autoplay.current]
   );
   const pause = useCallback(() => autoplay.current.stop(), []);
-  const resume = useCallback(() => autoplay.current.play(), []);
+  const resume = useCallback(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) autoplay.current.play();
+  }, []);
   const onBlur = useCallback((event) => {
     if (!event.currentTarget.contains(event.relatedTarget)) resume();
   }, [resume]);

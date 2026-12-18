@@ -17,5 +17,16 @@ export default function AdsManagementBanner() {
       {platforms.map(([name,color,icon,metric], i) => { const right = i >= 4; const y = [110, 224, 338, 452][i % 4]; return <g key={name} transform={`translate(${right ? 780 : 40} ${y - 29})`}><rect className="ads-hub__card" width="180" height="58" rx="16"/><rect className="ads-hub__highlight" width="180" height="58" rx="16" style={{ animationDelay: `${i}s` }}/><circle cx="30" cy="29" r="15" fill={color}/><text className="ads-hub__icon" x="30" y="34" textAnchor="middle">{icon}</text><text className="ads-hub__name" x="54" y="26">{name}</text><text className="ads-hub__metric" x="54" y="44">{metric}</text></g>; })}
       <text className="ads-hub__caption" x="500" y="438" textAnchor="middle">Example campaign metrics</text><text className="ads-hub__count" x="500" y="468" textAnchor="middle">₹48,210</text><text className="ads-hub__caption" x="500" y="489" textAnchor="middle">Illustrative managed spend</text>
     </svg>
+    <div className="ads-hub__mobile" aria-hidden="true">
+      <strong>Ads Management</strong>
+      <div className="ads-hub__platforms">
+        {platforms.map(([name, color, icon, metric], index) => (
+          <div key={name} style={{ '--platform-color': color, animationDelay: `${index * .4}s` }}>
+            <i>{icon}</i><b>{name}</b><small>{metric}</small>
+          </div>
+        ))}
+      </div>
+      <p>₹48,210 · Illustrative managed spend</p>
+    </div>
   </div>;
 }

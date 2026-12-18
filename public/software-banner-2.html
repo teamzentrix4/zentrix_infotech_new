@@ -106,6 +106,15 @@ body { margin: 0; background: #f3f6ff; }
 .sw2-stats > div { border-image: linear-gradient(180deg,#8356fb,transparent) 1; }
 html[data-theme="dark"] .sw2 { --bg: #100e19; --ink: #f7f3ff; --muted: #b8adc9; background: radial-gradient(560px 380px at 86% 38%,rgba(131,86,251,.25),transparent 70%), radial-gradient(480px 320px at 4% 92%,rgba(131,86,251,.12),transparent 70%), radial-gradient(360px 240px at 40% 0%,rgba(199,113,215,.08),transparent 70%),var(--bg); }
 html[data-theme="dark"] .sw2-lab, html[data-theme="dark"] .sw2-toast { color: #f7f3ff; background: #211a30; border-color: #534266; }
+@media (max-width: 600px) {
+  .sw2 { --w: min(500px, calc(100vw - 32px)); padding-inline: 16px; padding-top: 30px; }
+  .sw2-wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .sw2 h1 { font-size: clamp(1.7rem, 8vw, 2.8rem); overflow-wrap: break-word; }
+  .sw2-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .sw2-stats > div { min-width: 0; padding-inline: 4px; }
+  .sw2-stats b { font-size: clamp(1.1rem, 5vw, 1.7rem); }
+  .sw2-stats small { font-size: .75rem; overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body>

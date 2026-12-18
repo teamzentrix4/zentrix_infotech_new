@@ -17,7 +17,7 @@ const VIDEO_SLOTS = [
 
 export default function VideoWorkCarousel({ videos = VIDEO_SLOTS }) {
   const autoplayPlugin = useRef(null);
-  if (!autoplayPlugin.current) autoplayPlugin.current = Autoplay({ delay: 3500, stopOnInteraction: false });
+  if (!autoplayPlugin.current) autoplayPlugin.current = Autoplay({ breakpoints: { '(prefers-reduced-motion: reduce)': { active: false } }, delay: 3500, stopOnInteraction: false });
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: 'start', skipSnaps: false },
     [autoplayPlugin.current]
@@ -34,7 +34,7 @@ export default function VideoWorkCarousel({ videos = VIDEO_SLOTS }) {
 
   function safePlay() {
     try {
-      getAutoplay()?.play?.();
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) getAutoplay()?.play?.();
     } catch {
       // Carousel controls should never block a video from opening.
     }

@@ -60,6 +60,7 @@ export default function PreviousWorkCarousel({ projects = DEFAULT_PROJECTS }) {
     [
       Autoplay({
         delay: 3000,
+        breakpoints: { '(prefers-reduced-motion: reduce)': { active: false } },
         stopOnInteraction: false,
         stopOnMouseEnter: true,
       }),
