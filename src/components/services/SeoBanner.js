@@ -10,7 +10,7 @@ const nodes = [
 export default function SeoBanner() {
   return (
     <div className="seo-banner" role="img" aria-label="Animated SEO search and analytics network">
-      <img className="seo-banner__real-hand" src="/images/seo-upright-hand.png" alt="" aria-hidden="true" />
+      <img className="seo-banner__real-hand" src="/images/seo-upright-hand.webp" alt="" aria-hidden="true" />
       <svg className="seo-banner__network" viewBox="0 0 1100 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs><radialGradient id="seoGlow"><stop stopColor="#8356fb" stopOpacity=".32"/><stop offset="1" stopColor="#8356fb" stopOpacity="0"/></radialGradient><linearGradient id="seoHand" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ddd0ff"/><stop offset=".48" stopColor="#8069b6"/><stop offset="1" stopColor="#382855"/></linearGradient></defs>
         <ellipse cx="550" cy="170" rx="420" ry="170" fill="url(#seoGlow)" />

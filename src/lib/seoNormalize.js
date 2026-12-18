@@ -1,5 +1,5 @@
 import { seoServices } from './seoServices';
-export const DEFAULT_SEO_IMAGE = '/images/web-development-hero.png';
+export const DEFAULT_SEO_IMAGE = '/images/web-development-hero.webp';
 export const DEFAULT_PAGE_SECTIONS = {  showMainServices:true, showCalculator:true,  showFooter:true };
 export function normalizeSeoPage(input={}) {
   const data=input.data || input;
