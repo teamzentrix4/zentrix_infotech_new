@@ -69,7 +69,7 @@ export default function HeroSection() {
           <div className="reveal-up flex flex-wrap justify-start sm:justify-center items-center gap-3.5 sm:gap-4 pt-1 sm:pt-2" style={{ '--reveal-delay': '0.3s', '--reveal-y': '25px', '--reveal-duration': '0.65s' }}>
             <Link
               href="/contact"
-              className="h-11 sm:h-12 px-6 sm:px-8 rounded-lg bg-white text-black hover:bg-neutral-100 font-headingfont font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-[0_4px_20px_rgba(255,255,255,0.15)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              className="hero-consultation-button h-11 sm:h-12 px-6 sm:px-8 rounded-lg bg-white text-black hover:bg-neutral-100 font-headingfont font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-[0_4px_20px_rgba(255,255,255,0.15)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer whitespace-nowrap"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar w-4 h-4 sm:w-4.5 sm:h-4.5 text-black">
                 <path d="M8 2v3"></path>

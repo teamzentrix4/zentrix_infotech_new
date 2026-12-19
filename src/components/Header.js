@@ -114,10 +114,11 @@ export default function Header() {
   // of that artwork rather than reserve a separate dark strip above it.
   const isOverlayNav = ['/contact'].includes(pathname);
   const isAboutPage = ['/about', '/about-us'].includes(pathname);
+  const isHomePage = pathname === '/';
 
   return (
     <header
-      className={`site-header w-full ${isOverlayNav ? 'absolute' : isAboutPage ? 'fixed' : 'sticky'} top-0 z-50 transition-all duration-300 flex flex-col justify-between items-center ${
+      className={`site-header w-full ${isHomePage ? 'home-header' : ''} ${isOverlayNav ? 'absolute' : isAboutPage ? 'fixed' : 'sticky'} top-0 z-50 transition-all duration-300 flex flex-col justify-between items-center ${
         isTransparentNav
           ? 'bg-transparent border-b border-transparent py-2 sm:py-2.5 xl:py-3'
           : `bg-white dark:bg-black border-b border-border/20 dark:border-white/10 py-3 sm:py-4 lg:py-5 ${
