@@ -1,12 +1,51 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 
 const phases = [['01', 'Discover', 'We listen closely to the business, people and opportunity behind the brief.'], ['02', 'Strategise', 'Together, we turn the right insight into a focused, practical roadmap.'], ['03', 'Design & build', 'Ideas become clear, useful digital experiences through disciplined execution.'], ['04', 'Launch & grow', 'We refine, measure and keep improving after the work goes live.']];
 const industries = ['Healthcare', 'Retail & e-commerce', 'Real estate', 'Manufacturing', 'Education', 'Public sector'];
 const milestones = [['THE FIRST STEP', 'Third year — an idea took shape', 'Four B.Tech students started taking on real-world work alongside college, learning what it takes to turn an idea into a useful outcome.'], ['THE BUILDING PHASE', 'Learning beyond the classroom', 'Every client brief taught us something new: how to understand the business, simplify a problem and deliver work people can actually use.'], ['A BIG MILESTONE', 'Fourth year — Zentrix became official', 'We registered Zentrix Infotech LLP and made a shared ambition accountable: to our work, our clients and each other.'], ['THE JOURNEY CONTINUES', 'From students to entrepreneurs', 'Today, we continue to grow our team, sharpen our services and work with organisations across different industries.']];
 const capabilities = [['01', 'Web experiences', 'High-performing websites and web applications that make brands easier to find, understand and trust.'], ['02', 'Mobile & software', 'Useful applications and custom systems built around how your teams and customers actually work.'], ['03', 'Design & identity', 'Clear interfaces and distinct visual systems that make every interaction feel considered.'], ['04', 'Digital growth', 'Campaigns, SEO and content strategy that turn attention into measurable business momentum.']];
 const values = [['Clarity over noise', 'We make complex decisions easier to understand, discuss and act on.'], ['Ownership matters', 'We treat every project with the care, honesty and follow-through it deserves.'], ['Progress, not perfection', 'We move deliberately, learn from what is live and make the next version better.']];
+
+function RollingStat({ value, suffix = '', decimals = 0 }) {
+  const [current, setCurrent] = useState(0);
+  const statRef = useRef(null);
+
+  useEffect(() => {
+    const element = statRef.current;
+    if (!element) return undefined;
+    let frame;
+    let started = false;
+    const target = Number(value);
+    const start = () => {
+      if (started) return;
+      started = true;
+      const startTime = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - startTime) / 1400, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCurrent(target * eased);
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        start();
+        observer.disconnect();
+      }
+    }, { threshold: 0.35 });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  return <strong ref={statRef}>{current.toFixed(decimals)}{suffix}</strong>;
+}
 
 export default function AboutPage() { return <main className="about-page overflow-hidden bg-background text-textHeading">
   <section className="about-hero relative isolate pt-28 pb-16 sm:pt-36 sm:pb-24"><div className="about-orb about-orb-one" /><div className="about-orb about-orb-two" />
@@ -18,7 +57,7 @@ export default function AboutPage() { return <main className="about-page overflo
   <section className="about-vision"><div className="about-shell grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-20"><div className="about-vision-graphic" aria-hidden="true"><div className="about-vision-grid" /><span className="vision-node node-a">Business</span><span className="vision-node node-b">Creative</span><span className="vision-node node-c">Technology</span><span className="vision-core">Z</span><svg viewBox="0 0 500 300"><path d="M250 150 L115 65 M250 150 L395 70 M250 150 L250 260" /></svg></div><div><p className="about-eyebrow">HOW WE THINK</p><h2>Technology is only useful when it creates momentum.</h2><p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">Our engineering background gives us a strong foundation; our business perspective keeps us focused on what matters. Every engagement begins with a problem worth solving, not a tool waiting to be used.</p></div></div></section>
   <section className="about-shell py-20 lg:py-28"><div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="about-eyebrow">OUR WAY OF WORKING</p><h2 className="max-w-2xl">From first conversation to continuous growth.</h2></div><p className="max-w-sm text-textDescription">A clear path lets great ideas move quickly without losing the details that make them work.</p></div><div className="about-process" aria-label="Our process">{phases.map(([no, title, text], index) => <article key={title} className="about-process-card"><span className="about-process-number">{no}</span><div className="about-process-dot" /><h3>{title}</h3><p>{text}</p><span className="about-process-arrow">{index === phases.length - 1 ? '↗' : '→'}</span></article>)}</div></section>
   <section className="about-capabilities"><div className="about-shell py-20 lg:py-28"><div className="max-w-2xl"><p className="about-eyebrow">WHAT WE BRING TO THE TABLE</p><h2>One connected partner for your digital presence.</h2><p className="mt-5 text-textDescription">From the first idea to the next phase of growth, our work brings the important pieces together—so your business does not have to coordinate disconnected teams and tools.</p></div><div className="about-capability-grid">{capabilities.map(([number, title, text]) => <article key={title}><span>{number}</span><h3>{title}</h3><p>{text}</p><a href="/services">Explore service <b>→</b></a></article>)}</div></div></section>
-  <section className="about-impact"><div className="about-shell py-20 lg:py-28"><div className="max-w-2xl"><p className="about-eyebrow">OUR IMPACT</p><h2>Progress you can see.</h2><p className="mt-4 text-textDescription">A snapshot of the relationships and digital experiences we have helped bring to life.</p></div><div className="about-stat-grid"><article><strong>250+</strong><span className="about-stat-label">Projects delivered</span></article><article><strong>270+</strong><span className="about-stat-label">Clients served</span></article><article><strong>6+</strong><span className="about-stat-label">Industries reached</span></article><article><strong>4.9<span className="about-rating-denominator">/5</span></strong><span className="about-stat-label">Client rating</span></article></div></div></section>
+  <section className="about-impact"><div className="about-shell py-20 lg:py-28"><div className="max-w-2xl"><p className="about-eyebrow">OUR IMPACT</p><h2>Progress you can see.</h2><p className="mt-4 text-textDescription">A snapshot of the relationships and digital experiences we have helped bring to life.</p></div><div className="about-stat-grid"><article><RollingStat value="250" suffix="+" /><span className="about-stat-label">Projects delivered</span></article><article><RollingStat value="270" suffix="+" /><span className="about-stat-label">Clients served</span></article><article><RollingStat value="6" suffix="+" /><span className="about-stat-label">Industries reached</span></article><article><div className="about-rating-value"><RollingStat value="4.9" decimals={1} /><span className="about-rating-denominator">/5</span></div><span className="about-stat-label">Client rating</span></article></div></div></section>
   <section className="about-shell py-20 lg:py-28"><div className="grid gap-12 lg:grid-cols-[1.05fr_.95fr] lg:items-center"><div className="about-team-photo"><img src="/images/about-team.webp" alt="A group gathered together at an event" width="2000" height="1338" loading="lazy" /></div><div><p className="about-eyebrow">THE PEOPLE BEHIND ZENTRIX</p><h2>A team grounded in purpose, tradition, and positive energy.</h2><p className="mt-6 text-base leading-relaxed text-textDescription sm:text-lg">At Zentrix, we are united by people, purpose, and a deep respect for Indian traditions. Our sacred puja reflects the values we carry forward—gratitude, positive energy, spiritual grounding, and meaningful new beginnings. With diverse minds and one shared vision, we create with faith, clarity, creativity, and commitment.</p><a href="#blueprints" className="about-link mt-7 inline-flex">See how we build <span>↓</span></a></div></div></section>
   <section className="about-shell pb-20 lg:pb-28"><div className="about-values-head"><div><p className="about-eyebrow">WHAT KEEPS US GROUNDED</p><h2>The principles behind the work.</h2></div><p>Our process is designed to be collaborative, but the way we show up is what makes it dependable.</p></div><div className="about-values-grid">{values.map(([title, text], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></section>
   <section className="about-industries"><div className="about-shell py-20 lg:py-28"><p className="about-eyebrow">WHO WE WORK WITH</p><h2>Technology that adapts to every industry.</h2><div className="about-industry-grid">{industries.map((industry, index) => <div key={industry}><span>0{index + 1}</span>{industry}<b>↗</b></div>)}</div></div></section>

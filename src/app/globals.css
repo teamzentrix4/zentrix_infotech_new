@@ -462,6 +462,30 @@ main a, main p, main li, main dd, main td, main th { overflow-wrap: break-word; 
 .light .about-page .vision-core {
   background-color: rgb(var(--card-bg));
 }
+
+/* Keep the final About CTA available on mobile, but remove it from the
+   desktop page where the footer already provides the primary conversion CTA. */
+@media (min-width: 1024px) {
+  .about-page .about-cta { display: none; }
+  .about-page > .about-shell:has(.about-faq) { padding-bottom: 2rem !important; }
+  .about-page + footer { margin-top: 0 !important; }
+  .about-page + footer > div:first-of-type { padding-top: 2rem !important; }
+}
+
+/* Distinct rolling reveal for the About impact counters. */
+.about-stat-grid article { animation: aboutStatRoll .8s both cubic-bezier(.21,.47,.32,.98); }
+.about-stat-grid article:nth-child(2) { animation-delay: .12s; }
+.about-stat-grid article:nth-child(3) { animation-delay: .24s; }
+.about-stat-grid article:nth-child(4) { animation-delay: .36s; }
+.about-rating-value { display: flex; align-items: baseline; min-height: 68px; }
+.about-rating-value > strong { min-height: 0; }
+@keyframes aboutStatRoll {
+  from { opacity: 0; transform: translateY(28px) rotateX(-12deg); }
+  to { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-stat-grid article { animation: none; }
+}
 @keyframes aboutReveal { from { opacity:0; transform:translateY(25px); } to { opacity:1; transform:translateY(0); } } @keyframes aboutFloat { 50% { transform:translateY(-30px) translateX(13px) scale(1.08); } } @keyframes aboutSpin { to { transform:rotate(360deg); } } @keyframes aboutPulse { 50% { transform:scale(1.4); opacity:.45; } } @keyframes aboutDash { to { stroke-dashoffset:-160; } }
 @media (max-width: 780px) { .about-shell { width:min(89%, 620px); }.about-hero { min-height:initial; }.about-hero-graphic { min-height:360px; }.about-process { grid-template-columns:1fr 1fr; }.about-process-card:nth-child(2) { border-right:0; }.about-process-card:nth-child(3) { border-top:1px solid rgb(var(--border)); padding-left:0; }.about-process-card:nth-child(4) { border-top:1px solid rgb(var(--border)); }.about-process-card:nth-child(3) .about-process-dot { left:0; }.about-stat-grid { grid-template-columns:1fr 1fr; }.about-industry-grid { grid-template-columns:1fr 1fr; }.about-team-placeholder { min-height:360px; }.about-blueprint-grid { grid-template-columns:1fr 1fr; }.about-growth-visual { align-items:flex-start; flex-direction:column; } }
 @media (max-width: 780px) { .about-capability-grid { grid-template-columns:1fr 1fr; }.about-values-head { display:grid; }.about-faq { grid-template-columns:1fr; gap:35px; padding:28px; } }
