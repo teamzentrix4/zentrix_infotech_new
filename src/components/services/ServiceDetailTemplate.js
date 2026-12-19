@@ -288,10 +288,10 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                       </p>
                       <div className="flex items-center gap-3 pt-1">
                         <div className="w-10 h-10 rounded-full bg-[#8356FB]/20 border border-[#8356FB]/40 flex items-center justify-center text-navTextHover font-bold text-sm">
-                          SB
+                          TB
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-textHeading font-headingfont">Sawasheri Brothers</p>
+                          <p className="text-sm font-bold text-textHeading font-headingfont">The Buyzaar Mart</p>
                           <p className="text-xs text-textDescription font-bodyfont">Retail &amp; E-Commerce Enterprise</p>
                         </div>
                       </div>
@@ -402,6 +402,30 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                         </div>
 
                         {dashboard && <section id="marketing-dashboard" className="mt-12 scroll-mt-36">{dashboard}</section>}
+                        {service.sections.marketingDashboard && (
+                          <section id="marketing-dashboard" className="mt-12 scroll-mt-36">
+                            <h2 className="font-headingfont text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 text-textHeading tracking-tight">
+                              Marketing Dashboard
+                            </h2>
+                            {service.sections.marketingDashboard}
+                          </section>
+                        )}
+                        {service.sections.whatWeProvide && (
+                          <section id="what-we-provide" className="mt-12 scroll-mt-36">
+                            <h2 className="font-headingfont text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 text-textHeading tracking-tight">
+                              What We Provide
+                            </h2>
+                            {service.sections.whatWeProvide}
+                          </section>
+                        )}
+                        {service.sections.whyZentrix && (
+                          <section id="why-zentrix" className="mt-12 scroll-mt-36">
+                            <h2 className="font-headingfont text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 text-textHeading tracking-tight">
+                              Why Choose Zentrix
+                            </h2>
+                            {service.sections.whyZentrix}
+                          </section>
+                        )}
                         {marketingContent}
 
                         {/* The Challenge Section */}

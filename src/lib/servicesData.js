@@ -42,6 +42,44 @@ export const servicesData = {
           </p>
         </>
       ),
+      marketingDashboard: (
+        <>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
+            A modern website should give your team a clear view of what is working. We build marketing dashboards that bring leads, traffic, campaigns, and conversion performance into one easy-to-understand workspace.
+          </p>
+          <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Live performance tracking:</strong> Monitor traffic sources, enquiries, conversions, and campaign performance from one place.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Actionable insights:</strong> Turn website and campaign data into clear next steps for your marketing and sales teams.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Secure team access:</strong> Give stakeholders the right reports and controls with role-based access and protected data.</li>
+          </ul>
+        </>
+      ),
+      whatWeProvide: (
+        <>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
+            From the first wireframe to post-launch support, we provide everything needed to create a reliable digital platform that looks polished, loads quickly, and supports business growth.
+          </p>
+          <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Strategy and UX:</strong> Clear information architecture, user journeys, responsive wireframes, and conversion-focused page layouts.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Frontend engineering:</strong> Fast, accessible interfaces built with React, Next.js, and reusable components.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Backend and integrations:</strong> Secure APIs, databases, CMS workflows, forms, payments, and third-party tools connected cleanly.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Launch and care:</strong> QA testing, SEO setup, performance optimisation, deployment, and ongoing maintenance when you need it.</li>
+          </ul>
+        </>
+      ),
+      whyZentrix: (
+        <>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
+            Zentrix Infotech combines design thinking, technical depth, and business understanding in one delivery team. That means fewer handoffs, faster decisions, and a website that is built around measurable outcomes—not just a visual refresh.
+          </p>
+          <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Built for performance:</strong> Lightweight code, responsive layouts, and SEO foundations help your site load fast and get discovered.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Transparent collaboration:</strong> You get clear milestones, regular updates, and working previews throughout the project.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Scalable by design:</strong> Your platform can grow with new pages, features, integrations, and content without needing a complete rebuild.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Long-term support:</strong> We remain available after launch for improvements, maintenance, and the next stage of your digital roadmap.</li>
+          </ul>
+        </>
+      ),
       theChallenge: (
         <>
           <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
