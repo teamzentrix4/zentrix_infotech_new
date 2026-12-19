@@ -998,6 +998,7 @@ pre, code { overflow-wrap: anywhere; }
 .ads-hub__pulse--second { animation-delay: 1.6s; }
 .ads-hub__orbit { fill: none; stroke: var(--hub-line); stroke-width: 1.5; stroke-dasharray: 2 8; transform-box: fill-box; transform-origin: center; animation: ads-hub-spin 18s linear infinite; }
 .ads-hub__orbit-dot { fill: #87f0f6; stroke: none; }
+.ads-hub__mobile-svg { display: none !important; }
 @keyframes ads-hub-dash { to { stroke-dashoffset: -30; } }
 @keyframes ads-hub-highlight { 0%, 11% { opacity: 1; } 16%, 100% { opacity: 0; } }
 @keyframes ads-hub-pulse { from { transform: scale(1); opacity: .5; } to { transform: scale(1.55); opacity: 0; } }
@@ -1121,41 +1122,9 @@ pre, code { overflow-wrap: anywhere; }
 
 .ads-hub__mobile { display: none; }
 @media (max-width: 639px) {
-  .ads-hub svg { display: none; }
-  .ads-hub__mobile {
-    display: grid;
-    gap: 14px;
-    padding: 16px 10px;
-    text-align: center;
-    color: var(--hub-ink);
-  }
-  .ads-hub__mobile > strong { font-size: 1.4rem; }
-  .ads-hub__mobile p { font-size: .8rem; }
-  .ads-hub__platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .ads-hub__platforms > div {
-    display: grid;
-    justify-items: center;
-    gap: 3px;
-    padding: 9px 4px;
-    border: 1px solid var(--hub-line);
-    border-radius: 12px;
-    background: var(--hub-soft);
-    font-size: .85rem;
-  }
-  .ads-hub__platforms i {
-    width: 24px;
-    line-height: 24px;
-    border-radius: 50%;
-    background: var(--platform-color);
-    color: white;
-    font-style: normal;
-  }
-}
-@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
-  .ads-hub__platforms > div { animation: ads-platform-pulse 4s ease-in-out infinite; }
-}
-@keyframes ads-platform-pulse {
-  35% { border-color: var(--platform-color); transform: translateY(-2px); }
+  .ads-hub > svg:not(.ads-hub__mobile-svg) { display: none; }
+  .ads-hub__mobile-svg { display: block !important; width: 100%; height: 100%; }
+  .ads-hub__mobile { display: none; }
 }
 
 .custom-cursor {
