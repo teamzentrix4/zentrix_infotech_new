@@ -7,6 +7,14 @@ export const metadata = {
   description: 'Zentrix Infotech builds websites, mobile apps and ordering platforms for businesses across India. Fixed-price quotes and published rates.',
   keywords: 'web development,app development,UI/UX design,custom website,React,Next.js,digital transformation,Zentrix Infotech,landing page design',
   authors: [{ name: 'Zentrix Infotech', url: 'https://www.zentrixinfotech.com' }],
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
   openGraph: {
     title: 'Zentrix Infotech — Powering Businesses with Tech',
     description: 'We build custom websites, apps, and digital experiences that help businesses grow. Expert web development, app development, and UI/UX design services.',
