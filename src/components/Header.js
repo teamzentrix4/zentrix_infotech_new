@@ -55,17 +55,11 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    // Check local storage or document class
-    const saved = localStorage.getItem('theme');
-    if (saved === 'light') {
-      setTheme('light');
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
-    } else {
-      setTheme('dark');
-      document.documentElement.classList.remove('light');
-      document.documentElement.classList.add('dark');
-    }
+    // Keep the entire site locked to the dark theme.
+    setTheme('dark');
+    document.documentElement.classList.remove('light');
+    document.documentElement.classList.add('dark');
+    localStorage.setItem('theme', 'dark');
   }, []);
 
   const toggleTheme = () => {
@@ -188,7 +182,7 @@ export default function Header() {
           {/* Theme Toggle Button */}
           <button
             onClick={toggleTheme}
-            className="hidden lg:flex border border-border rounded-lg p-2 items-center justify-center hover:cursor-pointer bg-[rgba(var(--nav-bg),0.5)] bg-clip-padding backdrop-filter backdrop-blur-md lg:p-2 lg:h-9 lg:w-9 xl:h-12 xl:w-12 xl:p-3 text-textHeading hover:text-navTextHover transition-colors"
+            className="hidden"
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
             {theme === 'dark' ? (
@@ -251,7 +245,7 @@ export default function Header() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
             <input type="search" aria-label="Search pages and services" placeholder="Search pages & services" value={menuSearch} onChange={(event) => setMenuSearch(event.target.value)} />
           </label>
-          <button type="button" role="switch" aria-label="Dark mode" aria-checked={theme === 'dark'} onClick={toggleTheme} className="mobile-menu-theme">
+          <button type="button" role="switch" aria-label="Dark mode" aria-checked="true" onClick={toggleTheme} className="hidden">
             Dark mode <span className="mobile-theme-track" aria-hidden="true" />
           </button>
           {(query ? searchResults : navItems).map((item) => {

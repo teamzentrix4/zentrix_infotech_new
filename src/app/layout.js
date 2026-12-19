@@ -41,15 +41,10 @@ export default function RootLayout({ children }) {
             __html: `
               (function() {
                 try {
-                  var theme = localStorage.getItem('theme');
                   var el = document.documentElement;
-                  if (theme === 'light') {
-                    el.classList.remove('dark');
-                    el.classList.add('light');
-                  } else {
-                    el.classList.add('dark');
-                    el.classList.remove('light');
-                  }
+                  el.classList.add('dark');
+                  el.classList.remove('light');
+                  localStorage.setItem('theme', 'dark');
                 } catch(e) {}
               })();
             `,
