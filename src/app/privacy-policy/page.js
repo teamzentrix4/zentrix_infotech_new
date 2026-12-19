@@ -72,11 +72,11 @@ export default function PrivacyPolicyPage() {
               <h2 className="font-headingfont font-bold text-xl sm:text-2xl text-textHeading">5. Contact Us</h2>
               <p className="font-bodyfont text-textDescription text-sm sm:text-base leading-relaxed">
                 If you have questions or concerns about our Privacy Policy, please reach out to us at{' '}
-                <a href="mailto:connect@zentrixinfotech.com" className="text-[#8356FB] hover:underline">
+                <a href="mailto:connect@zentrixinfotech.com" className="text-[#56e6ef] hover:underline">
                   connect@zentrixinfotech.com
                 </a>{' '}
                 or visit our{' '}
-                <Link href="/contact" className="text-[#8356FB] hover:underline">
+                <Link href="/contact" className="text-[#56e6ef] hover:underline">
                   Contact Page
                 </Link>.
               </p>

@@ -42,9 +42,9 @@ module.exports = {
         sans: ['"Darker Grotesque"', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
-        headingGradient: 'linear-gradient(13.51deg, #a997f4 27.74%, #0012b2 103.25%)',
-        ctaButton: 'linear-gradient(102.88deg, #8356fb 5.35%, #946cff 43.55%, #7953df 85.78%)',
-        ctaButtonHover: 'linear-gradient(223.63deg, #5b2bda -16.4%, #a584ff 45.98%, #5b2bda 114.93%)',
+        headingGradient: 'linear-gradient(13.51deg, #7dfff0 27.74%, #00b9e8 103.25%)',
+        ctaButton: 'linear-gradient(105deg, #00d6b8 0%, #00e5ff 52%, #00b9e8 100%)',
+        ctaButtonHover: 'linear-gradient(105deg, #00bfa4 0%, #00cfe8 52%, #009fd0 100%)',
       },
       animation: {
         'marquee-left': 'marqueeLeft 35s linear infinite',

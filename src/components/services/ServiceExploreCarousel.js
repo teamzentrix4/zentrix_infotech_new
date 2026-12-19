@@ -46,10 +46,10 @@ export default function ServiceExploreCarousel({ currentService, catalog }) {
         <div className="flex -ml-4 sm:-ml-5">
           {services.map((service) => (
             <div key={service.slug} className="min-w-0 shrink-0 grow-0 basis-[88%] pl-4 sm:basis-1/2 sm:pl-5 xl:basis-1/3">
-              <Link href={service.href || `/services/${service.slug}`} className="group relative flex h-full min-h-[390px] flex-col overflow-hidden rounded-2xl border border-border bg-cardBg p-3 sm:p-4 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none transition-all duration-300 hover:-translate-y-1 hover:border-[#8356FB] hover:shadow-[0_16px_35px_rgba(131,86,251,.18)]">
+              <Link href={service.href || `/services/${service.slug}`} className="group relative flex h-full min-h-[390px] flex-col overflow-hidden rounded-2xl border border-border bg-cardBg p-3 sm:p-4 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none transition-all duration-300 hover:-translate-y-1 hover:border-[#56e6ef] hover:shadow-[0_16px_35px_rgba(86,230,239,.18)]">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border bg-background">
-                  <img src="/images/ServiceBGDark.webp" alt="" className="absolute inset-0 hidden h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 dark:block" loading="lazy" />
-                  <img src="/images/ServiceBGLight.webp" alt="" className="absolute inset-0 block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 dark:hidden" loading="lazy" />
+                  <img src="/images/ServiceBGDark.webp" alt="" className="service-art-image absolute inset-0 hidden h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 dark:block" loading="lazy" />
+                  <img src="/images/ServiceBGLight.webp" alt="" className="service-art-image absolute inset-0 block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 dark:hidden" loading="lazy" />
                   <div className="absolute inset-0 flex items-center justify-center p-4">
                     <span className="text-center font-clashdisplay text-2xl font-semibold leading-tight text-white drop-shadow-lg transition-colors duration-200 group-hover:text-navTextHover sm:text-3xl xl:text-4xl">{service.title}</span>
                   </div>

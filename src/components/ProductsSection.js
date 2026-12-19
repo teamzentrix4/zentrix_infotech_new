@@ -53,7 +53,7 @@ export default function ProductsSection() {
         <div className="sl-product-grid w-10/12 grid grid-cols-1 md:grid-cols-2 gap-5 xxxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 xl:gap-6 xl:max-w-[1200px] 2xl:max-w-[1440px] 2xl:gap-8">
           {/* Givelyf */}
           <div className="h-full">
-            <div className="border border-border bg-cardBg group relative h-full rounded-[16px] xs:rounded-[18px] sm:rounded-3xl p-2.5 xs:p-3 sm:p-4 xl:p-5 flex flex-col justify-between overflow-hidden gap-3 xs:gap-4 sm:flex-row md:flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#8356FB]/60 transition-all duration-300">
+            <div className="border border-border bg-cardBg group relative h-full rounded-[16px] xs:rounded-[18px] sm:rounded-3xl p-2.5 xs:p-3 sm:p-4 xl:p-5 flex flex-col justify-between overflow-hidden gap-3 xs:gap-4 sm:flex-row md:flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#56e6ef]/60 transition-all duration-300">
               <div className="relative w-full aspect-[16/10] rounded-[12px] xs:rounded-[14px] sm:rounded-2xl sm:w-1/2 sm:aspect-[16/10] md:w-full md:aspect-[16/9.5] flex-shrink-0 overflow-hidden flex items-center justify-center bg-black/5 dark:bg-white/5">
                 <img
                   alt="Givelyf blood donor management dashboard"
@@ -61,8 +61,8 @@ export default function ProductsSection() {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-lg bg-white text-[#8356FB] text-[10px] sm:text-xs font-extrabold tracking-wide shadow-md z-10 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8356FB]"></span>
+                <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-lg bg-white text-[#56e6ef] text-[10px] sm:text-xs font-extrabold tracking-wide shadow-md z-10 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#56e6ef]"></span>
                   <span>Healthcare SaaS</span>
                 </div>
               </div>
@@ -85,7 +85,7 @@ export default function ProductsSection() {
                     className="group/btn w-full block"
                     aria-label="Visit Givelyf (opens in a new tab)"
                   >
-                    <div className="h-10 xs:h-11 sm:h-12 w-full flex items-center justify-between p-1.5 xs:p-1.5 sm:p-2 pl-3 xs:pl-4 sm:pl-5 rounded-lg xs:rounded-xl bg-serviceBtnBg border border-border hover:border-[#8356FB] hover:bg-[#8356FB] text-textHeading hover:text-white transition-all duration-200">
+                    <div className="h-10 xs:h-11 sm:h-12 w-full flex items-center justify-between p-1.5 xs:p-1.5 sm:p-2 pl-3 xs:pl-4 sm:pl-5 rounded-lg xs:rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200">
                       <p className="font-semibold text-xs xs:text-sm sm:text-base lg:text-lg mb-0.5 sm:mb-1">
                         Open Givelyf
                       </p>
@@ -104,7 +104,7 @@ export default function ProductsSection() {
 
           {/* ZFlow */}
           <div className="h-full">
-            <div className="border border-border bg-cardBg group relative h-full rounded-[16px] xs:rounded-[18px] sm:rounded-3xl p-2.5 xs:p-3 sm:p-4 xl:p-5 flex flex-col justify-between overflow-hidden gap-3 xs:gap-4 sm:flex-row md:flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#8356FB]/60 transition-all duration-300">
+            <div className="border border-border bg-cardBg group relative h-full rounded-[16px] xs:rounded-[18px] sm:rounded-3xl p-2.5 xs:p-3 sm:p-4 xl:p-5 flex flex-col justify-between overflow-hidden gap-3 xs:gap-4 sm:flex-row md:flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#56e6ef]/60 transition-all duration-300">
               <div className="relative w-full aspect-[16/10] rounded-[12px] xs:rounded-[14px] sm:rounded-2xl sm:w-1/2 sm:aspect-[16/10] md:w-full md:aspect-[16/9.5] flex-shrink-0 overflow-hidden flex items-center justify-center bg-black/5 dark:bg-white/5">
                 <img
                   alt="ZFlow workflow dashboard"
@@ -112,8 +112,8 @@ export default function ProductsSection() {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-lg bg-white text-[#8356FB] text-[10px] sm:text-xs font-extrabold tracking-wide shadow-md z-10 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8356FB]"></span>
+                <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-lg bg-white text-[#56e6ef] text-[10px] sm:text-xs font-extrabold tracking-wide shadow-md z-10 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#56e6ef]"></span>
                   <span>Workflow Platform</span>
                 </div>
               </div>
@@ -136,7 +136,7 @@ export default function ProductsSection() {
                     className="group/btn w-full block"
                     aria-label="Visit ZFlow (opens in a new tab)"
                   >
-                    <div className="h-10 xs:h-11 sm:h-12 w-full flex items-center justify-between p-1.5 xs:p-1.5 sm:p-2 pl-3 xs:pl-4 sm:pl-5 rounded-lg xs:rounded-xl bg-serviceBtnBg border border-border hover:border-[#8356FB] hover:bg-[#8356FB] text-textHeading hover:text-white transition-all duration-200">
+                    <div className="h-10 xs:h-11 sm:h-12 w-full flex items-center justify-between p-1.5 xs:p-1.5 sm:p-2 pl-3 xs:pl-4 sm:pl-5 rounded-lg xs:rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200">
                       <p className="font-semibold text-xs xs:text-sm sm:text-base lg:text-lg mb-0.5 sm:mb-1">
                         Visit ZFlow
                       </p>

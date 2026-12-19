@@ -45,9 +45,22 @@ export default function ConsultationPopup() {
       setActiveSelect('service');
       return;
     }
+    const form = event.currentTarget;
+    const name = form.elements.name.value.trim();
+    const phone = form.elements.phone.value.trim();
+    if (!/^[A-Za-z ]+$/.test(name)) {
+      setError('Name can contain alphabets and spaces only.');
+      form.elements.name.focus();
+      return;
+    }
+    if (!/^\d{10}$/.test(phone)) {
+      setError('Please enter a valid 10-digit phone number.');
+      form.elements.phone.focus();
+      return;
+    }
     setStatus('sending');
     setError('');
-    const data = Object.fromEntries(new FormData(event.currentTarget));
+    const data = Object.fromEntries(new FormData(form));
     const selectedCity = String(data.city || '').trim();
     const message = selectedCity ? `City: ${selectedCity}\n\n${data.message}` : data.message;
 
@@ -101,11 +114,11 @@ export default function ConsultationPopup() {
               <div className="consultation-grid">
                 <label className="consultation-field">
                   <span>Name <b>*</b></span>
-                  <input name="name" placeholder="Name" autoComplete="name" required />
+                  <input name="name" placeholder="Name" autoComplete="name" required pattern="[A-Za-z ]+" onInput={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/[^A-Za-z ]/g, ''); }} />
                 </label>
                 <label className="consultation-field">
                   <span>Phone <b>*</b></span>
-                  <input name="phone" type="tel" placeholder="Phone No." autoComplete="tel" required />
+                  <input name="phone" type="tel" placeholder="Phone No." autoComplete="tel" inputMode="numeric" maxLength={10} pattern="[0-9]{10}" required onInput={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/\D/g, '').slice(0, 10); }} />
                 </label>
                 <label className="consultation-field">
                   <span>Email <b>*</b></span>

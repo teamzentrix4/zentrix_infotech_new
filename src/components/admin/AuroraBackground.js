@@ -4,8 +4,8 @@ import * as THREE from 'three';
 import { gsap } from 'gsap';
 
 // Adjust these two colors to change the normal aurora palette.
-const COLOR_A = '#8356fb';
-const COLOR_B = '#c1a3ff';
+const COLOR_A = '#56e6ef';
+const COLOR_B = '#a3f4f7';
 const vertex = `varying vec2 vUv; void main(){vUv=uv;gl_Position=vec4(position,1.);}`;
 const fragment = `
 uniform float uTime,uIntensity,uIntro,uSuccess,uMobile; uniform vec2 uResolution,uMouse; uniform vec3 uColorA,uColorB; varying vec2 vUv;

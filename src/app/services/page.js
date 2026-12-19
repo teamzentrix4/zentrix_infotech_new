@@ -87,7 +87,7 @@ export default function ServicesPage() {
   const renderServiceCard = (service) => (
     <div
       key={service.slug}
-      className="border border-border bg-cardBg group relative h-full rounded-[16px] xs:rounded-[18px] sm:rounded-3xl p-2.5 xs:p-3 sm:p-4 xl:p-5 flex flex-col overflow-hidden transition-all duration-300 gap-3 xs:gap-4 sm:gap-6 sm:flex-row lg:flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#8356FB]/60"
+      className="border border-border bg-cardBg group relative h-full rounded-[16px] xs:rounded-[18px] sm:rounded-3xl p-2.5 xs:p-3 sm:p-4 xl:p-5 flex flex-col overflow-hidden transition-all duration-300 gap-3 xs:gap-4 sm:gap-6 sm:flex-row lg:flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#56e6ef]/60"
     >
       {/* Visual Header linking to Service Detail */}
       <Link
@@ -97,7 +97,7 @@ export default function ServicesPage() {
         <img
           alt={service.title.replace('\n', ' ')}
           loading="lazy"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="service-art-image object-cover transition-transform duration-500 group-hover:scale-105"
           style={{ position: 'absolute', height: '100%', width: '100%', left: '0', top: '0', right: '0', bottom: '0', color: 'transparent' }}
           src="/images/ServiceBGDark.webp"
         />
@@ -134,7 +134,7 @@ export default function ServicesPage() {
             aria-label={`Explore Service — ${service.title.replace('\n', ' ')}`}
             href={`/services/${service.slug}`}
           >
-            <div className="h-10 xs:h-11 sm:h-12 w-full flex items-center justify-between p-1.5 xs:p-1.5 sm:p-2 pl-3 xs:pl-4 sm:pl-5 rounded-lg xs:rounded-xl bg-serviceBtnBg border border-border hover:border-[#8356FB] hover:bg-[#8356FB] text-textHeading hover:text-white transition-all duration-200">
+            <div className="h-10 xs:h-11 sm:h-12 w-full flex items-center justify-between p-1.5 xs:p-1.5 sm:p-2 pl-3 xs:pl-4 sm:pl-5 rounded-lg xs:rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200">
               <p className="font-semibold text-xs xs:text-sm sm:text-base lg:text-lg mb-0.5 sm:mb-1">
                 Explore Service
               </p>
@@ -226,7 +226,7 @@ export default function ServicesPage() {
             {servicesList.slice(3, 6).map(renderServiceCard)}
 
             {/* MVP Service Card */}
-            <div className="border border-border bg-cardBg group relative h-full rounded-[16px] xs:rounded-[18px] sm:rounded-3xl p-2.5 xs:p-3 sm:p-4 xl:p-5 flex flex-col overflow-hidden transition-all duration-300 gap-3 xs:gap-4 sm:gap-6 sm:flex-row lg:flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#8356FB]/60">
+            <div className="border border-border bg-cardBg group relative h-full rounded-[16px] xs:rounded-[18px] sm:rounded-3xl p-2.5 xs:p-3 sm:p-4 xl:p-5 flex flex-col overflow-hidden transition-all duration-300 gap-3 xs:gap-4 sm:gap-6 sm:flex-row lg:flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#56e6ef]/60">
               <Link
                 href="/services/mvp-development"
                 className="relative w-full aspect-[3/2] rounded-[12px] xs:rounded-[14px] sm:rounded-2xl sm:aspect-[1.2] sm:w-1/2 sm:basis-1/2 md:aspect-[1.2] min-h-[140px] xs:min-h-[160px] sm:min-h-0 flex-shrink-0 overflow-hidden flex flex-col justify-between bg-white dark:bg-white p-4 sm:p-5 lg:p-6 lg:w-full lg:basis-auto lg:flex-1 lg:min-h-[340px] xl:min-h-[360px] lg:aspect-auto z-0 cursor-pointer"
@@ -253,7 +253,7 @@ export default function ServicesPage() {
                 </p>
                 <div className="flex flex-col gap-2.5">
                   <Link
-                    className="group/btn h-10 xs:h-11 sm:h-12 w-full flex items-center justify-between p-1.5 xs:p-1.5 sm:p-2 pl-3 xs:pl-4 sm:pl-5 rounded-lg xs:rounded-xl bg-serviceBtnBg border border-border hover:border-[#8356FB] hover:bg-[#8356FB] text-textHeading hover:text-white transition-all duration-200"
+                    className="group/btn h-10 xs:h-11 sm:h-12 w-full flex items-center justify-between p-1.5 xs:p-1.5 sm:p-2 pl-3 xs:pl-4 sm:pl-5 rounded-lg xs:rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200"
                     href="/services/mvp-development"
                   >
                     <p className="font-semibold text-xs xs:text-sm sm:text-base lg:text-lg mb-0.5 sm:mb-1">

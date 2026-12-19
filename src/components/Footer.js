@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { servicesNavConfig } from './NavServicesDropdown';
 
 // The footer uses its own mobile light/dark surface; lg: keeps the desktop styling unchanged.
-const linkClass = 'group inline-flex w-fit items-center gap-2 font-bodyfont text-sm leading-6 text-[#525252] dark:text-[#adadad] lg:text-textDescription transition-all duration-300 hover:translate-x-1 hover:text-[#8356fb] dark:hover:text-[#bca8ff]';
+const linkClass = 'group inline-flex w-fit items-center gap-2 font-bodyfont text-sm leading-6 text-[#525252] dark:text-[#adadad] lg:text-textDescription transition-all duration-300 hover:translate-x-1 hover:text-[#56e6ef] dark:hover:text-[#a8f4f9]';
 const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/zentrixinfotech', icon: 'linkedin' },
   { label: 'Instagram', href: 'https://www.instagram.com/zentrixinfotech/', icon: 'instagram' },
@@ -32,27 +32,27 @@ function SocialIcon({ type }) {
 }
 
 function ContactLink({ href, children, type = 'phone', external = false }) {
-  const style = type === 'phone' ? 'bg-emerald-500/10 text-emerald-500' : type === 'email' ? 'bg-[#8356fb]/10 text-[#8356fb]' : 'bg-[#8356fb]/10 text-[#8356fb]';
+  const style = type === 'phone' ? 'bg-emerald-500/10 text-emerald-500' : type === 'email' ? 'bg-[#56e6ef]/10 text-[#56e6ef]' : 'bg-[#56e6ef]/10 text-[#56e6ef]';
   return <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className="group flex items-center gap-3 transition-colors duration-300 hover:text-textHeading"><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 ring-inset ring-white/5 transition duration-300 group-hover:scale-105 ${style}`}><ContactIcon type={type} /></span><span>{children}</span></a>;
 }
 export default function Footer() {
   const pathname = usePathname();
 
   return (
-    <footer className="relative mt-20 overflow-hidden border-t border-border bg-white text-[#212121] dark:bg-[#0b0b0d] dark:text-white lg:bg-white lg:text-textHeading dark:lg:bg-[#0b0b0d] dark:lg:text-textHeading">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8356fb]/80 to-transparent" />
-      <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-1/3 hidden h-96 w-96 rounded-full bg-[#8356fb]/15 blur-3xl lg:block" />
+    <footer className="relative mt-20 overflow-hidden border-t border-border bg-white text-[#212121] dark:bg-[#0b0d0d] dark:text-white lg:bg-white lg:text-textHeading dark:lg:bg-[#0b0d0d] dark:lg:text-textHeading">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#56e6ef]/80 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-1/3 hidden h-96 w-96 rounded-full bg-[#56e6ef]/15 blur-3xl lg:block" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-28 bottom-0 hidden h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl lg:block" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:42px_42px] lg:block" />
       <div className="relative mx-auto hidden w-11/12 max-w-[1440px] py-12 sm:w-10/12 lg:block lg:py-16">
-        {pathname !== '/contact' && <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#1b1530] via-[#121218] to-[#0d2427] px-6 py-8 text-white shadow-2xl shadow-black/20 [&>div>p:last-child]:text-white sm:px-9 lg:flex lg:items-center lg:justify-between lg:px-12 lg:py-9 lg:text-white lg:[&>div>p:last-child]:text-white">
-          <div aria-hidden="true" className="absolute -right-12 -top-20 h-56 w-56 rounded-full bg-[#8356fb]/30 blur-3xl" />
+        {pathname !== '/contact' && <section className="footer-cta relative overflow-hidden rounded-3xl border px-6 py-8 shadow-2xl shadow-black/20 sm:px-9 lg:flex lg:items-center lg:justify-between lg:px-12 lg:py-9">
+          <div aria-hidden="true" className="absolute -right-12 -top-20 h-56 w-56 rounded-full bg-[#56e6ef]/30 blur-3xl" />
           <div className="relative max-w-2xl">
-            <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.24em] text-[#bca8ff]">Let’s create what’s next</p>
+            <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.24em] text-[#a8f4f9]">Let’s create what’s next</p>
             <h2 className="mt-2 font-headingfont text-3xl font-bold leading-none sm:text-4xl">Have an idea worth building?</h2>
             <p className="mt-2 font-bodyfont text-sm text-textDescription sm:text-base">Bring us your challenge. We’ll turn it into a clear, high-impact digital experience.</p>
           </div>
-          <Link href="/contact" className="relative mt-6 inline-flex items-center justify-center gap-3 rounded-xl bg-[#8356fb] px-6 py-3 font-bodyfont text-sm font-bold text-white shadow-lg shadow-[#8356fb]/25 transition duration-300 hover:-translate-y-1 hover:bg-[#9674ff] lg:mt-0">Start a conversation <span aria-hidden="true" className="text-lg leading-none">↗</span></Link>
+          <Link href="/contact" className="relative mt-6 inline-flex items-center justify-center gap-3 rounded-xl bg-[#56e6ef] px-6 py-3 font-bodyfont text-sm font-bold text-white shadow-lg shadow-[#56e6ef]/25 transition duration-300 hover:-translate-y-1 hover:bg-[#74edf6] lg:mt-0">Start a conversation <span aria-hidden="true" className="text-lg leading-none">↗</span></Link>
         </section>}
         <div className={`${pathname === '/contact' ? 'mt-0' : 'mt-14'} grid grid-cols-2 gap-x-3 gap-y-12 border-b border-white/10 pb-6 [&>section:last-child]:col-span-2 lg:grid-cols-[1.35fr_1fr_.8fr_.8fr] lg:gap-10 lg:pb-12 lg:[&>section:last-child]:col-auto`}>
           <section className="col-span-2 max-w-md lg:col-auto">
@@ -60,7 +60,7 @@ export default function Footer() {
               <img className="hidden h-9 w-auto dark:block" src="/images/zentrix-logo-white.png" width="232" height="56" alt="Zentrix Infotech" />
               <img className="h-9 w-auto dark:hidden" src="/images/zentrix-logo.png" width="232" height="56" alt="Zentrix Infotech" />
             </Link>
-            {/* <div className="mt-6 flex items-center gap-3"><span className="h-px w-8 bg-[#8356fb]" /><p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-[#bca8ff]">Digital growth partner</p></div>
+            {/* <div className="mt-6 flex items-center gap-3"><span className="h-px w-8 bg-[#56e6ef]" /><p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-[#a8f4f9]">Digital growth partner</p></div>
             <h2 className="mt-3 font-headingfont text-3xl font-bold tracking-tight sm:text-4xl">Zentrix Infotech</h2> */}
             <p className="mt-3 font-bodyfont text-base leading-7 text-[#525252] dark:text-[#adadad] lg:text-textDescription">Transforming ideas into useful digital products, memorable experiences, and sustainable growth.</p>
             <div className="mt-7 space-y-4 font-bodyfont text-sm leading-6 text-[#525252] dark:text-[#adadad] lg:text-textDescription">
@@ -71,35 +71,35 @@ export default function Footer() {
             </div>
           </section>
           <section>
-            <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-[#bca8ff]">Explore</p>
+            <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-teal-800 dark:text-[#a8f4f9]">Explore</p>
             <h2 className="mt-2 font-headingfont text-xl font-bold">Services</h2>
-            <nav aria-label="Services links" className="mt-5 flex flex-col gap-3">{servicesNavConfig.map((service) => <Link key={service.href} className={linkClass} href={service.href}><span className="h-1 w-1 rounded-full bg-[#8356fb] opacity-0 transition group-hover:opacity-100" />{service.name}</Link>)}</nav>
-            <Link href="/services" className="mt-6 inline-flex items-center gap-2 font-bodyfont text-sm font-bold text-[#bca8ff] transition hover:gap-3">View all services <span aria-hidden="true">→</span></Link>
+            <nav aria-label="Services links" className="mt-5 flex flex-col gap-3">{servicesNavConfig.map((service) => <Link key={service.href} className={linkClass} href={service.href}><span className="h-1 w-1 rounded-full bg-[#56e6ef] opacity-0 transition group-hover:opacity-100" />{service.name}</Link>)}</nav>
+            <Link href="/services" className="mt-6 inline-flex items-center gap-2 font-bodyfont text-sm font-bold text-teal-800 dark:text-[#a8f4f9] transition hover:gap-3">View all services <span aria-hidden="true">→</span></Link>
           </section>
           <section className="justify-self-end lg:justify-self-auto">
-            <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-[#bca8ff]">Discover</p>
+            <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-teal-800 dark:text-[#a8f4f9]">Discover</p>
             <h2 className="mt-2 font-headingfont text-xl font-bold">Company</h2>
             <nav aria-label="Company links" className="mt-5 flex flex-col gap-3"><Link className={linkClass} href="/about">About us</Link><Link className={linkClass} href="/projects">Our work</Link><Link className={linkClass} href="/products">Products</Link><Link className={linkClass} href="/blog">Blog</Link><Link className={linkClass} href="/contact">Contact us</Link></nav>
           </section>
           <section>
-            <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-[#bca8ff]">Stay connected</p>
+            <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-teal-800 dark:text-[#a8f4f9]">Stay connected</p>
             <h3 className="mt-2 font-headingfont text-xl font-bold">Follow our journey</h3>
             <p className="mt-3 max-w-[190px] font-bodyfont text-sm leading-6 text-textDescription">Insights, ideas, and work we’re proud to share.</p>
-            <div className="mt-5 flex gap-3">{socialLinks.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow Zentrix Infotech on ${social.label}`} className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-textDescription transition duration-300 hover:-translate-y-1 hover:border-[#8356fb]/50 hover:bg-[#8356fb]/10 hover:text-[#bca8ff]"><SocialIcon type={social.icon} /></a>)}</div>
+            <div className="mt-5 flex gap-3">{socialLinks.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow Zentrix Infotech on ${social.label}`} className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-textDescription transition duration-300 hover:-translate-y-1 hover:border-[#56e6ef]/50 hover:bg-[#56e6ef]/10 hover:text-[#a8f4f9]"><SocialIcon type={social.icon} /></a>)}</div>
           </section>
         </div>
         <div className="flex flex-col gap-3 pt-3 font-bodyfont text-xs text-textDescription sm:flex-row sm:items-center sm:justify-between lg:pt-6"><p>&copy; {new Date().getFullYear()} Zentrix Infotech LLP.   All rights reserved.</p></div>
       </div>
-      <div className="relative flex min-h-[247px] flex-col items-center justify-center bg-[#faf8ff] px-4 py-12 text-[#24202f] dark:bg-[#0b0717] dark:text-white lg:hidden">
-        <p className="font-bodyfont text-sm font-normal tracking-wide text-[#6e657a] dark:text-[#aaa1bb]">FOLLOW US ON</p>
+      <div className="relative flex min-h-[247px] flex-col items-center justify-center bg-[#f8fefe] px-4 py-12 text-[#202d2e] dark:bg-[#071516] dark:text-white lg:hidden">
+        <p className="font-bodyfont text-sm font-normal tracking-wide text-[#657878] dark:text-[#a1b8b9]">FOLLOW US ON</p>
         <div className="mt-4 flex items-center gap-4">
           {mobileSocialLinks.map((social) => (
-            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow Zentrix Infotech on ${social.label}`} className="grid h-11 w-11 place-items-center rounded-[9px] border border-[#ded9e8] bg-white text-[#625a6d] transition hover:border-[#8356fb] hover:bg-[#8356fb]/15 hover:text-[#8356fb] dark:border-[#342b4d] dark:bg-[#100b20] dark:text-[#c4bfd0] dark:hover:text-white">
+            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow Zentrix Infotech on ${social.label}`} className="grid h-11 w-11 place-items-center rounded-[9px] border border-[#d9e6e7] bg-white text-[#5a6b6b] transition hover:border-[#56e6ef] hover:bg-[#56e6ef]/15 hover:text-[#56e6ef] dark:border-[#2b494b] dark:bg-[#0b1d1f] dark:text-[#bfcecf] dark:hover:text-white">
               <SocialIcon type={social.icon} />
             </a>
           ))}
         </div>
-        <p className="mt-4 font-bodyfont text-xs text-[#4d465a] dark:text-[#f0edf5]">© {new Date().getFullYear()}. All Rights Reserved By Zentrix Infotech LLP</p>
+        <p className="mt-4 font-bodyfont text-xs text-[#465858] dark:text-[#edf4f4]">© {new Date().getFullYear()}. All Rights Reserved By Zentrix Infotech LLP</p>
       </div>
     </footer>
   );

@@ -145,7 +145,7 @@ export default function ProductsPage() {
           <div className="w-10/12 grid grid-cols-1 lg:grid-cols-2 gap-6 xxxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 xl:gap-8 xl:max-w-[1300px] 2xl:max-w-[1440px]">
             {productsList.map((product) => (
               <div key={product.id} className="h-full">
-                <div className="border border-border bg-cardBg group relative h-full rounded-2xl sm:rounded-3xl p-3 sm:p-5 flex flex-col justify-between overflow-hidden gap-4 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#8356FB]/60 transition-all duration-300">
+                <div className="border border-border bg-cardBg group relative h-full rounded-2xl sm:rounded-3xl p-3 sm:p-5 flex flex-col justify-between overflow-hidden gap-4 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#56e6ef]/60 transition-all duration-300">
                   {/* Product Cover Image Container */}
                   <div className="relative w-full aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center bg-black/10 dark:bg-black/30 border border-border/40">
                     <img
@@ -154,8 +154,8 @@ export default function ProductsPage() {
                       src={product.image}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-3 py-1 rounded-md sm:rounded-lg bg-white/95 dark:bg-[#111]/95 text-[#8356FB] text-[10px] sm:text-xs font-extrabold tracking-wide shadow-md z-10 flex items-center gap-1.5 border border-[#8356FB]/20 backdrop-blur-md">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#8356FB]"></span>
+                    <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-3 py-1 rounded-md sm:rounded-lg bg-white/95 dark:bg-[#111]/95 text-[#56e6ef] text-[10px] sm:text-xs font-extrabold tracking-wide shadow-md z-10 flex items-center gap-1.5 border border-[#56e6ef]/20 backdrop-blur-md">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#56e6ef]"></span>
                       <span>{product.badge}</span>
                     </div>
                   </div>
@@ -193,7 +193,7 @@ export default function ProductsPage() {
                           className="group/btn w-full block"
                           aria-label={`Open ${product.title} in a new tab`}
                         >
-                          <div className="h-11 sm:h-12 w-full flex items-center justify-between px-4 sm:px-5 rounded-xl bg-serviceBtnBg border border-border hover:border-[#8356FB] hover:bg-[#8356FB] text-textHeading hover:text-white transition-all duration-200">
+                          <div className="h-11 sm:h-12 w-full flex items-center justify-between px-4 sm:px-5 rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200">
                             <span className="font-semibold text-xs sm:text-sm lg:text-base">
                               {product.buttonText}
                             </span>
@@ -212,7 +212,7 @@ export default function ProductsPage() {
                           className="group/btn w-full block"
                           aria-label={`View ${product.title}`}
                         >
-                          <div className="h-11 sm:h-12 w-full flex items-center justify-between px-4 sm:px-5 rounded-xl bg-serviceBtnBg border border-border hover:border-[#8356FB] hover:bg-[#8356FB] text-textHeading hover:text-white transition-all duration-200">
+                          <div className="h-11 sm:h-12 w-full flex items-center justify-between px-4 sm:px-5 rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200">
                             <span className="font-semibold text-xs sm:text-sm lg:text-base">
                               {product.buttonText}
                             </span>

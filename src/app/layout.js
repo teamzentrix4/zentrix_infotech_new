@@ -9,10 +9,10 @@ export const metadata = {
   authors: [{ name: 'Zentrix Infotech', url: 'https://www.zentrixinfotech.com' }],
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
     ],
-    shortcut: '/favicon.ico',
+    shortcut: '/favicon.svg',
     apple: '/apple-touch-icon.png',
   },
   openGraph: {

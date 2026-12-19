@@ -84,7 +84,7 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
 
                     <Link
                       href={service.ctaHref}
-                      className="h-9 sm:h-10 flex items-center justify-between pl-3.5 sm:pl-4 pr-2 gap-2.5 sm:gap-3 rounded-xl bg-serviceBtnBg border border-border hover:border-[#8356FB] hover:bg-[#8356FB] text-textHeading hover:text-white transition-all duration-200 group/live shadow-sm"
+                      className="h-9 sm:h-10 flex items-center justify-between pl-3.5 sm:pl-4 pr-2 gap-2.5 sm:gap-3 rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200 group/live shadow-sm"
                     >
                       <span className="font-semibold text-xs sm:text-sm font-headingfont whitespace-nowrap">
                         {service.ctaText}
@@ -274,7 +274,7 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
 
                   {/* Client Testimonial Card */}
                   <div className="border border-border bg-cardBg/70 rounded-2xl p-5 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#8356FB]/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#56e6ef]/10 rounded-full blur-3xl pointer-events-none"></div>
                     <div className="flex flex-col gap-3 max-w-[50rem]">
                       <div className="flex items-center gap-1 text-[#F5A623]">
                         {[...Array(5)].map((_, i) => (
@@ -287,7 +287,7 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                         &ldquo;Partnering with Zentrix Infotech completely redefined how our brand performs online. From technical architecture planning to launch, the delivery was spotless, and we saw a direct 3x spike in qualified customer inquiries within 30 days of release.&rdquo;
                       </p>
                       <div className="flex items-center gap-3 pt-1">
-                        <div className="w-10 h-10 rounded-full bg-[#8356FB]/20 border border-[#8356FB]/40 flex items-center justify-center text-navTextHover font-bold text-sm">
+                        <div className="w-10 h-10 rounded-full bg-[#56e6ef]/20 border border-[#56e6ef]/40 flex items-center justify-center text-navTextHover font-bold text-sm">
                           TB
                         </div>
                         <div>
@@ -521,12 +521,12 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                 <div key={item.slug} className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
                   <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x p-0">
                     <div className="PostCard group relative list-none h-full bg-cardBg border border-border rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-300 flex flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none">
-                      <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#8356FB]/25 via-[#946CFF]/12 to-transparent pointer-events-none"></div>
+                      <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#56e6ef]/25 via-[#6cedf4]/12 to-transparent pointer-events-none"></div>
                       <Link
                         className="relative z-10 flex flex-col gap-3.5 h-full p-3 sm:p-5 lg:p-6 text-textHeading group justify-between"
                         href={`/services/${item.slug}`}
                       >
-                        <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(131,86,251,0.18)]">
+                        <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(86,230,239,0.18)]">
                           <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
                             <img
                               alt={item.title}
@@ -577,12 +577,12 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                         }`}
                       >
                         <div className="PostCard group relative list-none h-full bg-cardBg border border-border rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-300 flex flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none">
-                          <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#8356FB]/25 via-[#946CFF]/12 to-transparent pointer-events-none"></div>
+                          <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#56e6ef]/25 via-[#6cedf4]/12 to-transparent pointer-events-none"></div>
                           <Link
                             className="relative z-10 flex flex-col gap-3.5 h-full p-3 sm:p-5 lg:p-6 text-textHeading group justify-between"
                             href={`/services/${item.slug}`}
                           >
-                            <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(131,86,251,0.18)]">
+                            <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(86,230,239,0.18)]">
                               <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
                                 <img
                                   alt={item.title}

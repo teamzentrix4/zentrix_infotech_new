@@ -67,12 +67,12 @@ const allReviews = [...col1Reviews, ...col2Reviews, ...col3Reviews];
 
 function TestimonialCard({ review }) {
   return (
-    <div className="border border-border bg-cardBg shadow-none group relative w-full flex flex-col justify-between items-start rounded-3xl p-5 sm:p-6 transition-all duration-300 gap-5 overflow-hidden hover:border-[#8356FB]/60">
+    <div className="border border-border bg-cardBg shadow-none group relative w-full flex flex-col justify-between items-start rounded-3xl p-5 sm:p-6 transition-all duration-300 gap-5 overflow-hidden hover:border-[#56e6ef]/60">
       <p className="w-full text-textDescription font-bodyfont text-xs sm:text-sm leading-relaxed">
         {review.text}
       </p>
       <div className="w-full flex flex-row gap-3 items-center pt-4 border-t border-border">
-        <div className="w-10 h-10 flex justify-center items-center rounded-full bg-[#8356FB] text-white text-sm font-bold flex-shrink-0">
+        <div className="w-10 h-10 flex justify-center items-center rounded-full bg-[#56e6ef] text-white text-sm font-bold flex-shrink-0">
           {review.initials}
         </div>
         <div className="flex flex-col justify-center items-start leading-tight">

@@ -77,10 +77,10 @@ export default function ProcessSection() {
           {steps.map((step, index) => (
             <div
               key={index}
-              className="bg-cardBg border border-border rounded-[20px] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden h-[240px] shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#8356FB]/60 transition-all duration-300 group"
+              className="bg-cardBg border border-border rounded-[20px] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden h-[240px] shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#56e6ef]/60 transition-all duration-300 group"
             >
               <div className="w-full flex items-start">
-                <span className="font-headingfont font-extrabold text-[80px] sm:text-[90px] lg:text-[100px] leading-[64px] tracking-[-3px] text-transparent bg-clip-text bg-gradient-to-b from-black/[0.12] to-transparent to-[85%] dark:from-[#404040] dark:to-[#111111] dark:to-[87.5%] select-none group-hover:dark:from-[#8356FB]/60 transition-all duration-300">
+                <span className="font-headingfont font-extrabold text-[80px] sm:text-[90px] lg:text-[100px] leading-[64px] tracking-[-3px] text-transparent bg-clip-text bg-gradient-to-b from-black/[0.12] to-transparent to-[85%] dark:from-[#404040] dark:to-[#111111] dark:to-[87.5%] select-none group-hover:dark:from-[#56e6ef]/60 transition-all duration-300">
                   {step.num}
                 </span>
               </div>

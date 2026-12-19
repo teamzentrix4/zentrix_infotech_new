@@ -8,7 +8,7 @@ const platforms = [
 export default function AdsManagementBanner() {
   return <div className="ads-hub" role="img" aria-label="Ads management hub connecting eight advertising platforms. Metrics shown are illustrative.">
     <svg viewBox="0 0 1000 562.5" aria-hidden="true">
-      <defs><radialGradient id="ads-hub-gradient" cx="35%" cy="30%" r="85%"><stop stopColor="#a98aff"/><stop offset="1" stopColor="#4b2f9b"/></radialGradient></defs>
+      <defs><radialGradient id="ads-hub-gradient" cx="35%" cy="30%" r="85%"><stop stopColor="#8af0f6"/><stop offset="1" stopColor="#2f8d93"/></radialGradient></defs>
       {platforms.map((item, i) => { const right = i >= 4; const y = [110, 224, 338, 452][i % 4]; const path = `M${right ? 780 : 220},${y} C${right ? 660 : 340},${y} ${right ? 620 : 380},281 500,281`; return <g key={item[0]}><path className="ads-hub__wire" d={path}/><path className="ads-hub__flow" d={path} style={{ animationDelay: `${i * -.35}s` }}/><circle className="ads-hub__particle" r="5"><animateMotion dur={`${2.6 + (i % 4) * .25}s`} begin={`${i * .4}s`} repeatCount="indefinite" path={path}/></circle></g>; })}
       <circle className="ads-hub__pulse" cx="500" cy="281" r="92"/><circle className="ads-hub__pulse ads-hub__pulse--second" cx="500" cy="281" r="92"/>
       <g className="ads-hub__orbit"><circle cx="500" cy="281" r="118"/><circle className="ads-hub__orbit-dot" cx="500" cy="163" r="6"/></g>

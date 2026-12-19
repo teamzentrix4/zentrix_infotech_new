@@ -112,11 +112,12 @@ export default function Header() {
   const isTransparentNav = transparentRoutes.includes(pathname);
   // These pages start with a visual hero, so the navigation should sit on top
   // of that artwork rather than reserve a separate dark strip above it.
-  const isOverlayNav = ['/about', '/about-us', '/contact'].includes(pathname);
+  const isOverlayNav = ['/contact'].includes(pathname);
+  const isAboutPage = ['/about', '/about-us'].includes(pathname);
 
   return (
     <header
-      className={`site-header w-full ${isOverlayNav ? 'absolute' : 'sticky'} top-0 z-50 transition-all duration-300 flex flex-col justify-between items-center ${
+      className={`site-header w-full ${isOverlayNav ? 'absolute' : isAboutPage ? 'fixed' : 'sticky'} top-0 z-50 transition-all duration-300 flex flex-col justify-between items-center ${
         isTransparentNav
           ? 'bg-transparent border-b border-transparent py-2 sm:py-2.5 xl:py-3'
           : `bg-white dark:bg-black border-b border-border/20 dark:border-white/10 py-3 sm:py-4 lg:py-5 ${
@@ -202,7 +203,7 @@ export default function Header() {
                 <path d="m19.07 4.93-1.41 1.41"></path>
               </svg>
             ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-moon h-5 w-5 xxxs:h-4 xxxs:w-4 xl:w-5 xl:h-5 text-[#8356FB]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-moon h-5 w-5 xxxs:h-4 xxxs:w-4 xl:w-5 xl:h-5 text-[#56e6ef]">
                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
               </svg>
             )}
@@ -235,7 +236,7 @@ export default function Header() {
           <div className="flex justify-center items-center xxxs:hidden sm:hidden lg:flex">
             <div className="w-full flex justify-center items-center lg:text-sm xl:text-lg xl:h-12">
               <Link className="h-full w-full" href="/contact">
-                <div className="CTA-Button h-full w-full flex justify-center items-center whitespace-nowrap font-semibold transition-all duration-300 text-white px-6 py-3 rounded-lg xl:px-6 xl:py-2 xxxs:py-2 sm:py-2 lg:px-4 lg:py-2">
+                <div className="CTA-Button header-contact-button h-full w-full flex justify-center items-center whitespace-nowrap font-semibold transition-all duration-300 text-white px-6 py-3 rounded-lg xl:px-6 xl:py-2 xxxs:py-2 sm:py-2 lg:px-4 lg:py-2">
                   Contact Us
                 </div>
               </Link>
@@ -281,7 +282,7 @@ export default function Header() {
           {query && !searchResults.length && !showContact && <p className="px-4 py-3 text-sm text-textDescription" role="status">No matching pages or services.</p>}
           {showContact && (
             <div className="mt-2 border-t border-navBorder pt-2">
-              <Link href="/contact" className="mobile-contact w-full justify-center" onClick={() => setMobileMenuOpen(false)}>
+              <Link href="/contact" className="mobile-contact header-contact-button w-full justify-center" onClick={() => setMobileMenuOpen(false)}>
                 Contact Us
               </Link>
             </div>

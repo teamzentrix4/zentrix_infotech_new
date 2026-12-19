@@ -73,7 +73,7 @@ export default function FAQSection() {
           </span>
           <div
             className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 xxxs:w-7 xxxs:h-7 bg-workIconBg text-textHeading ${
-              isOpen ? 'rotate-45 bg-[#8356FB] text-white' : ''
+              isOpen ? 'rotate-45 bg-[#56e6ef] text-white' : ''
             }`}
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-plus w-4 h-4 xxxs:w-3.5 xxxs:h-3.5">

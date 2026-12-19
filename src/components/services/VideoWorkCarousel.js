@@ -81,10 +81,10 @@ export default function VideoWorkCarousel({ videos = VIDEO_SLOTS }) {
                   setActiveVideo(video);
                   safePlay();
                 }}
-                className="group block w-full touch-pan-y overflow-hidden rounded-2xl border border-border bg-cardBg text-left shadow-sm hover:border-[#8356FB] hover:shadow-[0_0_25px_rgba(131,86,251,0.25)] transition-all disabled:cursor-default"
+                className="group block w-full touch-pan-y overflow-hidden rounded-2xl border border-border bg-cardBg text-left shadow-sm hover:border-[#56e6ef] hover:shadow-[0_0_25px_rgba(86,230,239,0.25)] transition-all disabled:cursor-default"
                 aria-label={video.src ? `Play ${video.title}` : `${video.title} video coming soon`}
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-[linear-gradient(135deg,#16152f,#2a1e53_55%,#103d50)]">
+                <div className="relative aspect-[4/5] overflow-hidden bg-[linear-gradient(135deg,#152b2e,#2a1e53_55%,#103d50)]">
                   {video.src ? (
                     <video src={video.src} autoPlay muted loop playsInline preload="metadata" className="pointer-events-none w-full h-full object-cover" />
                   ) : (
@@ -100,11 +100,11 @@ export default function VideoWorkCarousel({ videos = VIDEO_SLOTS }) {
       </div>
 
       {activeVideo && typeof document !== 'undefined' && createPortal(
-        <div className="fixed inset-0 z-[9999] min-h-[100dvh] bg-[#090713]/90 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Video player" onClick={closeVideo}>
-          <div className="relative w-full max-w-4xl rounded-3xl overflow-hidden border border-white/15 bg-[#121024] shadow-[0_25px_90px_rgba(0,0,0,.6)]" onClick={(event) => event.stopPropagation()}>
+        <div className="fixed inset-0 z-[9999] min-h-[100dvh] bg-[#071112]/90 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Video player" onClick={closeVideo}>
+          <div className="relative w-full max-w-4xl rounded-3xl overflow-hidden border border-white/15 bg-[#102123] shadow-[0_25px_90px_rgba(0,0,0,.6)]" onClick={(event) => event.stopPropagation()}>
             <div className="relative bg-black">
               <video src={activeVideo.src} controls autoPlay muted={false} playsInline className="w-full max-h-[76vh] bg-black object-contain" />
-              <button type="button" onClick={closeVideo} aria-label="Close video" title="Close" className="absolute right-4 top-4 grid h-14 w-14 place-items-center rounded-full border border-white/30 bg-[#11101dcc] text-4xl font-light leading-none text-white shadow-lg transition hover:border-[#bca8ff] hover:bg-[#8356FB]">×</button>
+              <button type="button" onClick={closeVideo} aria-label="Close video" title="Close" className="absolute right-4 top-4 grid h-14 w-14 place-items-center rounded-full border border-white/30 bg-[#101b1dcc] text-4xl font-light leading-none text-white shadow-lg transition hover:border-[#a8f4f9] hover:bg-[#56e6ef]">×</button>
             </div>
           </div>
         </div>,

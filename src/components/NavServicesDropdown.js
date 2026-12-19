@@ -230,7 +230,7 @@ export function DesktopServicesDropdown() {
             animationTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
-          <div className="min-w-[270px] bg-navBg/95 dark:bg-[#0f0e17]/95 light:bg-white/95 backdrop-blur-xl border border-navBorder rounded-xl p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.25)] flex flex-col gap-0.5">
+          <div className="min-w-[270px] bg-navBg/95 dark:bg-[#0e1617]/95 light:bg-white/95 backdrop-blur-xl border border-navBorder rounded-xl p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.25)] flex flex-col gap-0.5">
 
             {servicesNavConfig.map((item, idx) => {
               const hasChildren = Boolean(item.children && item.children.length > 0);
@@ -306,7 +306,7 @@ export function DesktopServicesDropdown() {
                         animationTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
                       }}
                     >
-                      <div className="min-w-[240px] bg-navBg/95 dark:bg-[#0f0e17]/95 light:bg-white/95 backdrop-blur-xl border border-navBorder rounded-xl p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.25)] flex flex-col gap-0.5">
+                      <div className="min-w-[240px] bg-navBg/95 dark:bg-[#0e1617]/95 light:bg-white/95 backdrop-blur-xl border border-navBorder rounded-xl p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.25)] flex flex-col gap-0.5">
                         {item.children.map((sub, subIdx) => {
                           const isSubActive = pathname === sub.href;
                           return (
@@ -464,7 +464,7 @@ export function MobileServicesAccordion({ onItemClick }) {
 
                   {/* Sub-items (SEO, SMO, Ads) */}
                   {digitalMarketingExpanded && (
-                    <div className="mt-1 pl-3 py-1 flex flex-col gap-1 border-l-2 border-[#8356FB]/40 ml-3 animate-fadeIn">
+                    <div className="mt-1 pl-3 py-1 flex flex-col gap-1 border-l-2 border-[#56e6ef]/40 ml-3 animate-fadeIn">
                       {item.children.map((sub) => {
                         const isSubActive = pathname === sub.href;
                         return (

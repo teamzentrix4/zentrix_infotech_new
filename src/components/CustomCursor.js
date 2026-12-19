@@ -54,7 +54,7 @@ export default function CustomCursor() {
         opacity: visible ? (isHovered ? 0.75 : 0.85) : 0,
         width: isHovered ? '32px' : '16px',
         height: isHovered ? '32px' : '16px',
-        backgroundColor: '#8356FB',
+        backgroundColor: '#56e6ef',
       }}
       aria-hidden="true"
     />

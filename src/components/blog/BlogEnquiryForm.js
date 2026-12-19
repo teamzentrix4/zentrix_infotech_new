@@ -86,7 +86,7 @@ export default function BlogEnquiryForm() {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Name"
-                className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#8356FB] text-sm sm:text-base transition-all"
+                className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all"
               />
             </div>
 
@@ -103,7 +103,7 @@ export default function BlogEnquiryForm() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="Email"
-                className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#8356FB] text-sm sm:text-base transition-all"
+                className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all"
               />
             </div>
           </div>
@@ -122,7 +122,7 @@ export default function BlogEnquiryForm() {
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="Phone"
-                className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#8356FB] text-sm sm:text-base transition-all"
+                className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all"
               />
             </div>
 
@@ -137,7 +137,7 @@ export default function BlogEnquiryForm() {
                   name="service"
                   value={formData.service}
                   onChange={handleChange}
-                  className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading focus:outline-none focus:ring-2 focus:ring-[#8356FB] text-sm sm:text-base transition-all appearance-none cursor-pointer pr-10"
+                  className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all appearance-none cursor-pointer pr-10"
                 >
                   <option value="" className="bg-cardBg text-textDescription">Select a Service</option>
                   {servicesList.map(s => (
@@ -165,7 +165,7 @@ export default function BlogEnquiryForm() {
               value={formData.message}
               onChange={handleChange}
               placeholder="Tell us about your project..."
-              className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#8356FB] text-sm sm:text-base transition-all resize-none leading-relaxed"
+              className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all resize-none leading-relaxed"
             />
           </div>
 
@@ -177,7 +177,7 @@ export default function BlogEnquiryForm() {
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="w-full mt-2 py-4 px-6 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white font-headingfont font-bold text-base sm:text-lg transition-all duration-200 shadow-[0_6px_20px_rgba(37,99,235,0.4)] hover:shadow-[0_8px_25px_rgba(37,99,235,0.5)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 group/btn"
+            className="CTA-Button w-full mt-2 py-4 px-6 rounded-xl text-slate-950 font-headingfont font-bold text-base sm:text-lg shadow-lg shadow-cyan-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navTextHover disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 group/btn"
           >
             <span>{status === 'submitting' ? 'Submitting...' : 'Submit Enquiry'}</span>
           </button>

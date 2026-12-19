@@ -69,11 +69,11 @@ export default function TermsPage() {
               <h2 className="font-headingfont font-bold text-xl sm:text-2xl text-textHeading">5. Contact Information</h2>
               <p className="font-bodyfont text-textDescription text-sm sm:text-base leading-relaxed">
                 For questions regarding these Terms, contact us at{' '}
-                <a href="mailto:connect@zentrixinfotech.com" className="text-[#8356FB] hover:underline">
+                <a href="mailto:connect@zentrixinfotech.com" className="text-[#56e6ef] hover:underline">
                   connect@zentrixinfotech.com
                 </a>{' '}
                 or call{' '}
-                <a href="tel:+917248800839" className="text-[#8356FB] hover:underline">
+                <a href="tel:+917248800839" className="text-[#56e6ef] hover:underline">
                   +91 72488 00839
                 </a>.
               </p>

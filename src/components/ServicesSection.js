@@ -79,7 +79,7 @@ export default function ServicesSection() {
             {services.map((service, index) => (
               <div
                 key={index}
-                className="sl-serviceCard border border-border bg-cardBg group relative rounded-[16px] xs:rounded-[18px] sm:rounded-3xl p-2.5 xs:p-3 sm:p-4 xl:p-5 flex flex-col overflow-hidden transition-all duration-300 gap-3 xs:gap-4 sm:gap-6 sm:flex-row lg:flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#8356FB]/60"
+                className="sl-serviceCard border border-border bg-cardBg group relative rounded-[16px] xs:rounded-[18px] sm:rounded-3xl p-2.5 xs:p-3 sm:p-4 xl:p-5 flex flex-col overflow-hidden transition-all duration-300 gap-3 xs:gap-4 sm:gap-6 sm:flex-row lg:flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-[#56e6ef]/60"
               >
                 {/* Visual Header with Background Art & Title */}
                 <Link
@@ -89,13 +89,13 @@ export default function ServicesSection() {
                   <img
                     alt={service.title.replace('\n', ' ')}
                     src="/images/ServiceBGDark.webp"
-                    className="hidden object-cover dark:block absolute inset-0 w-full h-full transition-transform duration-500 group-hover:scale-105"
+                    className="service-art-image hidden object-cover dark:block absolute inset-0 w-full h-full transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
                   <img
                     alt={service.title.replace('\n', ' ')}
                     src="/images/ServiceBGLight.webp"
-                    className="block object-cover dark:hidden absolute inset-0 w-full h-full transition-transform duration-500 group-hover:scale-105"
+                    className="service-art-image block object-cover dark:hidden absolute inset-0 w-full h-full transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-3 z-10">
@@ -135,7 +135,7 @@ export default function ServicesSection() {
                       aria-label={`Explore Service — ${service.title.replace('\n', ' ')}`}
                       href={`/services/${service.badgeParam}`}
                     >
-                      <div className="h-10 xs:h-11 sm:h-12 w-full flex items-center justify-between p-1.5 xs:p-1.5 sm:p-2 pl-3 xs:pl-4 sm:pl-5 rounded-lg xs:rounded-xl bg-serviceBtnBg border border-border hover:border-[#8356FB] hover:bg-[#8356FB] text-textHeading hover:text-white transition-all duration-200">
+                      <div className="h-10 xs:h-11 sm:h-12 w-full flex items-center justify-between p-1.5 xs:p-1.5 sm:p-2 pl-3 xs:pl-4 sm:pl-5 rounded-lg xs:rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200">
                         <p className="font-semibold text-xs xs:text-sm sm:text-base lg:text-lg mb-0.5 sm:mb-1">
                           Explore Service
                         </p>
