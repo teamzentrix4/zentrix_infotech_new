@@ -31,12 +31,21 @@ export default function SEOPageRenderer({ page, relatedPages=[] }) {
   const baseUrl='https://www.zentrixinfotech.com';
   const autoSchema=[{'@context':'https://schema.org','@type':'WebPage',name:p.pageTitle,url:baseUrl+'/'+p.slug,description:p.metadata.metaDescription||p.shortDescription},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:baseUrl+'/'},{'@type':'ListItem',position:2,name:p.pageTitle,item:baseUrl+'/'+p.slug}]}];
   const schemas=[...customList,...autoSchema.filter(a=>!customList.some(x=>x?.['@type']===a['@type'])),...(faqSchema?[faqSchema]:[])];
+  const consultationHref=safeHref(h.primaryButtonLink)||'/contact';
   return <div className="seo-page">
     {schemas.length>0&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schemas.length===1?schemas[0]:schemas).replace(/</g,'\\u003c')}}/>}
     <nav className="seo-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true"> / </span><span>{p.pageTitle}</span></nav>
     <div className={'seo-hero'+(lightHero?' seo-hero-light':'')} style={{backgroundColor:h.backgroundColor}}>
       {h.imageUrl&&<><img className="seo-hero-background" src={h.imageUrl} alt="" aria-hidden="true" onError={e=>{e.currentTarget.style.display='none';if(e.currentTarget.nextElementSibling)e.currentTarget.nextElementSibling.style.display='none';if(isLightColor(h.backgroundColor))e.currentTarget.closest('.seo-hero')?.classList.add('seo-hero-light');}}/><span className="seo-hero-overlay" aria-hidden="true"/></>}
-    <header className="seo-introduction seo-introduction-custom" style={{backgroundColor:h.backgroundColor}}>{h.badge&&<span className="seo-intro-badge">{h.badge}</span>}<h1>{h.h1}</h1>{h.subtitle&&<p>{h.subtitle}</p>}{h.description&&<p>{h.description}</p>}<div className="seo-intro-actions">{h.primaryButtonText&&safeHref(h.primaryButtonLink)&&<Link href={safeHref(h.primaryButtonLink)}>{h.primaryButtonText} →</Link>}{h.secondaryButtonText&&safeHref(h.secondaryButtonLink)&&<Link href={safeHref(h.secondaryButtonLink)}>{h.secondaryButtonText}</Link>}{h.phoneWhatsapp&&/^[+0-9\s()-]{7,25}$/.test(h.phoneWhatsapp)&&<a href={'tel:'+h.phoneWhatsapp.replace(/[^+0-9]/g,'')}>Call {h.phoneWhatsapp}</a>}</div>{h.stats?.length>0&&<div className="seo-intro-stats">{h.stats.map((s,i)=><div key={i}><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>}</header>
+    <header className="seo-introduction seo-introduction-custom" style={{backgroundColor:h.backgroundColor}}>
+      {h.badge&&<span className="seo-intro-badge">{h.badge}</span>}
+      <h1>{h.h1}</h1>
+      {h.subtitle&&<p>{h.subtitle}</p>}
+      {h.description&&<p>{h.description}</p>}
+      <div className="seo-intro-actions">
+        <Link href={consultationHref}>Get a Consultation <span aria-hidden="true">→</span></Link>
+      </div>
+    </header>
     </div>
     <ClientLogosMarquee/>
     <div className="seo-content-grid"><div className="seo-content">{p.contentSections.map((s,i)=>{const heading=isSeoTemplateLabel(s.heading)?'':s.heading;
