@@ -76,7 +76,7 @@
 .vb2-card { position: absolute; width: 27%; aspect-ratio: 9/15; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden;
   box-shadow: 8px 8px 0 var(--ink); animation: vb2-float 5s ease-in-out infinite; z-index: 2; }
 .vb2-card.a { left: -2%; top: 2%; --r: -9deg; background: linear-gradient(160deg, #ffd23f, #ff7a3d); }
-.vb2-card.b { right: -3%; bottom: 0; --r: 8deg; background: linear-gradient(160deg, #6f8bff, #b05cff); animation-delay: -2.4s; }
+.vb2-card.b { right: -3%; bottom: 0; --r: 8deg; background: linear-gradient(160deg, #6f8bff, #5cefea); animation-delay: -2.4s; }
 @keyframes vb2-float { 0%, 100% { transform: rotate(var(--r)) translateY(0); } 50% { transform: rotate(var(--r)) translateY(-14px); } }
 .vb2-card i { position: absolute; left: 50%; top: 44%; width: 38%; aspect-ratio: 1; transform: translate(-50%, -50%);
   border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
@@ -113,18 +113,27 @@
 /* ===== end ===== */
 body { margin: 0; background: #f5efe4; }
 /* Website light and dark themes */
-.vb2 { --paper: #f9f7ff; --ink: #211a31; --red: #8356fb; --yellow: #d9c7ff; --muted: #6f687e; background: linear-gradient(rgba(131,86,251,.06) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, rgba(131,86,251,.06) 1px, transparent 1px) 0 0 / 44px 44px, radial-gradient(520px 340px at 88% 30%, rgba(131,86,251,.18), transparent 70%), radial-gradient(460px 300px at 5% 85%, rgba(181,148,255,.2), transparent 70%), var(--paper); }
+.vb2 { --paper: #f7fefe; --ink: #1a2e2f; --red: #56e6ef; --yellow: #c7f8fa; --muted: #687b7c; background: linear-gradient(rgba(86,230,239,.06) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, rgba(86,230,239,.06) 1px, transparent 1px) 0 0 / 44px 44px, radial-gradient(520px 340px at 88% 30%, rgba(86,230,239,.18), transparent 70%), radial-gradient(460px 300px at 5% 85%, rgba(148,242,246,.2), transparent 70%), var(--paper); }
 .vb2 .wave::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'><path d='M0 5 Q6 0 12 5 T24 5' fill='none' stroke='%238356fb' stroke-width='3' stroke-linecap='round'/></svg>"); }
-.vb2-card.a { background: linear-gradient(160deg, #cfbaff, #8356fb); }
-.vb2-card.b { background: linear-gradient(160deg, #82a3ff, #b05cff); }
-html[data-theme="dark"] .vb2 { --paper: #100e19; --ink: #f4efff; --red: #a17cff; --yellow: #c2a4ff; --muted: #b8adc9; background: linear-gradient(rgba(166,136,255,.06) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, rgba(166,136,255,.06) 1px, transparent 1px) 0 0 / 44px 44px, radial-gradient(520px 340px at 88% 30%, rgba(131,86,251,.22), transparent 70%), radial-gradient(460px 300px at 5% 85%, rgba(131,86,251,.12), transparent 70%), var(--paper); }
-html[data-theme="dark"] .vb2-stripe { background: repeating-linear-gradient(115deg, #21182e 0 20px, #fff 20px 40px); }
-html[data-theme="dark"] .vb2-stick { background: repeating-linear-gradient(65deg, #21182e 0 20px, #fff 20px 40px); }
-html[data-theme="dark"] .vb2-prod, html[data-theme="dark"] .vb2-badge::after { color: #211a31; }
-html[data-theme="dark"] .vb2-card em { color: #211a31; }
-html[data-theme="dark"] .vb2-card i::after, html[data-theme="dark"] .vb2-badge::before { border-left-color: #211a31; }
+.vb2-card.a { background: linear-gradient(160deg, #baf7f9, #56e6ef); }
+.vb2-card.b { background: linear-gradient(160deg, #82a3ff, #5cefea); }
+html[data-theme="dark"] .vb2 { --paper: #0e1818; --ink: #effdfe; --red: #7ceff5; --yellow: #a4f4f7; --muted: #adc6c6; background: linear-gradient(rgba(136,240,247,.06) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, rgba(136,240,247,.06) 1px, transparent 1px) 0 0 / 44px 44px, radial-gradient(520px 340px at 88% 30%, rgba(86,230,239,.22), transparent 70%), radial-gradient(460px 300px at 5% 85%, rgba(86,230,239,.12), transparent 70%), var(--paper); }
+html[data-theme="dark"] .vb2-stripe { background: repeating-linear-gradient(115deg, #182c2c 0 20px, #fff 20px 40px); }
+html[data-theme="dark"] .vb2-stick { background: repeating-linear-gradient(65deg, #182c2c 0 20px, #fff 20px 40px); }
+html[data-theme="dark"] .vb2-prod, html[data-theme="dark"] .vb2-badge::after { color: #1a2e2f; }
+html[data-theme="dark"] .vb2-card em { color: #1a2e2f; }
+html[data-theme="dark"] .vb2-card i::after, html[data-theme="dark"] .vb2-badge::before { border-left-color: #1a2e2f; }
 .vb2 .mark { background: none; animation: none; color: inherit; }
 .vb2 .wave::after { display: none; }
+@media (max-width: 600px) {
+  .vb2 { --w: min(470px, calc(100vw - 32px)); padding-inline: 16px; padding-top: 30px; }
+  .vb2-wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .vb2 h1 { font-size: clamp(1.7rem, 8vw, 2.8rem); overflow-wrap: break-word; }
+  .vb2-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .vb2-stats > div { min-width: 0; padding-inline: 4px; }
+  .vb2-stats b { font-size: clamp(1.1rem, 5vw, 1.7rem); }
+  .vb2-stats small { font-size: .75rem; overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body>

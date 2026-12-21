@@ -9,7 +9,7 @@ export default function LogoIntro() {
 
   useEffect(() => {
     try {
-      if (typeof window !== 'undefined' && sessionStorage.getItem('zentrix_intro_done')) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('zentrix_intro_done')) {
         setShow(false);
         const navLogo = document.getElementById('nav-logo-container');
         if (navLogo) {

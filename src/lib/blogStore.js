@@ -16,7 +16,39 @@ export function cleanBlog(body) {
   return [title, slug, excerpt, content, text(body.featured_image, 2000) || null, text(body.category, 100), Array.isArray(body.tags) ? body.tags.map(v => text(v, 60)).filter(Boolean).slice(0, 30) : [], body.status === 'published' ? 'published' : 'draft', date, text(body.seo_title, 200), text(body.seo_description, 1000), canonical || null];
 }
 
+const g = globalThis;
+const POSTS_CACHE_TTL_MS = 60_000;
+const POSTS_STALE_TTL_MS = 300_000;
+
+export function invalidatePublicPostsCache() {
+  g.__publicPostsCache = null;
+}
+
+async function fetchPublicPostsFromDb() {
+  if (g.__publicPostsInflight) return g.__publicPostsInflight;
+  g.__publicPostsInflight = pool
+    .query(
+      "SELECT slug, title, excerpt, featured_image, category, published_at FROM blog_posts WHERE status = 'published' AND published_at <= now() ORDER BY published_at DESC"
+    )
+    .then(({ rows }) => {
+      g.__publicPostsCache = { rows, fetchedAt: Date.now() };
+      return rows;
+    })
+    .finally(() => {
+      g.__publicPostsInflight = null;
+    });
+  return g.__publicPostsInflight;
+}
+
 export async function publicPosts() {
-  const { rows } = await pool.query("SELECT * FROM blog_posts WHERE status = 'published' AND published_at <= now() ORDER BY published_at DESC");
-  return rows;
+  const cached = g.__publicPostsCache;
+  if (cached) {
+    const age = Date.now() - cached.fetchedAt;
+    if (age < POSTS_CACHE_TTL_MS) return cached.rows;
+    if (age < POSTS_STALE_TTL_MS) {
+      fetchPublicPostsFromDb().catch(() => {});
+      return cached.rows;
+    }
+  }
+  return fetchPublicPostsFromDb();
 }

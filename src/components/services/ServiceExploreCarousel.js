@@ -16,22 +16,25 @@ const NAV_SERVICE_SLUGS = [
   'app-development',
   'video-shoot-editing',
 ];
-export default function ServiceExploreCarousel({ currentService }) {
+export default function ServiceExploreCarousel({ currentService, catalog }) {
   const services = useMemo(
-    () => NAV_SERVICE_SLUGS.map((slug) => servicesData[slug]).filter((service) => service && service.slug !== currentService),
-    [currentService]
+    () => catalog ? catalog.map(item => ({ ...servicesData[item.href.slice(10)], ...item })) : NAV_SERVICE_SLUGS.map((slug) => servicesData[slug]).filter((service) => service && service.slug !== currentService),
+    [currentService, catalog]
   );
-  const autoplay = useRef(Autoplay({ delay: 3800, stopOnInteraction: false, stopOnMouseEnter: false }));
+  const autoplay = useRef(Autoplay({ breakpoints: { '(prefers-reduced-motion: reduce)': { active: false } }, delay: 3800, stopOnInteraction: false, stopOnMouseEnter: false }));
   const [emblaRef] = useEmblaCarousel(
     { loop: true, align: 'start', dragFree: true, skipSnaps: false },
     [autoplay.current]
   );
   const pause = useCallback(() => autoplay.current.stop(), []);
-  const resume = useCallback(() => autoplay.current.play(), []);
+  const resume = useCallback(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) autoplay.current.play();
+  }, []);
   const onBlur = useCallback((event) => {
     if (!event.currentTarget.contains(event.relatedTarget)) resume();
   }, [resume]);
 
+  if (!services.length) return null;
   return (
     <section className="w-full" aria-labelledby="explore-services-heading">
       <div className="mb-6 flex flex-col gap-2 sm:mb-7">
@@ -43,10 +46,10 @@ export default function ServiceExploreCarousel({ currentService }) {
         <div className="flex -ml-4 sm:-ml-5">
           {services.map((service) => (
             <div key={service.slug} className="min-w-0 shrink-0 grow-0 basis-[88%] pl-4 sm:basis-1/2 sm:pl-5 xl:basis-1/3">
-              <Link href={`/services/${service.slug}`} className="group relative flex h-full min-h-[390px] flex-col overflow-hidden rounded-2xl border border-border bg-cardBg p-3 sm:p-4 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none transition-all duration-300 hover:-translate-y-1 hover:border-[#8356FB] hover:shadow-[0_16px_35px_rgba(131,86,251,.18)]">
+              <Link href={service.href || `/services/${service.slug}`} className="group relative flex h-full min-h-[390px] flex-col overflow-hidden rounded-2xl border border-border bg-cardBg p-3 sm:p-4 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none transition-all duration-300 hover:-translate-y-1 hover:border-[#56e6ef] hover:shadow-[0_16px_35px_rgba(86,230,239,.18)]">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border bg-background">
-                  <img src="/images/ServiceBGDark.webp" alt="" className="absolute inset-0 hidden h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 dark:block" loading="lazy" />
-                  <img src="/images/ServiceBGLight.webp" alt="" className="absolute inset-0 block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 dark:hidden" loading="lazy" />
+                  <img src="/images/ServiceBGDark.webp" alt="" className="service-art-image absolute inset-0 hidden h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 dark:block" loading="lazy" />
+                  <img src="/images/ServiceBGLight.webp" alt="" className="service-art-image absolute inset-0 block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 dark:hidden" loading="lazy" />
                   <div className="absolute inset-0 flex items-center justify-center p-4">
                     <span className="text-center font-clashdisplay text-2xl font-semibold leading-tight text-white drop-shadow-lg transition-colors duration-200 group-hover:text-navTextHover sm:text-3xl xl:text-4xl">{service.title}</span>
                   </div>
@@ -56,7 +59,7 @@ export default function ServiceExploreCarousel({ currentService }) {
                   <h3 className="mt-1 font-headingfont text-xl sm:text-2xl font-bold tracking-tight text-textHeading group-hover:text-navTextHover">{service.title}</h3>
                   <p className="mt-2 line-clamp-3 font-bodyfont text-sm leading-relaxed text-textDescription">{service.shortDesc}</p>
                   <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/70 pt-4 font-headingfont text-xs font-semibold">
-                    <span className="min-w-0 truncate rounded-full border border-border bg-background px-2.5 py-1 text-textDescription">{service.category}</span>
+                    {service.category && <span className="min-w-0 truncate rounded-full border border-border bg-background px-2.5 py-1 text-textDescription">{service.category}</span>}
                     <span className="shrink-0 text-navTextHover">Explore <span className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
                   </div>
                 </div>

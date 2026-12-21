@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { servicesData } from '@/lib/servicesData';
 import PreviousWorkCarousel from './PreviousWorkCarousel';
+import VideoWorkCarousel from './VideoWorkCarousel';
 import WebDevelopmentProjectsCarousel from './WebDevelopmentProjectsCarousel';
 import AdsManagementShowcase from './AdsManagementShowcase';
 import InstagramProfileShowcase from './InstagramProfileShowcase';
@@ -12,9 +13,83 @@ import ServiceExploreCarousel from './ServiceExploreCarousel';
 import MarketingOrbit from './MarketingOrbit';
 import SeoBanner from './SeoBanner';
 import AdsManagementBanner from './AdsManagementBanner';
-import SmoBanner from './SmoBanner';
 import VideoBanner from './VideoBanner';
 import WebBanner from './WebBanner';
+
+const IMPACT_METRICS = {
+  'web-development': [
+    ['+68%', 'Qualified lead growth', 'More enquiries after a faster, conversion-focused web experience.'],
+    ['98+', 'PageSpeed score', 'Optimised Core Web Vitals across key landing pages and journeys.'],
+    ['2.4x', 'Conversion lift', 'Clearer UX and stronger calls to action turning visits into intent.'],
+    ['100%', 'Responsive coverage', 'Consistent, accessible experiences across mobile, tablet and desktop.'],
+  ],
+  'app-development': [
+    ['42%', 'Faster workflows', 'Streamlined product flows help teams complete key tasks sooner.'],
+    ['99.8%', 'Crash-free sessions', 'Stable releases backed by thoughtful testing and monitoring.'],
+    ['4.7/5', 'User satisfaction', 'Simple interactions designed around real customer behaviour.'],
+    ['12 wks', 'To first release', 'A focused MVP path from validated idea to usable product.'],
+  ],
+  'software-development': [
+    ['31%', 'Lower operating cost', 'Automation and better systems reduce repetitive manual work.'],
+    ['3.1x', 'Team productivity', 'Connected tools give teams faster access to the right information.'],
+    ['99.9%', 'Platform availability', 'Resilient architecture built for dependable day-to-day operations.'],
+    ['6 wks', 'Faster reporting', 'Decision-ready dashboards replace scattered spreadsheet workflows.'],
+  ],
+  'mvp-development': [
+    ['4 wks', 'Idea to prototype', 'A tight discovery-to-prototype cycle keeps momentum high.'],
+    ['3.2x', 'Faster validation', 'Real user feedback arrives earlier, before expensive scaling.'],
+    ['54%', 'Less rework', 'Clear product priorities reduce avoidable build cycles.'],
+    ['1', 'Focused launch scope', 'A practical first release built around the most valuable outcome.'],
+  ],
+  branding: [
+    ['2.1x', 'Brand recall', 'A consistent identity makes the business easier to recognise and remember.'],
+    ['46%', 'More engagement', 'Sharper visual storytelling encourages people to explore further.'],
+    ['100%', 'Brand consistency', 'A usable system keeps every customer touchpoint aligned.'],
+    ['14 days', 'To brand direction', 'A focused process turns early thinking into a clear creative route.'],
+  ],
+  'digital-marketing': [
+    ['+240%', 'Traffic & lead growth', 'Compounding growth across organic search and paid campaigns.'],
+    ['3.8x', 'Verified ROAS', 'Predictable revenue yield from better targeting and creative testing.'],
+    ['41%', 'Lower CPL', 'Smarter optimisation brings qualified enquiries in more efficiently.'],
+    ['92%', 'Campaign reporting', 'Clear performance visibility across every active channel.'],
+  ],
+  'digital-marketing/seo': [
+    ['+186%', 'Organic visibility', 'More high-intent search impressions across priority topics.'],
+    ['2.7x', 'Qualified clicks', 'Content and technical improvements attract stronger search demand.'],
+    ['64%', 'Keyword growth', 'A structured content system expands coverage over time.'],
+    ['95+', 'Technical health', 'Clean crawlability, speed and indexation foundations for growth.'],
+  ],
+  'digital-marketing/social-media-optimization': [
+    ['+128%', 'Engagement growth', 'More meaningful interactions from consistent, platform-native content.'],
+    ['3.4x', 'Content reach', 'A stronger publishing rhythm gives good ideas more momentum.'],
+    ['57%', 'Profile actions', 'Clearer positioning turns social attention into profile visits and enquiries.'],
+    ['5+', 'Active channels', 'One connected content system adapted across the right platforms.'],
+  ],
+  'digital-marketing/ads-management': [
+    ['+73%', 'Qualified enquiries', 'Campaigns tuned for intent, not just impressions or vanity metrics.'],
+    ['4.2x', 'Google Ads ROAS', 'Search spend focused on the audiences most likely to convert.'],
+    ['3.6x', 'Meta Ads ROAS', 'Creative testing and audience signals improve paid social efficiency.'],
+    ['−38%', 'Cost per lead', 'Continuous optimisation keeps acquisition costs under control.'],
+  ],
+  'video-shoot-editing': [
+    ['+84%', 'Watch-through rate', 'Stronger openings and pacing keep the audience with the story.'],
+    ['2.6x', 'Content reuse', 'One shoot becomes a practical library of channel-ready assets.'],
+    ['+61%', 'Social shares', 'Distinctive visuals give people a reason to pass the story on.'],
+    ['4K', 'Production quality', 'Polished capture, sound and finishing ready for premium channels.'],
+  ],
+  'video-editing': [
+    ['+76%', 'Average retention', 'Sharper edits keep the message moving without losing clarity.'],
+    ['3.0x', 'Content output', 'A flexible edit system turns long-form footage into more assets.'],
+    ['+49%', 'Completion rate', 'Better rhythm and captions make every second easier to follow.'],
+    ['48 hrs', 'Typical turnaround', 'A reliable post-production workflow keeps publishing on schedule.'],
+  ],
+  default: [
+    ['+68%', 'Business growth', 'A focused digital experience built around measurable outcomes.'],
+    ['2.4x', 'Conversion lift', 'Clearer journeys help more visitors take the next step.'],
+    ['98+', 'Performance score', 'Fast, reliable delivery across the most important user journeys.'],
+    ['100%', 'Launch support', 'A dependable handover with the guidance needed to keep moving.'],
+  ],
+};
 
 export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = true, showImpact = true, dashboard = null, marketingContent = null }) {
   const service = servicesData[serviceKey];
@@ -26,10 +101,11 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
   ).filter((s) => s.slug !== service?.slug);
 
   const isAppDev = serviceKey === 'app-development' || service?.slug === 'app-development';
-  const isHtmlBanner = ['video-shoot-editing', 'software-development', 'web-development', 'app-development', 'mvp-development'].includes(service?.slug);
+  const isHtmlBanner = ['video-shoot-editing', 'software-development', 'web-development', 'app-development', 'mvp-development', 'digital-marketing/social-media-optimization'].includes(service?.slug);
   const isFullBanner = ['digital-marketing/seo', 'digital-marketing/ads-management', 'digital-marketing/social-media-optimization'].includes(service?.slug);
   const displayPreviousWork = showPreviousWork && !isAppDev && service?.hidePreviousWork !== true;
   const displayImpact = showImpact && !isAppDev && service?.hideImpact !== true;
+  const impactMetrics = IMPACT_METRICS[serviceKey] || IMPACT_METRICS[service?.slug] || IMPACT_METRICS.default;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -66,22 +142,25 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
             
             {/* Header Block */}
             <div className="blueprint-row spotlight-line w-full flex justify-center relative border-y">
-              <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x px-4 sm:px-8 pt-3.5 pb-4 sm:pt-4 sm:pb-4.5">
-                <div className="w-full flex flex-col gap-3 sm:gap-3.5">
+              <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x px-4 sm:px-8 py-6 sm:py-9 lg:py-10">
+                <div className="w-full flex flex-col gap-5 sm:gap-6">
                   
                   {/* Top Pill & Action Button */}
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex flex-col gap-2">
                       {/* Pill Badge displaying Service Name */}
-                      <span className="rounded-full border border-border bg-cardBg py-1 px-3.5 text-xs sm:text-sm font-semibold text-textHeading font-bodyfont shadow-sm flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-navTextHover animate-pulse"></span>
+                      <span className="text-[11px] sm:text-xs uppercase tracking-[0.18em] font-bold text-navTextHover font-bodyfont">
+                        {service.category || 'Digital solutions'}
+                      </span>
+                      <span className="flex items-center gap-2 text-sm sm:text-base font-semibold text-textHeading font-bodyfont">
+                        <span className="w-2 h-2 rounded-full bg-navTextHover"></span>
                         {service.title}
                       </span>
                     </div>
 
                     <Link
                       href={service.ctaHref}
-                      className="h-9 sm:h-10 flex items-center justify-between pl-3.5 sm:pl-4 pr-2 gap-2.5 sm:gap-3 rounded-xl bg-serviceBtnBg border border-border hover:border-[#8356FB] hover:bg-[#8356FB] text-textHeading hover:text-white transition-all duration-200 group/live shadow-sm"
+                      className="h-9 sm:h-10 flex items-center justify-between pl-3.5 sm:pl-4 pr-2 gap-2.5 sm:gap-3 rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200 group/live shadow-sm"
                     >
                       <span className="font-semibold text-xs sm:text-sm font-headingfont whitespace-nowrap">
                         {service.ctaText}
@@ -108,39 +187,39 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                   </div>
 
                   {/* Headline Tagline (Bada / Large Heading) */}
-                  <h1 className="text-3xl sm:text-4xl md:text-[46px] lg:text-[50px] font-bold leading-[1.08] tracking-tight text-textHeading font-headingfont">
+                  <h1 className="max-w-5xl text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-bold leading-[1.04] tracking-[-0.03em] text-textHeading font-headingfont">
                     {service.headline || service.title}
                   </h1>
 
                   {/* Catchy Tagline (Chota / Sub-heading) */}
-                  <p className="font-bodyfont text-sm sm:text-base leading-relaxed text-textDescription max-w-[54rem]">
+                  <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription max-w-[58rem]">
                     {service.tagline}
                   </p>
 
                   {/* Timeline, Engagement, Deliverables, Outcome */}
-                  <dl className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-2.5 pt-2.5 spotlight-line border-t font-bodyfont">
-                    <div className="flex flex-col gap-0.5 min-w-0">
-                      <dt className="text-[10px] sm:text-[11px] uppercase tracking-wider text-textDescription font-semibold">Timeline</dt>
+                  <dl className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-4 spotlight-line border-t font-bodyfont">
+                    <div className="flex flex-col gap-1 min-w-0 rounded-xl border border-border bg-cardBg/60 p-3 sm:p-4">
+                      <dt className="text-[10px] sm:text-[11px] uppercase tracking-wider text-textDescription font-semibold">Typical timeline</dt>
                       <dd className="text-xs sm:text-[13px] lg:text-sm font-semibold text-textHeading leading-snug">{service.timeline}</dd>
                     </div>
-                    <div className="flex flex-col gap-0.5 min-w-0">
+                    <div className="flex flex-col gap-1 min-w-0 rounded-xl border border-border bg-cardBg/60 p-3 sm:p-4">
                       <dt className="text-[10px] sm:text-[11px] uppercase tracking-wider text-textDescription font-semibold">Engagement</dt>
                       <dd className="text-xs sm:text-[13px] lg:text-sm font-semibold text-textHeading leading-snug">{service.engagement}</dd>
                     </div>
-                    <div className="flex flex-col gap-0.5 min-w-0">
+                    <div className="flex flex-col gap-1 min-w-0 rounded-xl border border-border bg-cardBg/60 p-3 sm:p-4">
                       <dt className="text-[10px] sm:text-[11px] uppercase tracking-wider text-textDescription font-semibold">Deliverables</dt>
                       <dd className="text-xs sm:text-[13px] lg:text-sm font-semibold text-textHeading leading-snug">{service.deliverables}</dd>
                     </div>
-                    <div className="flex flex-col gap-0.5 min-w-0">
+                    <div className="flex flex-col gap-1 min-w-0 rounded-xl border border-border bg-cardBg/60 p-3 sm:p-4">
                       <dt className="text-[10px] sm:text-[11px] uppercase tracking-wider text-textDescription font-semibold">Outcome</dt>
                       <dd className="text-xs sm:text-[13px] lg:text-sm font-semibold text-navTextHover leading-snug">{service.outcome}</dd>
                     </div>
                   </dl>
 
                   {/* Technologies Label & Tags */}
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 pt-1">
-                    <span className="text-[11px] sm:text-xs uppercase tracking-wider font-bold text-textHeading font-headingfont shrink-0">
-                      Technologies:
+                  <div className="flex flex-col gap-2.5 pt-1">
+                    <span className="text-[11px] sm:text-xs uppercase tracking-[0.16em] font-bold text-textDescription font-headingfont shrink-0">
+                      Our capabilities &amp; toolkit
                     </span>
                     <ul className="flex flex-wrap gap-1.5 sm:gap-2 list-none p-0 m-0">
                       {service.tags.map((tag, idx) => (
@@ -160,9 +239,9 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
             {/* Hero Banner Section */}
             <div className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
               <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x p-3 sm:p-6">
-                <div className={`border border-border bg-cardBg w-full ${serviceKey === 'digital-marketing' ? 'min-h-[420px] sm:aspect-[2/1] sm:min-h-0' : isHtmlBanner ? '' : service.slug === 'digital-marketing/social-media-optimization' ? 'h-[730px] sm:h-[850px] lg:h-[560px]' : isFullBanner ? 'aspect-[16/9]' : 'aspect-[21/9] sm:aspect-[2/1]'} ${isFullBanner || isHtmlBanner ? '' : 'max-h-[560px]'} rounded-xl sm:rounded-2xl p-1 sm:p-1.5 overflow-hidden relative shadow-sm`}>
+                <div className={`border border-border bg-cardBg w-full ${serviceKey === 'digital-marketing' ? 'min-h-[420px] sm:aspect-[2/1] sm:min-h-0' : isHtmlBanner ? '' : service.slug === 'digital-marketing/ads-management' ? 'sm:aspect-[16/9]' : isFullBanner ? 'aspect-[16/9]' : 'aspect-[21/9] sm:aspect-[2/1]'} ${isFullBanner || isHtmlBanner ? '' : 'max-h-[560px]'} rounded-xl sm:rounded-2xl p-1 sm:p-1.5 overflow-hidden relative shadow-sm`}>
                   <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
-                    {serviceKey === 'digital-marketing' ? <MarketingOrbit /> : service.slug === 'digital-marketing/seo' ? <SeoBanner /> : service.slug === 'digital-marketing/ads-management' ? <AdsManagementBanner /> : service.slug === 'digital-marketing/social-media-optimization' ? <SmoBanner /> : service.slug === 'video-shoot-editing' ? <VideoBanner /> : service.slug === 'software-development' ? <VideoBanner src="/software-banner-2.html" selector=".sw2" title="Software development animation" /> : service.slug === 'web-development' ? <WebBanner /> : service.slug === 'app-development' ? <VideoBanner src="/app-banner-2.html" selector=".a2" title="App development animation" /> : service.slug === 'mvp-development' ? <VideoBanner src="/mvp-banner-2.html" selector=".mx" title="MVP development animation" /> : <img
+                    {serviceKey === 'digital-marketing' ? <MarketingOrbit /> : service.slug === 'digital-marketing/seo' ? <SeoBanner /> : service.slug === 'digital-marketing/ads-management' ? <AdsManagementBanner /> : service.slug === 'digital-marketing/social-media-optimization' ? <VideoBanner src="/smo-banner.html" selector=".smo-hero" title="Social media optimization animation" /> : service.slug === 'video-shoot-editing' ? <VideoBanner /> : service.slug === 'software-development' ? <VideoBanner src="/software-banner-2.html" selector=".sw2" title="Software development animation" /> : service.slug === 'web-development' ? <WebBanner /> : service.slug === 'app-development' ? <VideoBanner src="/app-banner-2.html" selector=".a2" title="App development animation" /> : service.slug === 'mvp-development' ? <VideoBanner src="/mvp-banner-2.html" selector=".mx" title="MVP development animation" /> : <img
                       alt={`${service.title} — Zentrix Infotech`}
                       src={service.image}
                       className={`${isFullBanner ? 'object-contain' : 'object-cover'} w-full h-full`}
@@ -188,6 +267,8 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                 <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x px-4 sm:px-8 py-8 sm:py-12">
                   {service.slug === 'web-development' ? (
                     <WebDevelopmentProjectsCarousel />
+                  ) : service.slug === 'video-shoot-editing' ? (
+                    <VideoWorkCarousel />
                   ) : service.slug === 'software-development' ? (
                     <SoftwareDevelopmentShowcase />
                   ) : service.slug === 'digital-marketing/ads-management' ? (
@@ -218,58 +299,18 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
 
                   {/* Impact Metrics Grid */}
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="border border-border bg-cardBg rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col gap-1 shadow-sm">
-                      <span className="text-2xl sm:text-4xl font-black text-navTextHover font-headingfont">
-                        +240%
-                      </span>
-                      <span className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
-                        Average Traffic &amp; Leads
-                      </span>
-                      <span className="text-[11px] sm:text-xs text-textDescription font-bodyfont">
-                        Compounding growth across organic search &amp; paid campaigns.
-                      </span>
-                    </div>
-
-                    <div className="border border-border bg-cardBg rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col gap-1 shadow-sm">
-                      <span className="text-2xl sm:text-4xl font-black text-navTextHover font-headingfont">
-                        3.8x
-                      </span>
-                      <span className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
-                        Verified Client ROAS
-                      </span>
-                      <span className="text-[11px] sm:text-xs text-textDescription font-bodyfont">
-                        Predictable revenue yield for every dollar invested.
-                      </span>
-                    </div>
-
-                    <div className="border border-border bg-cardBg rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col gap-1 shadow-sm">
-                      <span className="text-2xl sm:text-4xl font-black text-navTextHover font-headingfont">
-                        &lt;1.1s
-                      </span>
-                      <span className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
-                        Average Load Time
-                      </span>
-                      <span className="text-[11px] sm:text-xs text-textDescription font-bodyfont">
-                        95+ Google PageSpeed Core Web Vitals performance score.
-                      </span>
-                    </div>
-
-                    <div className="border border-border bg-cardBg rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col gap-1 shadow-sm">
-                      <span className="text-2xl sm:text-4xl font-black text-navTextHover font-headingfont">
-                        99.9%
-                      </span>
-                      <span className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
-                        Uptime &amp; Delivery SLA
-                      </span>
-                      <span className="text-[11px] sm:text-xs text-textDescription font-bodyfont">
-                        Zero-downtime releases and on-time project milestones.
-                      </span>
-                    </div>
+                    {impactMetrics.map(([value, label, description]) => (
+                      <div key={`${value}-${label}`} className="border border-border bg-cardBg rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col gap-1 shadow-sm">
+                        <span className="text-2xl sm:text-4xl font-black text-navTextHover font-headingfont">{value}</span>
+                        <span className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">{label}</span>
+                        <span className="text-[11px] sm:text-xs text-textDescription font-bodyfont">{description}</span>
+                      </div>
+                    ))}
                   </div>
 
                   {/* Client Testimonial Card */}
                   <div className="border border-border bg-cardBg/70 rounded-2xl p-5 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#8356FB]/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#56e6ef]/10 rounded-full blur-3xl pointer-events-none"></div>
                     <div className="flex flex-col gap-3 max-w-[50rem]">
                       <div className="flex items-center gap-1 text-[#F5A623]">
                         {[...Array(5)].map((_, i) => (
@@ -282,11 +323,11 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                         &ldquo;Partnering with Zentrix Infotech completely redefined how our brand performs online. From technical architecture planning to launch, the delivery was spotless, and we saw a direct 3x spike in qualified customer inquiries within 30 days of release.&rdquo;
                       </p>
                       <div className="flex items-center gap-3 pt-1">
-                        <div className="w-10 h-10 rounded-full bg-[#8356FB]/20 border border-[#8356FB]/40 flex items-center justify-center text-navTextHover font-bold text-sm">
-                          SB
+                        <div className="w-10 h-10 rounded-full bg-[#56e6ef]/20 border border-[#56e6ef]/40 flex items-center justify-center text-navTextHover font-bold text-sm">
+                          TB
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-textHeading font-headingfont">Sawasheri Brothers</p>
+                          <p className="text-sm font-bold text-textHeading font-headingfont">The Buyzaar Mart</p>
                           <p className="text-xs text-textDescription font-bodyfont">Retail &amp; E-Commerce Enterprise</p>
                         </div>
                       </div>
@@ -397,6 +438,30 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                         </div>
 
                         {dashboard && <section id="marketing-dashboard" className="mt-12 scroll-mt-36">{dashboard}</section>}
+                        {service.sections.marketingDashboard && (
+                          <section id="marketing-dashboard" className="mt-12 scroll-mt-36">
+                            <h2 className="font-headingfont text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 text-textHeading tracking-tight">
+                              Marketing Dashboard
+                            </h2>
+                            {service.sections.marketingDashboard}
+                          </section>
+                        )}
+                        {service.sections.whatWeProvide && (
+                          <section id="what-we-provide" className="mt-12 scroll-mt-36">
+                            <h2 className="font-headingfont text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 text-textHeading tracking-tight">
+                              What We Provide
+                            </h2>
+                            {service.sections.whatWeProvide}
+                          </section>
+                        )}
+                        {service.sections.whyZentrix && (
+                          <section id="why-zentrix" className="mt-12 scroll-mt-36">
+                            <h2 className="font-headingfont text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 text-textHeading tracking-tight">
+                              Why Choose Zentrix
+                            </h2>
+                            {service.sections.whyZentrix}
+                          </section>
+                        )}
                         {marketingContent}
 
                         {/* The Challenge Section */}
@@ -449,14 +514,14 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                         >
                           Our Process
                         </h2>
-                        <ol className="font-bodyfont list-decimal pl-6 my-4 space-y-3 text-base sm:text-lg text-textDescription marker:text-navTextHover">
+                        <ul className="font-bodyfont my-4 space-y-3 text-base sm:text-lg text-textDescription">
                           {service.sections.ourProcess.map((proc, idx) => (
                             <li key={idx} className="leading-relaxed">
                               <strong className="font-bold text-textHeading">{proc.step}: </strong>
                               {proc.desc}
                             </li>
                           ))}
-                        </ol>
+                        </ul>
 
                         {/* Quote Block */}
                         <blockquote className="font-bodyfont text-lg sm:text-xl pl-5 py-3 font-normal border-l-4 border-navTextHover italic my-8 text-textHeading bg-cardBg/60 border-y border-r border-border rounded-r-2xl shadow-sm">
@@ -492,12 +557,12 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                 <div key={item.slug} className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
                   <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x p-0">
                     <div className="PostCard group relative list-none h-full bg-cardBg border border-border rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-300 flex flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none">
-                      <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#8356FB]/25 via-[#946CFF]/12 to-transparent pointer-events-none"></div>
+                      <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#56e6ef]/25 via-[#6cedf4]/12 to-transparent pointer-events-none"></div>
                       <Link
                         className="relative z-10 flex flex-col gap-3.5 h-full p-3 sm:p-5 lg:p-6 text-textHeading group justify-between"
                         href={`/services/${item.slug}`}
                       >
-                        <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(131,86,251,0.18)]">
+                        <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(86,230,239,0.18)]">
                           <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
                             <img
                               alt={item.title}
@@ -548,12 +613,12 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                         }`}
                       >
                         <div className="PostCard group relative list-none h-full bg-cardBg border border-border rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-300 flex flex-col shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none">
-                          <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#8356FB]/25 via-[#946CFF]/12 to-transparent pointer-events-none"></div>
+                          <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#56e6ef]/25 via-[#6cedf4]/12 to-transparent pointer-events-none"></div>
                           <Link
                             className="relative z-10 flex flex-col gap-3.5 h-full p-3 sm:p-5 lg:p-6 text-textHeading group justify-between"
                             href={`/services/${item.slug}`}
                           >
-                            <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(131,86,251,0.18)]">
+                            <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(86,230,239,0.18)]">
                               <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
                                 <img
                                   alt={item.title}

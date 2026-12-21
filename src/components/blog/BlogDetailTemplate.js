@@ -94,7 +94,7 @@ export default function BlogDetailTemplate({ post, relatedPosts = [] }) {
             </div>
 
             {/* Cover Banner Image */}
-            <div className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
+            <div className="blueprint-row spotlight-line w-full flex justify-center relative">
               <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x p-3 sm:p-6">
                 <div className="border border-border bg-cardBg w-full aspect-[21/9] sm:aspect-[2/1] max-h-[560px] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 overflow-hidden relative shadow-sm">
                   <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
@@ -110,8 +110,8 @@ export default function BlogDetailTemplate({ post, relatedPosts = [] }) {
             </div>
 
             {/* Content & Sidebar Section */}
-            <div className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
-              <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x px-4 sm:px-8 py-8 sm:py-14">
+            <div className="blueprint-row spotlight-line w-full flex justify-center relative">
+              <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 px-4 sm:px-8 py-8 sm:py-14">
                 <div className="w-full flex flex-col lg:flex-row items-start gap-10 lg:gap-12 xl:gap-14 relative">
                   
                   {/* Left: Main Article Body */}
@@ -120,7 +120,7 @@ export default function BlogDetailTemplate({ post, relatedPosts = [] }) {
                       <div className="prose prose-lg dark:prose-invert max-w-none text-textHeading font-bodyfont">
                         {/* Introduction */}
                         {!post.bodyHtml && post.introduction && (
-                          <div className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-8 p-4 sm:p-6 rounded-2xl bg-cardBg/40 border border-border">
+                          <div className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-8">
                             <p className="m-0 leading-relaxed text-textHeading font-medium">
                               {post.introduction}
                             </p>
@@ -363,9 +363,9 @@ export default function BlogDetailTemplate({ post, relatedPosts = [] }) {
                     {otherPosts.map((item, idx) => (
                       <div key={item.slug} className={`h-full spotlight-line border-r ${idx === 3 ? 'lg:border-r-0' : ''}`}>
                         <div className="PostCard group relative list-none h-full bg-background overflow-hidden transition-all duration-300 flex flex-col">
-                          <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#8356FB]/25 via-[#946CFF]/12 to-transparent pointer-events-none"></div>
+                          <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#56e6ef]/25 via-[#6cedf4]/12 to-transparent pointer-events-none"></div>
                           <Link className="relative z-10 flex flex-col gap-3.5 h-full p-3 sm:p-5 lg:p-6 text-textHeading group justify-between" href={`/blog/${item.slug}`}>
-                            <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(131,86,251,0.18)]">
+                            <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(86,230,239,0.18)]">
                               <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
                                 <img
                                   alt={item.title}
@@ -408,9 +408,9 @@ export default function BlogDetailTemplate({ post, relatedPosts = [] }) {
                 <div key={item.slug} className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
                   <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x p-0">
                     <div className="PostCard group relative list-none h-full bg-background overflow-hidden transition-all duration-300 flex flex-col">
-                      <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#8356FB]/25 via-[#946CFF]/12 to-transparent pointer-events-none"></div>
+                      <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#56e6ef]/25 via-[#6cedf4]/12 to-transparent pointer-events-none"></div>
                       <Link className="relative z-10 flex flex-col gap-3.5 h-full p-3 sm:p-5 lg:p-6 text-textHeading group justify-between" href={`/blog/${item.slug}`}>
-                        <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(131,86,251,0.18)]">
+                        <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(86,230,239,0.18)]">
                           <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
                             <img alt={item.title} loading="lazy" className="object-cover w-full h-full" style={{ position: 'absolute', height: '100%', width: '100%', left: '0', top: '0', right: '0', bottom: '0' }} src={item.cover}/>
                           </div>

@@ -1,16 +1,20 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import VideoBanner from './VideoBanner';
 
 export default function WebBanner() {
   const [mobile, setMobile] = useState(null);
+  const container = useRef(null);
   useEffect(() => {
-    const query = window.matchMedia('(max-width: 680px)');
-    const update = () => setMobile(query.matches);
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
+    const element = container.current;
+    setMobile(element.clientWidth <= 680);
+    const observer = new ResizeObserver(([entry]) => setMobile(entry.contentRect.width <= 680));
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
-  if (mobile === null) return <div style={{ minHeight: 400 }} />;
-  return <VideoBanner key={mobile ? 'mobile' : 'desktop'} src={mobile ? '/web-banner-3-mobile.html' : '/web-banner-3-landscape.html'} selector={mobile ? '.xm' : '.x'} title="Web development animation" />;
+  return (
+    <div ref={container} style={{ minHeight: mobile === null ? 400 : undefined }}>
+      {mobile !== null && <VideoBanner key={String(mobile)} src={mobile ? '/web-banner-3-mobile.html' : '/web-banner-3-landscape.html'} selector={mobile ? '.xm' : '.x'} title="Web development animation" />}
+    </div>
+  );
 }

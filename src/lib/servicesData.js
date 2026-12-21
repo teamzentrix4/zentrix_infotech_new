@@ -5,12 +5,12 @@ export const servicesData = {
     headline: "Turning Ideas Into Powerful Websites.",
     category: 'Full-Stack Web Engineering',
     tagline: 'Custom websites, high-speed web applications, and scalable digital platforms engineered with Next.js and React to engage visitors, convert leads, and accelerate business growth.',
-    timeline: '2 to 6 Weeks',
+    timeline: '2–6 weeks from design to website launch',
     engagement: 'Fixed-Price or Monthly Sprint',
     deliverables: 'Custom Web Platform, Headless CMS, REST/GraphQL APIs, SEO Foundation',
     outcome: '98+ PageSpeed, 100% Mobile Responsive',
     tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Full-Stack', 'SEO Architecture', 'Cloudflare'],
-    image: '/images/web-development-hero.png',
+    image: '/images/web-development-hero.webp',
     ctaText: 'Start a Project',
     ctaHref: '/contact?service=web-development&source=service-detail',
     quote: 'Modern web development is not just about writing code — it is about building a high-speed engine that commands authority, captivates users, and turns curious visitors into paying customers.',
@@ -40,6 +40,44 @@ export const servicesData = {
           <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
             At <strong className="font-bold text-textHeading">Zentrix Infotech</strong>, we approach web development as a precision engineering discipline. We build bespoke digital platforms that load under 1.2 seconds, adapt fluidly to every screen size, rank at the top of Google searches, and provide an intuitive editing experience for your marketing team.
           </p>
+        </>
+      ),
+      marketingDashboard: (
+        <>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
+            A modern website should give your team a clear view of what is working. We build marketing dashboards that bring leads, traffic, campaigns, and conversion performance into one easy-to-understand workspace.
+          </p>
+          <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Live performance tracking:</strong> Monitor traffic sources, enquiries, conversions, and campaign performance from one place.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Actionable insights:</strong> Turn website and campaign data into clear next steps for your marketing and sales teams.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Secure team access:</strong> Give stakeholders the right reports and controls with role-based access and protected data.</li>
+          </ul>
+        </>
+      ),
+      whatWeProvide: (
+        <>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
+            From the first wireframe to post-launch support, we provide everything needed to create a reliable digital platform that looks polished, loads quickly, and supports business growth.
+          </p>
+          <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Strategy and UX:</strong> Clear information architecture, user journeys, responsive wireframes, and conversion-focused page layouts.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Frontend engineering:</strong> Fast, accessible interfaces built with React, Next.js, and reusable components.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Backend and integrations:</strong> Secure APIs, databases, CMS workflows, forms, payments, and third-party tools connected cleanly.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Launch and care:</strong> QA testing, SEO setup, performance optimisation, deployment, and ongoing maintenance when you need it.</li>
+          </ul>
+        </>
+      ),
+      whyZentrix: (
+        <>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
+            Zentrix Infotech combines design thinking, technical depth, and business understanding in one delivery team. That means fewer handoffs, faster decisions, and a website that is built around measurable outcomes—not just a visual refresh.
+          </p>
+          <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Built for performance:</strong> Lightweight code, responsive layouts, and SEO foundations help your site load fast and get discovered.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Transparent collaboration:</strong> You get clear milestones, regular updates, and working previews throughout the project.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Scalable by design:</strong> Your platform can grow with new pages, features, integrations, and content without needing a complete rebuild.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Long-term support:</strong> We remain available after launch for improvements, maintenance, and the next stage of your digital roadmap.</li>
+          </ul>
         </>
       ),
       theChallenge: (
@@ -128,12 +166,12 @@ export const servicesData = {
     hideImpact: true,
     category: 'Native & Cross-Platform Mobile Apps',
     tagline: 'High-performance mobile applications for iOS and Android, built for fluid user experience, real-time connectivity, offline-first reliability, and rapid scaling.',
-    timeline: '4 to 8 Weeks',
+    timeline: '4–8 weeks from prototype to app store submission',
     engagement: 'Turnkey Build or Dedicated Team',
     deliverables: 'iOS & Android Apps, App Store & Google Play Deployments, Admin Management Panel, Cloud APIs',
     outcome: '60 FPS Fluid UI, 99.9% Crash-Free Rate',
     tags: ['React Native', 'Flutter', 'iOS', 'Android', 'Firebase', 'Node.js', 'WebSockets', 'Push Notifications', 'Cross-Platform'],
-    image: '/images/app-development-hero.png',
+    image: '/images/app-development-hero.webp',
     ctaText: 'Start an App Project',
     ctaHref: '/contact?service=app-development&source=service-detail',
     quote: 'A great mobile app is not just a responsive website inside a wrapper — it feels tactile, instantaneous, and dependable even under spotty network conditions.',
@@ -245,7 +283,7 @@ export const servicesData = {
     headline: "Visual Stories That Captivate, Inspire, and Convert.",
     category: 'Video Production & Motion Graphics',
     tagline: 'High-retention promo videos, product walkthroughs, social media reels, and dynamic motion graphics tailored to grab attention, build recall, and drive conversions.',
-    timeline: '3 to 7 Days',
+    timeline: '3–7 days from footage handoff to final edit',
     engagement: 'Per Video or Monthly Video Retainer',
     deliverables: '4K Master Exports, Multi-Platform Formats (9:16, 16:9, 1:1), Sound Design & SFX, Custom Motion Titles',
     outcome: '3x Higher Engagement, Platform-Native Pacing',
@@ -363,7 +401,7 @@ export const servicesData = {
     headline: "Building Distinctive Brands That Command Market Authority.",
     category: 'Brand Identity & Strategy',
     tagline: 'Distinctive, timeless visual identities that command authority, inspire customer trust, and set your business apart across digital, print, and physical touchpoints.',
-    timeline: '2 to 4 Weeks',
+    timeline: '2–4 weeks from brand brief to identity guidelines',
     engagement: 'Complete Identity Sprint',
     deliverables: 'Primary & Secondary Logo Suite, Color Palette, Typography Hierarchy, Comprehensive Brand Guidelines, Print & Digital Assets',
     outcome: 'Unified Brand Recognition across Print & Digital',
@@ -480,7 +518,7 @@ export const servicesData = {
     headline: "From Concept to Market-Ready MVP in Just 14 Days.",
     category: 'Rapid Startup Prototyping',
     tagline: 'Launch your software concept into a fully functioning, market-ready MVP in just 14 days, complete with authentication, payments, database, and analytics.',
-    timeline: '14 Days Guaranteed',
+    timeline: 'About 2 weeks for a fixed-scope MVP',
     engagement: 'Fixed-Scope Sprint',
     deliverables: 'Live Web/Mobile App, User Auth, Database & Storage, Payment Gateway Integration, Admin Panel',
     outcome: 'Production-Grade Infrastructure, Investor-Ready',
@@ -598,7 +636,7 @@ export const servicesData = {
     headline: "Architecting Custom Software That Scales Your Business.",
     category: 'Enterprise Engineering & Custom Systems',
     tagline: 'Custom cloud software, mission-critical internal automation, and scalable microservices architectures engineered to streamline operations, cut overhead, and accelerate enterprise growth.',
-    timeline: '4 to 12 Weeks',
+    timeline: '4–12 weeks to design, build and test the first release',
     engagement: 'Fixed-Scope Sprints or Dedicated Engineering Team',
     deliverables: 'Custom Software Architecture, Secure REST/GraphQL APIs, Role-Based Access Dashboards, Automated CI/CD Pipelines, Full Documentation',
     outcome: '99.99% Uptime, High-Concurrency Fault Tolerance',
@@ -715,7 +753,7 @@ export const servicesData = {
     headline: "Data-Driven Marketing That Compounds Your Revenue.",
     category: 'Omnichannel Performance & Revenue Growth',
     tagline: 'High-ROI paid advertising, search engine dominance, high-impact social media, and conversion rate optimization designed to generate qualified pipeline and scale top-line revenue.',
-    timeline: 'Ongoing Growth Retainers & Sprints',
+    timeline: 'Monthly cycles of campaign planning, testing and review',
     engagement: 'Performance Marketing Retainer or Growth Acceleration Sprint',
     deliverables: 'Multi-Channel Strategy, High-ROAS Google & Meta Ads, Technical SEO Architecture, High-Retention Social Content, Real-Time Conversion Dashboards',
     outcome: '3.5x+ Average ROAS, Predictable Customer Acquisition',
@@ -832,12 +870,12 @@ export const servicesData = {
     headline: "Dominating Google Search Where High-Intent Buyers Look.",
     category: 'Organic Search & Technical Authority',
     tagline: 'Technical SEO excellence, semantic search architecture, authoritative backlink acquisition, and high-intent content strategy engineered to rank #1 on Google and capture compounding organic traffic.',
-    timeline: '3 to 6 Months Growth Trajectory',
+    timeline: '3–6 months for an audit, site improvements and progress reviews',
     engagement: 'Monthly SEO Growth Retainer',
     deliverables: 'Comprehensive Technical SEO Audit, Core Web Vitals Optimization, Semantic Keyword Opportunity Map, Schema Markup, High-Authority Link Building, Monthly Performance Reports',
     outcome: 'Page 1 Google Rankings, Compounding Organic Search Leads',
     tags: ['Technical SEO', 'Keyword Strategy', 'Core Web Vitals', 'On-Page Optimization', 'Backlink Acquisition', 'Schema Markup', 'Google Search Console'],
-    image: '/images/seo-services-banner.png',
+    image: '/images/seo-services-banner.webp',
     ctaText: 'Dominate Google Search',
     ctaHref: '/contact?service=seo&source=service-detail',
     quote: 'The best place to hide a dead body is on the second page of Google search results. We make sure your business commands the top spot where actual buyers search.',
@@ -987,7 +1025,7 @@ export const servicesData = {
     headline: "Transforming Social Feeds Into Magnetic Brand Communities.",
     category: 'Social Brand Amplification & Viral Growth',
     tagline: 'High-impact visual creative, strategic viral short-form video pacing, community engagement systems, and executive profile branding across LinkedIn, Instagram, X, and YouTube.',
-    timeline: 'Ongoing Monthly Retainers',
+    timeline: 'Monthly content calendars with a performance review each month',
     engagement: 'Monthly Social Media Strategy & Content Retainer',
     deliverables: 'Profile Branding Overhaul, Monthly Content Production Calendar, High-Retention Reels & Carousels, Community Management, Monthly Growth Analytics',
     outcome: '4x Organic Social Reach, Highly Engaged Brand Community',
@@ -1103,7 +1141,7 @@ export const servicesData = {
     headline: "Precision Paid Advertising Engineered for Maximum ROAS.",
     category: 'Paid Media & High-ROAS Performance Marketing',
     tagline: 'High-converting Google Search, Meta Ads (Instagram & Facebook), and LinkedIn ad campaigns engineered with deep audience segmentation, continuous creative testing, and relentless ROAS optimization.',
-    timeline: 'Campaign Setup in 7 Days + Daily Optimization',
+    timeline: 'About 1 week for setup, then daily campaign adjustments',
     engagement: 'Performance Retainer (Management Fee + % Ad Spend)',
     deliverables: 'Full Ad Account Setup & Pixel / CAPI Integration, High-Converting Copy & Video Creatives, Multi-Stage Retargeting Funnels, Real-Time Bid & Budget Optimization, Weekly ROAS Reports',
     outcome: '3x - 5x Targeted ROAS, Dramatically Lowered Cost Per Lead',
@@ -1219,7 +1257,7 @@ export const servicesData = {
     headline: "Visual Stories That Captivate, Inspire, and Convert.",
     category: 'Cinematography, Production & High-Retention Editing',
     tagline: 'Professional on-location video shooting, multi-camera corporate setups, cinema-grade color grading, sound design, and viral short-form social editing tailored to captivate audiences and elevate brand prestige.',
-    timeline: 'Shoot + Edit within 5 to 10 Days',
+    timeline: '5–10 days from the shoot to the final cut',
     engagement: 'Per Production Shoot or Monthly Content Retainer',
     deliverables: '4K Cinema Footage & B-Roll, Professional Studio Lighting & Audio Capture, Dynamic Motion Graphics & Titling, Multi-Platform Exports (9:16, 16:9, 1:1)',
     outcome: 'Cinema-Quality Production, 3x Higher Audience Retention',

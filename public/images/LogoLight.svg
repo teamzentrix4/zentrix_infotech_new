@@ -11,9 +11,9 @@
 <path d="M30.7765 0.355469H21.625V8.54836H30.7765V0.355469Z" fill="url(#paint0_linear_1483_2188)"/>
 <defs>
 <linearGradient id="paint0_linear_1483_2188" x1="25.2399" y1="0.355469" x2="27.4806" y2="8.28141" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6A36F6"/>
-<stop offset="0.484" stop-color="#BBA4F9"/>
-<stop offset="1" stop-color="#6A36F6"/>
+<stop stop-color="#36dee8"/>
+<stop offset="0.484" stop-color="#a4eef3"/>
+<stop offset="1" stop-color="#36dee8"/>
 </linearGradient>
 </defs>
 </svg>

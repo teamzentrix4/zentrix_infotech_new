@@ -1,9 +1,11 @@
 import { redirect } from 'next/navigation';
-import { sessionValid } from '@/lib/adminAuth';
+import { currentAdminUser, hasPermission } from '@/lib/adminAuth';
 import AdminPanel from '@/components/admin/AdminPanel';
 
 export const dynamic = 'force-dynamic';
-export default function ManageBlogPage() {
-  if (!sessionValid()) redirect('/admin');
+export default async function ManageBlogPage() {
+  const user = await currentAdminUser();
+  if (!user) redirect('/admin');
+  if (!hasPermission(user, 'blog')) redirect('/admin/dashboard');
   return <AdminPanel initiallyAuthenticated initialSection="Manage Blog"/>;
 }

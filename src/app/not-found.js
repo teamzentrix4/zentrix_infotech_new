@@ -17,7 +17,7 @@ export default function NotFound() {
       
       <Link
         href="/"
-        className="px-6 py-3 rounded-xl bg-navBtnBg text-white font-semibold text-sm sm:text-base hover:opacity-90 transition-all shadow-lg shadow-[#8356FB]/20"
+        className="px-6 py-3 rounded-xl bg-navBtnBg text-white font-semibold text-sm sm:text-base hover:opacity-90 transition-all shadow-lg shadow-[#56e6ef]/20"
       >
         Return to Homepage
       </Link>

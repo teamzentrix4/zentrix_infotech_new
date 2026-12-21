@@ -10,22 +10,22 @@
 @media (prefers-reduced-motion:reduce) { .aurora-shooting-star,.aurora-submit:disabled::after { animation:none!important; }.aurora-welcome { animation:aurora-welcome-in .2s ease both; }.aurora-card,.aurora-glow { transition:none; } }
 
 /* Zentrix purple theme */
-.aurora-login { color:#f8f6ff; background:radial-gradient(ellipse at 50% 30%,#31234d,#171027 50%,#0d0d0d 100%); }
-.aurora-glow { background:radial-gradient(ellipse,#8356fb42,transparent 67%); }
-.aurora-card { background:rgba(25,19,38,.58); box-shadow:0 24px 80px #0008,0 0 70px #8356fb35,inset 0 1px 0 #ffffff35; }
-.aurora-logo { background:linear-gradient(135deg,#8356fb,#b394ff); box-shadow:0 9px 30px #8356fb55; }
-.aurora-field input:focus { border-color:#a98bff; box-shadow:0 0 0 3px #8356fb30,0 0 20px #8356fb33; }
-.aurora-options input { accent-color:#8356fb; }.aurora-options a { color:#c1a9ff; }
-.aurora-submit { color:#fff; background:linear-gradient(102.88deg,#8356fb 5%,#946cff 44%,#7953df 86%); box-shadow:0 8px 30px #8356fb45; }.aurora-submit:hover { box-shadow:0 10px 32px #8356fb77; }
-.aurora-card-footer span,.aurora-bottom span,.aurora-welcome span { color:#bca5ff; }
-.aurora-spark { background:#eee7ff; box-shadow:0 0 8px 3px #a98bff; }
-.aurora-welcome h2 { text-shadow:0 0 28px #b69affaa; }
-.aurora-login :focus-visible { outline-color:#c0a9ff; }
-.aurora-build-flake { position:fixed; display:block; width:3px; height:3px; border-radius:50%; background:#fff; box-shadow:0 0 5px 2px #e9e4ff,0 0 14px #ad94ff; pointer-events:none; }
+.aurora-login { color:#f6fefe; background:radial-gradient(ellipse at 50% 30%,#234849,#102425 50%,#0d0d0d 100%); }
+.aurora-glow { background:radial-gradient(ellipse,#56e6ef42,transparent 67%); }
+.aurora-card { background:rgba(19,36,36,.58); box-shadow:0 24px 80px #0008,0 0 70px #56e6ef35,inset 0 1px 0 #ffffff35; }
+.aurora-logo { background:linear-gradient(135deg,#56e6ef,#94f2f7); box-shadow:0 9px 30px #56e6ef55; }
+.aurora-field input:focus { border-color:#8bf0f7; box-shadow:0 0 0 3px #56e6ef30,0 0 20px #56e6ef33; }
+.aurora-options input { accent-color:#56e6ef; }.aurora-options a { color:#a9f4f8; }
+.aurora-submit { color:#fff; background:linear-gradient(102.88deg,#56e6ef 5%,#6cedf4 44%,#53ced5 86%); box-shadow:0 8px 30px #56e6ef45; }.aurora-submit:hover { box-shadow:0 10px 32px #56e6ef77; }
+.aurora-card-footer span,.aurora-bottom span,.aurora-welcome span { color:#a5f4f9; }
+.aurora-spark { background:#e7fcfd; box-shadow:0 0 8px 3px #8bf0f7; }
+.aurora-welcome h2 { text-shadow:0 0 28px #9af2f7aa; }
+.aurora-login :focus-visible { outline-color:#a9f4f9; }
+.aurora-build-flake { position:fixed; display:block; width:3px; height:3px; border-radius:50%; background:#fff; box-shadow:0 0 5px 2px #e4fbfe,0 0 14px #94f1f8; pointer-events:none; }
 
 /* Snowy landscape sits underneath the animated aurora and lake shimmer. */
 .aurora-login { background:#080b1b url('/images/aurora-snow-landscape.webp') center center / cover no-repeat; }
 .aurora-background { mix-blend-mode:screen; opacity:.5; }
 .aurora-vignette { background:radial-gradient(ellipse at 50% 42%,transparent 18%,rgba(3,7,20,.42) 100%); }
-.aurora-card { background:rgba(12,20,37,.52); border-color:rgba(230,237,255,.22); box-shadow:0 24px 80px #0009,0 0 48px #8356fb35,inset 0 1px 0 #ffffff30; }
+.aurora-card { background:rgba(12,20,37,.52); border-color:rgba(230,237,255,.22); box-shadow:0 24px 80px #0009,0 0 48px #56e6ef35,inset 0 1px 0 #ffffff30; }
 @media (max-width:480px) { .aurora-login { background-position: center center; } .aurora-background { opacity:.4; } }

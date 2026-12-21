@@ -2,33 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
-const cities = [
-  'Agra', 'Aligarh', 'Bareilly', 'Delhi', 'Ghaziabad', 'Gurugram', 'Kanpur',
-  'Lucknow', 'Meerut', 'Moradabad', 'Mumbai', 'Noida', 'Other',
-];
-
-const availableServices = [
-  'Digital Marketing',
-  'Software Development',
-  'Web Development',
-  'App Development',
-  'Video Shoot & Editing',
-];
-
-function PopupSelect({ name, value, placeholder, options, active, setActive, setValue, required = false }) {
-  const expanded = active === name;
-  return (
-    <div className="consultation-select-wrap">
-      <input type="hidden" name={name} value={value} required={required} />
-      <button type="button" className={`consultation-select-trigger${value ? ' is-selected' : ''}`} onClick={() => setActive(expanded ? '' : name)} aria-haspopup="listbox" aria-expanded={expanded}>
-        <span>{value || placeholder}</span><i aria-hidden="true" />
-      </button>
-      {expanded && <div className="consultation-select-menu" role="listbox" aria-label={placeholder}>
-        {options.map((option) => <button type="button" role="option" aria-selected={value === option} className={value === option ? 'is-selected' : ''} key={option} onClick={() => { setValue(option); setActive(''); }}>{option}</button>)}
-      </div>}
-    </div>
-  );
-}
+import ConsultationSelect from './ConsultationSelect';
+import { services, cities } from '@/lib/consultationOptions';
 
 export default function ConsultationPopup() {
   const [open, setOpen] = useState(false);
@@ -44,6 +19,26 @@ export default function ConsultationPopup() {
     return () => window.clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const { documentElement, body } = document;
+    const previousHtmlOverflow = documentElement.style.overflow;
+    const previousBodyOverflow = body.style.overflow;
+    const previousBodyPaddingRight = body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - documentElement.clientWidth;
+
+    documentElement.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) body.style.paddingRight = `${scrollbarWidth}px`;
+
+    return () => {
+      documentElement.style.overflow = previousHtmlOverflow;
+      body.style.overflow = previousBodyOverflow;
+      body.style.paddingRight = previousBodyPaddingRight;
+    };
+  }, [open]);
+
   async function submit(event) {
     event.preventDefault();
     if (!service) {
@@ -51,9 +46,22 @@ export default function ConsultationPopup() {
       setActiveSelect('service');
       return;
     }
+    const form = event.currentTarget;
+    const name = form.elements.name.value.trim();
+    const phone = form.elements.phone.value.trim();
+    if (!/^[A-Za-z ]+$/.test(name)) {
+      setError('Name can contain alphabets and spaces only.');
+      form.elements.name.focus();
+      return;
+    }
+    if (!/^\d{10}$/.test(phone)) {
+      setError('Please enter a valid 10-digit phone number.');
+      form.elements.phone.focus();
+      return;
+    }
     setStatus('sending');
     setError('');
-    const data = Object.fromEntries(new FormData(event.currentTarget));
+    const data = Object.fromEntries(new FormData(form));
     const selectedCity = String(data.city || '').trim();
     const message = selectedCity ? `City: ${selectedCity}\n\n${data.message}` : data.message;
 
@@ -100,27 +108,27 @@ export default function ConsultationPopup() {
             </div>
 
             <form onSubmit={submit} className="consultation-form">
-              <label className="consultation-field consultation-wide">
+              <div className="consultation-field consultation-wide">
                 <span>Service</span>
-                <PopupSelect name="service" value={service} placeholder="Select Service" options={availableServices} active={activeSelect} setActive={setActiveSelect} setValue={setService} required />
-              </label>
+                <ConsultationSelect name="service" value={service} placeholder="Select Service" options={services} active={activeSelect} setActive={setActiveSelect} setValue={setService} />
+              </div>
               <div className="consultation-grid">
                 <label className="consultation-field">
                   <span>Name <b>*</b></span>
-                  <input name="name" placeholder="Your name" autoComplete="name" required />
+                  <input name="name" placeholder="Name" autoComplete="name" required pattern="[A-Za-z ]+" onInput={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/[^A-Za-z ]/g, ''); }} />
                 </label>
                 <label className="consultation-field">
                   <span>Phone <b>*</b></span>
-                  <input name="phone" type="tel" placeholder="Your phone number" autoComplete="tel" required />
+                  <input name="phone" type="tel" placeholder="Phone No." autoComplete="tel" inputMode="numeric" maxLength={10} pattern="[0-9]{10}" required onInput={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/\D/g, '').slice(0, 10); }} />
                 </label>
                 <label className="consultation-field">
                   <span>Email <b>*</b></span>
-                  <input name="email" type="email" placeholder="you@example.com" autoComplete="email" required />
+                  <input name="email" type="email" placeholder="your@gmail.com" autoComplete="email" required />
                 </label>
-                <label className="consultation-field">
+                <div className="consultation-field">
                   <span>City</span>
-                  <PopupSelect name="city" value={city} placeholder="Select City" options={cities} active={activeSelect} setActive={setActiveSelect} setValue={setCity} />
-                </label>
+                  <ConsultationSelect name="city" value={city} placeholder="Select City" options={cities} active={activeSelect} setActive={setActiveSelect} setValue={setCity} />
+                </div>
               </div>
               <label className="consultation-field consultation-wide">
                 <span>Message <b>*</b></span>

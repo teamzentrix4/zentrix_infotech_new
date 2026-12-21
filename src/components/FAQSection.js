@@ -37,13 +37,10 @@ const faqs = [
 ];
 
 export default function FAQSection() {
-  const [openIndices, setOpenIndices] = useState({});
+  const [openIndex, setOpenIndex] = useState(null);
 
   const toggleIndex = (index) => {
-    setOpenIndices((prev) => ({
-      ...prev,
-      [index]: !prev[index],
-    }));
+    setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   const handleMouseMove = (e) => {
@@ -59,7 +56,7 @@ export default function FAQSection() {
   const col2 = faqs.slice(4, 8);
 
   const renderCard = (faq, index) => {
-    const isOpen = !!openIndices[index];
+    const isOpen = openIndex === index;
     return (
       <div
         key={index}
@@ -76,7 +73,7 @@ export default function FAQSection() {
           </span>
           <div
             className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 xxxs:w-7 xxxs:h-7 bg-workIconBg text-textHeading ${
-              isOpen ? 'rotate-45 bg-[#8356FB] text-white' : ''
+              isOpen ? 'rotate-45 bg-[#56e6ef] text-white' : ''
             }`}
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-plus w-4 h-4 xxxs:w-3.5 xxxs:h-3.5">
@@ -87,11 +84,11 @@ export default function FAQSection() {
         </button>
 
         <div
-          className={`overflow-hidden transition-all duration-300 ease-in-out ${
-            isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-500 ease-in-out ${
+            isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
           }`}
         >
-          <div className="px-5 pb-5 pt-0 text-textDescription font-bodyfont text-sm leading-relaxed xxxs:px-4 xxxs:pb-4 sm:text-sm sm:px-4 xl:text-base xl:px-5 xl:pb-5">
+          <div className="min-h-0 px-5 pb-5 pt-0 text-textDescription font-bodyfont text-sm leading-relaxed xxxs:px-4 xxxs:pb-4 sm:text-sm sm:px-4 xl:text-base xl:px-5 xl:pb-5">
             {faq.a}
           </div>
         </div>

@@ -5,7 +5,6 @@ import ServicesSection from '@/components/ServicesSection';
 import ProductsSection from '@/components/ProductsSection';
 import ProcessSection from '@/components/ProcessSection';
 import PortfolioSection from '@/components/PortfolioSection';
-import BuildTogetherCTA from '@/components/BuildTogetherCTA';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import FAQSection from '@/components/FAQSection';
 
@@ -34,7 +33,6 @@ export default function Home() {
       <PortfolioSection />
 
       {/* 8. Call To Action Banner */}
-      <BuildTogetherCTA />
 
       {/* 9. Testimonials 3-Column Wall */}
       <TestimonialsSection />

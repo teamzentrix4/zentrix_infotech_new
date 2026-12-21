@@ -58,37 +58,24 @@ export default function BlogPage() {
 
   return (
     <div className="flex flex-col items-center w-full font-headingfont bg-background text-textHeading relative transition-all duration-200">
-      {/* Background Layer 1 matching Home */}
-      <div
-        className="absolute -top-[88px] w-full h-[520px] z-0 xxxs:h-[320px] sm:h-[480px] lg:h-[480px] xl:h-[540px] pointer-events-none overflow-hidden"
-      >
-        <img
-          src="/HeroBG1.svg"
-          alt=""
-          role="presentation"
-          className="w-full h-full object-cover object-top"
-        />
-      </div>
-
-      {/* Left and Right Corner Graphics */}
+      {/* Ambient Corner Glows matching Blog Detail */}
       <img
         alt=""
         role="presentation"
-        className="corner-art hero-bg-img-1 absolute -top-[88px] left-0 z-0 pointer-events-none h-auto w-[140px] xxs:w-[160px] xs:w-[190px] sm:w-[240px] md:w-[300px] lg:w-[360px] xl:w-[400px] min-[1440px]:w-[480px] 2xl:w-[540px]"
+        className="corner-art hero-bg-img-1 absolute -top-14 sm:-top-16 left-0 z-0 pointer-events-none h-auto w-[140px] xxs:w-[160px] xs:w-[190px] sm:w-[240px] md:w-[300px] lg:w-[360px] xl:w-[400px] min-[1440px]:w-[480px] 2xl:w-[540px]"
         style={{ '--corner-from-x': '-40px' }}
         src="/HeroLeftCornerBG.svg"
       />
       <img
         alt=""
         role="presentation"
-        className="corner-art hero-bg-img-2 absolute -top-[88px] right-0 z-0 pointer-events-none h-auto w-[140px] xxs:w-[160px] xs:w-[190px] sm:w-[240px] md:w-[300px] lg:w-[360px] xl:w-[400px] min-[1440px]:w-[480px] 2xl:w-[540px]"
+        className="corner-art hero-bg-img-2 absolute -top-14 sm:-top-16 right-0 z-0 pointer-events-none h-auto w-[140px] xxs:w-[160px] xs:w-[190px] sm:w-[240px] md:w-[300px] lg:w-[360px] xl:w-[400px] min-[1440px]:w-[480px] 2xl:w-[540px]"
         style={{ '--corner-from-x': '40px' }}
         src="/HeroRightCornerBG.svg"
       />
 
       <div className="w-full relative z-10 flex flex-col items-center">
-        <div className="w-full h-0 pointer-events-none -mt-4"></div>
-        <div className="w-full flex flex-col items-center mt-28 xxxs:mt-24 xxs:mt-24 xs:mt-28 sm:mt-32 md:mt-32 lg:mt-36 xl:mt-40 mb-20 z-10">
+        <div className="w-full flex flex-col items-center mb-20 z-10">
           <div className="w-full flex flex-col items-center relative">
             
             {/* Header Title Section */}
@@ -111,12 +98,12 @@ export default function BlogPage() {
                 <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x p-0">
                   <div className="w-full h-full animate-reveal-up">
                     <div className="PostCard group relative w-full h-full overflow-hidden transition-all duration-300 bg-background">
-                      <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#8356FB]/25 via-[#946CFF]/12 to-transparent pointer-events-none"></div>
+                      <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#56e6ef]/25 via-[#6cedf4]/12 to-transparent pointer-events-none"></div>
                       <Link 
                         className="relative z-10 flex flex-col md:flex-row items-stretch gap-4 md:gap-10 p-4 sm:p-6 lg:p-8 text-textHeading group transition-all duration-300" 
                         href={`/blog/${featuredPost.slug}`}
                       >
-                        <div className="border border-border bg-cardBg flex-shrink-0 w-full md:w-[48%] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(131,86,251,0.2)] flex flex-col">
+                        <div className="border border-border bg-cardBg flex-shrink-0 w-full md:w-[48%] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(86,230,239,0.2)] flex flex-col">
                           <div className="w-full h-full min-h-[200px] sm:min-h-[220px] aspect-[16/9] md:aspect-auto rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
                             <img 
                               alt={featuredPost.title}
@@ -240,9 +227,9 @@ export default function BlogPage() {
                     <div key={post.slug} className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
                       <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x p-0">
                         <div className="PostCard group relative list-none h-full bg-background overflow-hidden transition-all duration-300 flex flex-col">
-                          <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#8356FB]/25 via-[#946CFF]/12 to-transparent pointer-events-none"></div>
+                          <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#56e6ef]/25 via-[#6cedf4]/12 to-transparent pointer-events-none"></div>
                           <Link className="relative z-10 flex flex-col gap-3.5 h-full p-3 sm:p-5 lg:p-6 text-textHeading group justify-between" href={`/blog/${post.slug}`}>
-                            <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(131,86,251,0.18)]">
+                            <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(86,230,239,0.18)]">
                               <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
                                 <img alt={post.title} loading="lazy" decoding="async" className="object-cover w-full h-full" style={{ position: 'absolute', height: '100%', width: '100%', left: '0', top: '0', right: '0', bottom: '0' }} src={post.cover}/>
                               </div>
@@ -273,9 +260,9 @@ export default function BlogPage() {
                         {currentPosts.map((post, idx) => (
                           <div key={post.slug} className={`h-full spotlight-line ${idx % 2 === 0 ? 'border-r' : ''} ${idx >= 2 ? 'border-t' : ''}`}>
                             <div className="PostCard group relative list-none h-full bg-background overflow-hidden transition-all duration-300 flex flex-col">
-                              <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#8356FB]/25 via-[#946CFF]/12 to-transparent pointer-events-none"></div>
+                              <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#56e6ef]/25 via-[#6cedf4]/12 to-transparent pointer-events-none"></div>
                               <Link className="relative z-10 flex flex-col gap-3.5 h-full p-3 sm:p-5 lg:p-6 text-textHeading group justify-between" href={`/blog/${post.slug}`}>
-                                <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(131,86,251,0.18)]">
+                                <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(86,230,239,0.18)]">
                                   <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
                                     <img alt={post.title} loading="lazy" decoding="async" className="object-cover w-full h-full" style={{ position: 'absolute', height: '100%', width: '100%', left: '0', top: '0', right: '0', bottom: '0' }} src={post.cover}/>
                                   </div>
@@ -308,9 +295,9 @@ export default function BlogPage() {
                         {currentPosts.map((post, idx) => (
                           <div key={post.slug} className={`h-full spotlight-line ${idx % 4 !== 3 ? 'border-r' : ''} ${idx >= 4 ? 'border-t' : ''}`}>
                             <div className="PostCard group relative list-none h-full bg-background overflow-hidden transition-all duration-300 flex flex-col">
-                              <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#8356FB]/25 via-[#946CFF]/12 to-transparent pointer-events-none"></div>
+                              <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#56e6ef]/25 via-[#6cedf4]/12 to-transparent pointer-events-none"></div>
                               <Link className="relative z-10 flex flex-col gap-3.5 h-full p-3 sm:p-5 lg:p-6 text-textHeading group justify-between" href={`/blog/${post.slug}`}>
-                                <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(131,86,251,0.18)]">
+                                <div className="border border-border bg-cardBg w-full aspect-[2/1] rounded-xl sm:rounded-2xl p-1 sm:p-1.5 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(86,230,239,0.18)]">
                                   <div className="w-full h-full rounded-lg sm:rounded-xl overflow-hidden relative bg-cardBg">
                                     <img alt={post.title} loading="lazy" decoding="async" className="object-cover w-full h-full" style={{ position: 'absolute', height: '100%', width: '100%', left: '0', top: '0', right: '0', bottom: '0' }} src={post.cover}/>
                                   </div>
@@ -365,7 +352,7 @@ export default function BlogPage() {
                           onClick={() => handlePageChange(num)}
                           className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center font-bold text-sm sm:text-base transition-all border ${
                             isActive
-                              ? 'bg-navBtnBg text-white border-transparent shadow-lg shadow-[#8356FB]/25 scale-105'
+                              ? 'bg-navBtnBg text-white border-transparent shadow-lg shadow-[#56e6ef]/25 scale-105'
                               : 'bg-cardBg border-border text-textDescription hover:text-textHeading hover:border-navTextHover'
                           }`}
                         >

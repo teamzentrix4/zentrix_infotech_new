@@ -9,7 +9,7 @@ export default function ProjectCard({ project }) {
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="border border-border bg-cardBg group relative h-full rounded-2xl sm:rounded-3xl p-3 sm:p-4 flex flex-col justify-between overflow-hidden transition-all duration-300 gap-3 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-navTextHover hover:shadow-[0_0_25px_rgba(131,86,251,0.2)]"
+      className="border border-border bg-cardBg group relative h-full rounded-2xl sm:rounded-3xl p-3 sm:p-4 flex flex-col justify-between overflow-hidden transition-all duration-300 gap-3 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none hover:border-navTextHover hover:shadow-[0_0_25px_rgba(86,230,239,0.2)]"
     >
       {/* Scroll Mockup Window */}
       <div className="relative w-full h-48 sm:h-52 md:h-56 lg:h-64 rounded-xl sm:rounded-2xl overflow-hidden bg-[#0d0d0d] border border-border/60">
@@ -34,18 +34,18 @@ export default function ProjectCard({ project }) {
           className={`absolute top-2.5 left-2.5 px-3 py-1 rounded-full text-xs font-semibold text-white transition-all duration-300 z-10 backdrop-blur-md ${
             isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
           }`}
-          style={{ backgroundColor: 'rgba(131, 86, 251, 0.85)' }}
+          style={{ backgroundColor: 'rgba(86,230,239, 0.85)' }}
         >
           <span className="truncate max-w-[200px] inline-block">{project.category}</span>
         </div>
 
         {/* Subtle static badge if not hovered */}
         <div
-          className={`absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-md sm:rounded-lg bg-white/95 dark:bg-[#1a1a1a]/95 text-[#8356FB] text-[10px] sm:text-xs font-extrabold tracking-wide shadow-md z-10 flex items-center gap-1.5 border border-[#8356FB]/25 backdrop-blur-md transition-opacity duration-300 ${
+          className={`absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-md sm:rounded-lg bg-white/95 dark:bg-[#1a1a1a]/95 text-[#56e6ef] text-[10px] sm:text-xs font-extrabold tracking-wide shadow-md z-10 flex items-center gap-1.5 border border-[#56e6ef]/25 backdrop-blur-md transition-opacity duration-300 ${
             isHovered ? 'opacity-0' : 'opacity-100'
           }`}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#8356FB]"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#56e6ef]"></span>
           <span className="truncate max-w-[170px]">{project.category}</span>
         </div>
       </div>
@@ -72,11 +72,11 @@ export default function ProjectCard({ project }) {
             aria-label={`Read the ${project.title} case study`}
             href={`/projects/${project.slug}`}
           >
-            <div className="h-9 sm:h-10 w-full flex items-center justify-between p-1.5 pl-3.5 rounded-lg sm:rounded-xl bg-serviceBtnBg border border-border hover:border-[#8356FB] hover:bg-[#8356FB] text-textHeading hover:text-white transition-all duration-200">
+            <div className="service-explore-button h-9 sm:h-10 w-full flex items-center justify-between p-1.5 pl-3.5 rounded-lg sm:rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200">
               <p className="font-semibold text-xs sm:text-sm mb-0.5 truncate font-headingfont">
                 View Case Study
               </p>
-              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-md bg-navTextHover flex items-center justify-center text-white group-hover/btn:bg-white group-hover/btn:text-navTextHover transition-all duration-200 flex-shrink-0">
+              <div className="service-explore-icon w-6 h-6 sm:w-7 sm:h-7 rounded-md bg-navTextHover flex items-center justify-center text-white group-hover/btn:bg-white group-hover/btn:text-navTextHover transition-all duration-200 flex-shrink-0">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
@@ -103,7 +103,7 @@ export default function ProjectCard({ project }) {
               rel="noopener noreferrer"
               aria-label={`Open the live ${project.title} site in a new tab`}
               title={`Visit ${project.title}`}
-              className="h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 flex items-center justify-center rounded-lg sm:rounded-xl bg-serviceBtnBg border border-border text-textHeading hover:border-[#8356FB] hover:bg-[#8356FB] hover:text-white transition-all duration-200"
+              className="project-live-button h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 flex items-center justify-center rounded-lg sm:rounded-xl bg-serviceBtnBg border border-border text-textHeading hover:border-[#56e6ef] hover:bg-[#56e6ef] hover:text-white transition-all duration-200"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

@@ -2,7 +2,7 @@
   <title id="title">Givelyf blood donor management dashboard</title>
   <desc id="desc">A blue and violet medical dashboard with blood donor records and donation metrics.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b35"/><stop offset=".52" stop-color="#0c456c"/><stop offset="1" stop-color="#6046b4"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b35"/><stop offset=".52" stop-color="#0c456c"/><stop offset="1" stop-color="#46a6ad"/></linearGradient>
     <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eaf4ff"/></linearGradient>
     <filter id="shadow"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#031222" flood-opacity=".34"/></filter>
   </defs>
@@ -16,10 +16,10 @@
     <path d="M62 39c-8 12-12 18-12 25a12 12 0 0 0 24 0c0-7-4-13-12-25Z" fill="#e84461"/>
     <text x="101" y="58" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#16243d">Givelyf</text>
     <text x="101" y="79" font-family="Arial, sans-serif" font-size="13" fill="#71809a">Blood Donor Management System</text>
-    <rect x="668" y="37" width="163" height="36" rx="18" fill="#f0edff"/><circle cx="691" cy="55" r="6" fill="#7059d5"/><text x="706" y="60" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#5f49c1">Admin dashboard</text>
+    <rect x="668" y="37" width="163" height="36" rx="18" fill="#edfdfe"/><circle cx="691" cy="55" r="6" fill="#59c4ce"/><text x="706" y="60" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#49b1bb">Admin dashboard</text>
     <rect x="35" y="127" width="191" height="400" rx="18" fill="#132640"/>
     <text x="61" y="171" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#b9c9dd">OVERVIEW</text>
-    <g font-family="Arial, sans-serif" font-size="16"><rect x="51" y="192" width="159" height="43" rx="10" fill="#6857d8"/><text x="78" y="219" fill="white">Dashboard</text><text x="78" y="270" fill="#cdd8e8">Donors</text><text x="78" y="320" fill="#cdd8e8">Blood requests</text><text x="78" y="370" fill="#cdd8e8">Campaigns</text><text x="78" y="420" fill="#cdd8e8">Reports</text></g>
+    <g font-family="Arial, sans-serif" font-size="16"><rect x="51" y="192" width="159" height="43" rx="10" fill="#57c6d3"/><text x="78" y="219" fill="white">Dashboard</text><text x="78" y="270" fill="#cdd8e8">Donors</text><text x="78" y="320" fill="#cdd8e8">Blood requests</text><text x="78" y="370" fill="#cdd8e8">Campaigns</text><text x="78" y="420" fill="#cdd8e8">Reports</text></g>
     <text x="266" y="162" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#16243d">Good morning, Admin</text><text x="266" y="188" font-family="Arial, sans-serif" font-size="14" fill="#7a8799">Here is today’s donation overview.</text>
     <g transform="translate(266 220)" font-family="Arial, sans-serif"><g><rect width="171" height="111" rx="16" fill="#edf3ff"/><text x="18" y="33" font-size="13" fill="#71809a">Total donors</text><text x="18" y="77" font-size="34" font-weight="700" fill="#385ac9">2,486</text><circle cx="139" cy="56" r="20" fill="#d9e6ff"/></g><g transform="translate(189)"><rect width="171" height="111" rx="16" fill="#fff1f2"/><text x="18" y="33" font-size="13" fill="#9a7180">Available today</text><text x="18" y="77" font-size="34" font-weight="700" fill="#dc425b">184</text><path d="M138 36c-13 19-19 28-19 39a19 19 0 0 0 38 0c0-11-6-20-19-39Z" fill="#f39aaa"/></g><g transform="translate(378)"><rect width="171" height="111" rx="16" fill="#eefaf6"/><text x="18" y="33" font-size="13" fill="#668b81">Successful donations</text><text x="18" y="77" font-size="34" font-weight="700" fill="#22a77a">96</text><circle cx="139" cy="56" r="20" fill="#d6f3e8"/></g></g>
     <rect x="266" y="359" width="566" height="151" rx="16" fill="#f8faff" stroke="#e3eaf4"/>

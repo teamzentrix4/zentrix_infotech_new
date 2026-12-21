@@ -8,13 +8,10 @@ export default function SubpageFAQ({
   description = 'Scope, cost, timelines and what happens after launch — the questions we are asked before starting a project.',
   faqs = [],
 }) {
-  const [openIndices, setOpenIndices] = useState({});
+  const [openIndex, setOpenIndex] = useState(null);
 
   const toggleIndex = (index) => {
-    setOpenIndices((prev) => ({
-      ...prev,
-      [index]: !prev[index],
-    }));
+    setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   const handleMouseMove = (e) => {
@@ -31,7 +28,7 @@ export default function SubpageFAQ({
   const col2 = faqs.slice(half);
 
   const renderCard = (faq, index) => {
-    const isOpen = !!openIndices[index];
+    const isOpen = openIndex === index;
     return (
       <div
         key={index}
@@ -75,11 +72,11 @@ export default function SubpageFAQ({
           id={`faq-answer-${index}`}
           role="region"
           aria-labelledby={`faq-question-${index}`}
-          className={`overflow-hidden transition-all duration-300 ease-in-out ${
-            isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-500 ease-in-out ${
+            isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
           }`}
         >
-          <div className="px-5 pb-5 pt-0 text-textDescription font-bodyfont text-sm leading-relaxed xxxs:px-4 xxxs:pb-4 sm:text-sm sm:px-4 xl:text-base xl:px-5 xl:pb-5">
+          <div className="min-h-0 px-5 pb-5 pt-0 text-textDescription font-bodyfont text-sm leading-relaxed xxxs:px-4 xxxs:pb-4 sm:text-sm sm:px-4 xl:text-base xl:px-5 xl:pb-5">
             {faq.a}
           </div>
         </div>

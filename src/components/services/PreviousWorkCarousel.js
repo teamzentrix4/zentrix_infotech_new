@@ -60,6 +60,7 @@ export default function PreviousWorkCarousel({ projects = DEFAULT_PROJECTS }) {
     [
       Autoplay({
         delay: 3000,
+        breakpoints: { '(prefers-reduced-motion: reduce)': { active: false } },
         stopOnInteraction: false,
         stopOnMouseEnter: true,
       }),
@@ -118,7 +119,7 @@ export default function PreviousWorkCarousel({ projects = DEFAULT_PROJECTS }) {
               <Link
                 href={project.href}
                 data-project-card="true"
-                className="border border-border bg-cardBg rounded-2xl p-4 flex flex-col justify-between hover:border-[#8356FB] hover:shadow-[0_0_25px_rgba(131,86,251,0.25)] transition-all duration-300 shadow-sm group h-full block cursor-pointer select-none"
+                className="border border-border bg-cardBg rounded-2xl p-4 flex flex-col justify-between hover:border-[#56e6ef] hover:shadow-[0_0_25px_rgba(86,230,239,0.25)] transition-all duration-300 shadow-sm group h-full block cursor-pointer select-none"
               >
                 {/* Visual Image with Tag Pill */}
                 <div className="w-full aspect-[16/10] rounded-xl overflow-hidden relative mb-4 bg-black/20">

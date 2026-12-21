@@ -1,5 +1,5 @@
-export const projectsData = {
-  "mt-boss": {
+const projectRecords = [
+  {
     "slug": "mt-boss",
     "title": "MTBoss Construction",
     "headline": "Building Materials & Home Services Digital Platform",
@@ -249,9 +249,10 @@ export const projectsData = {
       "UI/UX Design",
       "High Performance",
       "SEO Engineered"
-    ]
+    ],
+    "listed": true
   },
-  "buyzaar": {
+  {
     "slug": "buyzaar",
     "title": "The Buyzaar Mart",
     "headline": "Connecting Retail, Franchise Growth & Customer Experience",
@@ -573,9 +574,10 @@ export const projectsData = {
       "UI/UX Design",
       "High Performance",
       "SEO Engineered"
-    ]
+    ],
+    "listed": true
   },
-  "ps-decor": {
+  {
     "slug": "ps-decor",
     "title": "PS Decor",
     "headline": "Crafting a Luxury Digital Experience for Weddings & Celebrations",
@@ -802,9 +804,10 @@ export const projectsData = {
       "UI/UX Design",
       "High Performance",
       "SEO Engineered"
-    ]
+    ],
+    "listed": true
   },
-  "vasterior": {
+  {
     "slug": "vasterior",
     "title": "Vasterior",
     "headline": "Designing a Digital Space for Thoughtful Interiors & Vastu-Aligned Living",
@@ -994,9 +997,152 @@ export const projectsData = {
       "UI/UX Design",
       "High Performance",
       "SEO Engineered"
-    ]
+    ],
+    "listed": true
   },
-  "oracle-hospital": {
+  {
+    "slug": "jyoti-hydraulic",
+    "title": "Jyoti Hydraulic",
+    "headline": "Precision Hydraulic Solutions, Presented for Industrial Discovery",
+    "category": "Industrial Manufacturing",
+    "year": "2026",
+    "description": "A high-performance industrial product platform for a hydraulic equipment manufacturer, built to make complex product categories easy to explore and convert into qualified enquiries.",
+    "intro": "Jyoti Hydraulic manufactures hydraulic power packs, cylinders, rotary joints, screw jacks, and other precision-engineered solutions for diverse industrial requirements. Zentrix Infotech shaped its digital presence around product clarity, technical credibility, and quote-ready journeys.",
+    "cover": "/images/projects/jyoti-hydraulic-scroll.webp",
+    "heroImage": "/images/projects/jyoti-hydraulic-hero.webp",
+    "liveUrl": "https://jyotihydraulic.com/",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "The Industrial Discovery Challenge"
+      },
+      {
+        "id": "section-2",
+        "title": "What Jyoti Hydraulic Needed"
+      },
+      {
+        "id": "section-3",
+        "title": "A Structured Product Architecture"
+      },
+      {
+        "id": "section-4",
+        "title": "Engineering Trust Into Every Page"
+      },
+      {
+        "id": "section-5",
+        "title": "Quote-Ready Customer Journeys"
+      },
+      {
+        "id": "section-6",
+        "title": "SEO & Performance Foundation"
+      },
+      {
+        "id": "section-7",
+        "title": "The Delivered Digital Platform"
+      }
+    ],
+    "sections": [
+      {
+        "id": "section-1",
+        "heading": "The Industrial Discovery Challenge",
+        "paragraphs": [
+          "Industrial buyers need more than a visual catalogue: they need to identify the correct product class, understand capabilities, and reach an expert without friction.",
+          "The digital experience needed to communicate Jyoti Hydraulic’s engineering range clearly while keeping the journey fast and practical for mobile and desktop visitors."
+        ]
+      },
+      {
+        "id": "section-2",
+        "heading": "What Jyoti Hydraulic Needed",
+        "paragraphs": [
+          "A credible, scalable website that represented an extensive hydraulic product range and created clear paths from product research to an enquiry."
+        ],
+        "bullets": [
+          "Product clarity across hydraulic power packs, cylinders, rotary joints, and screw jacks.",
+          "A professional industrial visual system that reinforces engineering credibility.",
+          "Product detail pages that support technical discovery and search visibility.",
+          "Direct quote and contact pathways for high-intent buyers.",
+          "A responsive experience for plant teams, procurement teams, and distributors."
+        ]
+      },
+      {
+        "id": "section-3",
+        "heading": "A Structured Product Architecture",
+        "paragraphs": [
+          "We organized the catalogue into logical equipment families so visitors can move from a broad category to the right hydraulic solution without navigating an unstructured list.",
+          "Dedicated product paths create room for specifications, use cases, and supporting content as the product range continues to grow."
+        ],
+        "bullets": [
+          "Hydraulic Power Packs",
+          "Hydraulic Cylinders",
+          "Rotary Joints",
+          "Worm Gear & Screw Jacks",
+          "Product-led navigation and internal linking"
+        ]
+      },
+      {
+        "id": "section-4",
+        "heading": "Engineering Trust Into Every Page",
+        "paragraphs": [
+          "The design uses a confident industrial blue palette, equipment-led imagery, and clear hierarchy to make technical information approachable without diluting the brand’s manufacturing expertise.",
+          "Focused calls to action, certification visibility, and service information help buyers evaluate the business with confidence."
+        ],
+        "bullets": [
+          "Industrial visual language",
+          "Equipment-focused product presentation",
+          "Clear contact and catalogue access",
+          "Quality and support messaging"
+        ]
+      },
+      {
+        "id": "section-5",
+        "heading": "Quote-Ready Customer Journeys",
+        "paragraphs": [
+          "Every key path leads naturally to an action: request a quote, call the team, explore a catalogue, or open a relevant product page. This reduces the distance between product discovery and a commercial conversation."
+        ],
+        "bullets": [
+          "Prominent Get a Free Quote action",
+          "Direct call and WhatsApp touchpoints",
+          "Contextual product-level enquiries",
+          "Catalogue access for detailed research"
+        ]
+      },
+      {
+        "id": "section-6",
+        "heading": "SEO & Performance Foundation",
+        "paragraphs": [
+          "The information structure supports search discovery for both broad hydraulic categories and specific product types. A modular content structure also makes it practical to add new products, resources, and technical articles over time."
+        ],
+        "bullets": [
+          "Search-friendly product hierarchy",
+          "Dedicated category and product URLs",
+          "Responsive, mobile-first layouts",
+          "Expandable blog and resource architecture"
+        ]
+      },
+      {
+        "id": "section-7",
+        "heading": "The Delivered Digital Platform",
+        "paragraphs": [
+          "Jyoti Hydraulic now has a focused industrial platform that presents its manufacturing capabilities with clarity, supports product discovery, and gives potential customers a direct route to start an enquiry.",
+          "The foundation is designed to grow alongside the catalogue, content strategy, and sales requirements."
+        ],
+        "bullets": [
+          "Clear industrial product discovery",
+          "Stronger digital credibility",
+          "Conversion-focused enquiry paths",
+          "Scalable catalogue foundation"
+        ]
+      }
+    ],
+    "tags": [
+      "Industrial Manufacturing",
+      "Product Catalogue",
+      "UI/UX Design",
+      "SEO Architecture"
+    ],
+    "listed": true
+  },
+  {
     "slug": "oracle-hospital",
     "title": "Oracle Eye Hospital",
     "headline": "Building a Digital Experience for Advanced Eye Care & Patient Trust",
@@ -1220,9 +1366,10 @@ export const projectsData = {
       "UI/UX Design",
       "High Performance",
       "SEO Engineered"
-    ]
+    ],
+    "listed": true
   },
-  "balprada-ashram": {
+  {
     "slug": "balprada-ashram",
     "title": "Balprada Ashram",
     "headline": "Bringing Ayurveda, Holistic Wellness & Community Care Into a Unified Digital Experience",
@@ -1230,8 +1377,8 @@ export const projectsData = {
     "year": "2025",
     "description": "Organizing an interconnected healing ecosystem of classical Ayurvedic treatments, Panchakarma therapies, herbal wellness products, and community seva initiatives into an intuitive visitor journey.",
     "intro": "Organizing an interconnected healing ecosystem of classical Ayurvedic treatments, Panchakarma therapies, herbal wellness products, and community seva initiatives into an intuitive visitor journey.",
-    "cover": "/images/projects/balprada-ashram-homepage.webp",
-    "heroImage": "/images/projects/balprada-ashram-hero.webp",
+    "cover": "/images/projects/balprada-ashram-screenshot.jpeg",
+    "heroImage": "/images/projects/balprada-ashram-hero-banner.png",
     "liveUrl": "https://balprada.org/",
     "toc": [
       {
@@ -1453,9 +1600,10 @@ export const projectsData = {
       "UI/UX Design",
       "High Performance",
       "SEO Engineered"
-    ]
+    ],
+    "listed": true
   },
-  "jigyasa-hospital": {
+  {
     "slug": "jigyasa-hospital",
     "title": "Jigyasa Hospital",
     "headline": "Building a Connected Digital Experience for Multispeciality Healthcare",
@@ -1463,8 +1611,8 @@ export const projectsData = {
     "year": "2025",
     "description": "An organized, patient-first healthcare portal connecting families to multispeciality doctors, 24/7 emergency departments, diagnostic testing, and frictionless appointment booking.",
     "intro": "An organized, patient-first healthcare portal connecting families to multispeciality doctors, 24/7 emergency departments, diagnostic testing, and frictionless appointment booking.",
-    "cover": "/images/projects/jigyasa-hospital-scroll.webp",
-    "heroImage": "/images/projects/jigyasa-hospital-hero.webp",
+    "cover": "/images/projects/jigyasa-hospital-screenshot.jpeg",
+    "heroImage": "/images/projects/jigyasa-hospital-hero-banner.png",
     "liveUrl": "https://jigyasahospital.com/",
     "toc": [
       {
@@ -1643,9 +1791,187 @@ export const projectsData = {
       "UI/UX Design",
       "High Performance",
       "SEO Engineered"
-    ]
+    ],
+    "listed": true
   },
-  "alluring-glimpses": {
+  {
+    "slug": "ima-mbd",
+    "title": "IMA Moradabad",
+    "headline": "Connecting Medical Professionals. Supporting Community Healthcare.",
+    "category": "Medical Association & Healthcare Portal",
+    "year": "2025",
+    "description": "A central destination for the Indian Medical Association (IMA) Moradabad Branch connecting registered doctors, accredited medical education events, and public health seva initiatives.",
+    "intro": "A central destination for the Indian Medical Association (IMA) Moradabad Branch connecting registered doctors, accredited medical education events, and public health seva initiatives.",
+    "cover": "/images/projects/ima-mbd-scroll.webp",
+    "heroImage": "/images/projects/ima-mbd-hero.webp",
+    "liveUrl": "https://imamoradabad.com/",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "A Central Destination Connecting Medica..."
+      },
+      {
+        "id": "section-2",
+        "title": "Designed Around Key Association Objectives"
+      },
+      {
+        "id": "section-3",
+        "title": "Addressing Key Communication & Design C..."
+      },
+      {
+        "id": "section-4",
+        "title": "Clarity → Credibility → Connection → Co..."
+      },
+      {
+        "id": "section-5",
+        "title": "The IMA Moradabad Digital Ecosystem"
+      },
+      {
+        "id": "section-6",
+        "title": "Community Impact Framework: Educate → O..."
+      },
+      {
+        "id": "section-7",
+        "title": "Website Features & Association Initiatives"
+      },
+      {
+        "id": "section-8",
+        "title": "Impact of a Connected Association Portal"
+      },
+      {
+        "id": "section-9",
+        "title": "Transforming Ideas Into Thoughtful Digi..."
+      }
+    ],
+    "sections": [
+      {
+        "id": "section-1",
+        "heading": "A Central Destination Connecting Medical Professionals and Society",
+        "paragraphs": [
+          "The goal of the IMA Moradabad digital platform is to unite the association's educational programs, community outreach, health awareness drives, and professional welfare activities into one organized online destination.",
+          "Zentrix Infotech engineered a clean, trustworthy website architecture that serves two distinct audiences: medical specialists looking for CME workshops or association circulars, and community members seeking health camp information or contact channels."
+        ]
+      },
+      {
+        "id": "section-2",
+        "heading": "Designed Around Key Association Objectives",
+        "paragraphs": [
+          "A strategic framework built to serve doctors, event participants, and the wider public."
+        ],
+        "bullets": [
+          "Strengthen Digital Identity: Present IMA Moradabad as an established regional medical association with a clear mission, history, and institutional purpose.",
+          "Improve Information Discovery: Organize association activities, CME schedules, public initiatives, and leadership details into intuitive navigation paths.",
+          "Highlight Community Service: Give high visibility to health camps, blood donation drives, public health awareness, and national health-day observances.",
+          "Support Medical Professionals: Communicate opportunities for continuing medical education (CME), professional networking, workshops, and member welfare.",
+          "Encourage Member Engagement: Help doctors and community members discover upcoming events, announcements, and direct registration/contact channels.",
+          "Build Institutional Trust: Use a clean, accessible blue-and-white visual identity appropriate for a premier medical association."
+        ]
+      },
+      {
+        "id": "section-3",
+        "heading": "Addressing Key Communication & Design Challenges",
+        "paragraphs": [
+          "Harmonizing institutional credibility with community accessibility."
+        ],
+        "bullets": [
+          "Communicating a Broad Mission: Balancing professional doctor support with public health initiatives without creating conflicting visual priorities.",
+          "Organizing Multiple Initiatives: Categorizing health camps, awareness drives, blood donation, CME lectures, and member welfare logically.",
+          "Making Events Discoverable: Presenting event dates, speaker announcements, CME topics, and participation triggers clearly for busy physicians.",
+          "Serving Different Audiences: Designing an interface that communicates with medical specialists, junior doctors, event attendees, and the public.",
+          "Maintaining Professional Credibility: Ensuring the website feels dependable, authoritative, and dignified rather than resembling a generic commercial site."
+        ]
+      },
+      {
+        "id": "section-4",
+        "heading": "Clarity → Credibility → Connection → Community",
+        "paragraphs": [
+          "Four core principles guiding the architecture of the IMA Moradabad platform.",
+          "Organize association information into clear sections with descriptive headings, structured menus, and readable typography.",
+          "Use a professional navy and blue color palette, verified leadership data, and authoritative institutional layouts.",
+          "Make event details, CME announcements, member registration, and association contacts easy to discover and access.",
+          "Highlight health camps, blood donation drives, and public education campaigns that demonstrate the association's social impact."
+        ],
+        "bullets": [
+          "Clarity: Organized Hierarchy",
+          "Credibility: Restrained Blue-White System",
+          "Connection: Direct Engagement Pathways",
+          "Community: Public Health Prominence"
+        ]
+      },
+      {
+        "id": "section-5",
+        "heading": "The IMA Moradabad Digital Ecosystem",
+        "paragraphs": [
+          "Central hub connecting doctor welfare, medical education, community care, and public awareness.",
+          "Select a surrounding node to inspect:",
+          "Connecting doctors through peer networks, professional advocacy, mentorship, and member welfare support programs."
+        ],
+        "bullets": [
+          "Medical Professionals: Networking & Member Welfare",
+          "Medical Education: CME & Clinical Seminars",
+          "Community Healthcare: Health Camps & Blood Drives",
+          "Public Awareness: Preventive Health Campaigns",
+          "Events & Engagement: Announcements & Participation"
+        ]
+      },
+      {
+        "id": "section-6",
+        "heading": "Community Impact Framework: Educate → Organize → Participate → Support",
+        "paragraphs": [
+          "A 4-stage visual breakdown demonstrating how IMA Moradabad connects professional education to community welfare."
+        ],
+        "bullets": [
+          "Educate: Share preventive health advice with the public and organize continuing medical education (CME) for doctors.",
+          "Organize: Coordinate free health camps, blood donation drives, public health seminars, and medical conferences across Moradabad.",
+          "Participate: Encourage doctor involvement, member attendance, and active community participation in health awareness drives.",
+          "Support: Provide professional welfare support for physicians and extend medical aid to underserved community sections."
+        ]
+      },
+      {
+        "id": "section-7",
+        "heading": "Website Features & Association Initiatives",
+        "paragraphs": [
+          "Detailed exploration of key digital modules engineered for IMA Moradabad.",
+          "An introductory experience communicating IMA Moradabad's history, executive committee, and vital role as the regional voice of medical professionals."
+        ],
+        "bullets": [
+          "Association Overview & Leadership: Mission, Heritage & Institutional Vision",
+          "Association Overview & Leadership: IMA Moradabad Digital Module"
+        ]
+      },
+      {
+        "id": "section-8",
+        "heading": "Impact of a Connected Association Portal",
+        "paragraphs": [
+          "Enhancing medical professional engagement while serving public healthcare needs."
+        ],
+        "bullets": [
+          "Unified Digital Voice for Doctors: Brings together all regional IMA Moradabad initiatives, announcements, and doctor support into one accessible hub.",
+          "High Visibility for Community Seva: Demonstrates the association's social commitment through prominent health camp and blood donation showcases.",
+          "Streamlined CME Registration: Helps medical professionals discover educational lectures, check dates, and register for credit sessions easily.",
+          "Enhanced Institutional Trust: A clean, blue-and-white visual identity communicates authority, dependability, and professional dignity.",
+          "Frictionless Member Communication: Important notices, legal circulars, and office contact information remain fast to locate on mobile devices.",
+          "Multi-Device Accessibility: Responsive layout, readable typography, and visible keyboard focus support users across all screen sizes."
+        ]
+      },
+      {
+        "id": "section-9",
+        "heading": "Transforming Ideas Into Thoughtful Digital Experiences",
+        "paragraphs": [
+          "The IMA Moradabad case study highlights how a professional medical association can unite doctor welfare, CME learning, and community health initiatives into one accessible digital destination.",
+          "Discuss Your Association Project © 2026 Zentrix Infotech. IMA Moradabad Case Study."
+        ]
+      }
+    ],
+    "tags": [
+      "Healthcare Association Portal",
+      "UI/UX Design",
+      "High Performance",
+      "SEO Engineered"
+    ],
+    "listed": true
+  },
+  {
     "slug": "alluring-glimpses",
     "title": "Alluring Glimpses",
     "headline": "Transforming Spaces Through Thoughtful Design & Digital Storytelling",
@@ -1823,379 +2149,10 @@ export const projectsData = {
       "UI/UX Design",
       "High Performance",
       "SEO Engineered"
-    ]
+    ],
+    "listed": true
   },
-  "herbsfox": {
-    "slug": "herbsfox",
-    "title": "Herbsfox",
-    "headline": "Bringing Herbal Products & Nature-Inspired Wellness Into a Digital Shopping Experience",
-    "category": "E-Commerce & Herbal Wellness",
-    "year": "2025",
-    "description": "An organic wellness e-commerce platform featuring dynamic weight and price variation selectors, curated herbal supplements, and seamless direct-to-consumer checkout.",
-    "intro": "An organic wellness e-commerce platform featuring dynamic weight and price variation selectors, curated herbal supplements, and seamless direct-to-consumer checkout.",
-    "cover": "/images/projects/herbsfox-scroll.webp",
-    "heroImage": "/images/projects/herbsfox-hero.webp",
-    "liveUrl": "https://herbsfox.com/",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Organizing Herbal Product Discovery int..."
-      },
-      {
-        "id": "section-2",
-        "title": "Key E-Commerce & Variation Selection Ch..."
-      },
-      {
-        "id": "section-3",
-        "title": "Dynamic Weight & Price Variation Selector"
-      },
-      {
-        "id": "section-4",
-        "title": "Four Pillars of the Herbsfox E-Commerce..."
-      },
-      {
-        "id": "section-5",
-        "title": "Herbsfox E-Commerce Ecosystem Architecture"
-      },
-      {
-        "id": "section-6",
-        "title": "Customer Shopping Journey Stepper"
-      },
-      {
-        "id": "section-7",
-        "title": "Product Page Information Architecture"
-      },
-      {
-        "id": "section-8",
-        "title": "Website Experience & E-Commerce Features"
-      },
-      {
-        "id": "section-9",
-        "title": "E-Commerce Value Delivered"
-      },
-      {
-        "id": "section-10",
-        "title": "Transforming Retail Ideas Into Thoughtf..."
-      }
-    ],
-    "sections": [
-      {
-        "id": "section-1",
-        "heading": "Organizing Herbal Product Discovery into a Seamless Shopping Experience",
-        "paragraphs": [
-          "Herbsfox is an online herbal brand created to connect customers with authentic botanical roots, powders, and wellness essentials. Its website combines an intuitive product catalogue with detailed product pages, educational herb information, selectable weights, dynamic pricing, and shopping-cart functionality.",
-          "Zentrix Infotech designed a structured e-commerce platform that balances botanical authenticity with modern online shopping standards. Customers can seamlessly learn about individual herbs before selecting their preferred pack weight (50g to 1kg) and completing their order."
-        ]
-      },
-      {
-        "id": "section-2",
-        "heading": "Key E-Commerce & Variation Selection Challenges",
-        "paragraphs": [
-          "Organizing herbal products, dynamic pack weights, botanical descriptions, and cart feedback cleanly."
-        ],
-        "bullets": [
-          "Organizing a Diverse Catalogue: Creating an intuitive browsing experience for raw herbs, roots, powders, and wellness items without cognitive overload.",
-          "Presenting Information Clearly: Structuring herbal names (botanical & local), weight options, pricing, and descriptions consistently across all products.",
-          "Connecting Education With Shopping: Helping customers learn about a herb's traditional uses while keeping purchase pathways immediate and frictionless.",
-          "Simplifying Product Selection: Engineering clear weight variation buttons (50g, 100g, 250g, 500g, 1kg) that dynamically recalculate prices accurately.",
-          "Building Brand Trust: Establishing a professional visual identity with transparent pricing, purity guarantees, and secure cart feedback.",
-          "Supporting Mobile E-Commerce: Ensuring variation selection, image zoom, cart drawers, and checkout triggers respond effortlessly on touch devices."
-        ]
-      },
-      {
-        "id": "section-3",
-        "heading": "Dynamic Weight & Price Variation Selector",
-        "paragraphs": [
-          "Test how Herbsfox's weight selection dynamically updates pack pricing and triggers instant cart feedback."
-        ],
-        "bullets": [
-          "Pure Kutki Root (Picrorhiza Kurroa): Wildcrafted raw Kutki root known for traditional metabolic & digestive wellness."
-        ]
-      },
-      {
-        "id": "section-4",
-        "heading": "Four Pillars of the Herbsfox E-Commerce Journey",
-        "paragraphs": [
-          "A structured shopping flow guiding customers smoothly from herb discovery to checkout.",
-          "Make the online product catalogue easy to search and filter by herb category, form, or health concern.",
-          "Present botanical names, origin details, available weights, and prices with high typography contrast.",
-          "Provide interactive variation selectors with real-time price updates and clear cart feedback.",
-          "Guide customers smoothly from product discovery to cart review and checkout confirmation."
-        ],
-        "bullets": [
-          "Discover: Effortless Catalogue Browsing",
-          "Understand: Clear Product & Botanical Info",
-          "Select: Dynamic Weight & Price Option",
-          "Shop: Consistent Checkout Journey"
-        ]
-      },
-      {
-        "id": "section-5",
-        "heading": "Herbsfox E-Commerce Ecosystem Architecture",
-        "paragraphs": [
-          "A functional matrix mapping five store areas connected to the central Herbsfox platform.",
-          "Click any surrounding node to inspect:",
-          "Centralized browsing index for raw roots, herbal powders, seeds, and natural wellness items."
-        ],
-        "bullets": [
-          "Product Catalogue: Categorized Herbal Shop",
-          "Herbal Information: Botanical Knowledge & Uses",
-          "Product Variations: Selectable Weights & Pricing",
-          "Shopping Cart: Cart Review & Item State",
-          "Customer Support: Enquiry & Order Assistance"
-        ]
-      },
-      {
-        "id": "section-6",
-        "heading": "Customer Shopping Journey Stepper",
-        "paragraphs": [
-          "A 5-step timeline guiding shoppers from initial product discovery to cart checkout."
-        ],
-        "bullets": [
-          "Discover Products: Browse the organized online store by herb category or search for specific items like Kutki or Anantmool.",
-          "Explore Product Details: Read detailed product descriptions, botanical background, purity guarantees, and traditional uses.",
-          "Select a Variation: Choose the desired weight option (50g, 100g, 250g, 500g, 1kg) and watch the price update automatically.",
-          "Add to Cart: Click the add-to-cart action, review the item summary, and receive instant confirmation feedback.",
-          "Continue to Checkout: Proceed to secure checkout with saved product options, delivery address, and payment confirmation."
-        ]
-      },
-      {
-        "id": "section-7",
-        "heading": "Product Page Information Architecture",
-        "paragraphs": [
-          "Showing how four information nodes unite on a single Herbsfox product page.",
-          "Botanical title, regional herb name, category tag, and high-definition photography of dried roots.",
-          "Current price, original MRP, savings tag, and selectable weight options (50g to 1kg).",
-          "Botanical background, sourcing standards, quality assurance, and traditional preparation guidance.",
-          "Quantity increment buttons, instant add-to-cart trigger, and direct checkout link."
-        ],
-        "bullets": [
-          "Product Identity: Name & High-Res Photography",
-          "Purchase Information: Dynamic Weight & Price",
-          "Product Details: Description & Purity Notes",
-          "Shopping Actions: Cart & Quantity Controls"
-        ]
-      },
-      {
-        "id": "section-8",
-        "heading": "Website Experience & E-Commerce Features",
-        "paragraphs": [
-          "Detailed breakdown of key digital features engineered for Herbsfox.",
-          "Brings herbal products together in a central browsing experience with category filters, clear pricing, and responsive product cards."
-        ],
-        "bullets": [
-          "Online Product Catalogue: Structured Herbal Store Layout",
-          "Online Product Catalogue: Herbsfox E-Commerce Feature"
-        ]
-      },
-      {
-        "id": "section-9",
-        "heading": "E-Commerce Value Delivered",
-        "paragraphs": [
-          "Helping Herbsfox communicate product purity, weight options, and streamline online purchases."
-        ],
-        "bullets": [
-          "Better Product Discoverability: Categorized catalogue helps customers discover raw herbs, roots, and powders easily.",
-          "Clear Variant & Price Transparency: Real-time price updates for 50g–1kg pack sizes prevent customer confusion.",
-          "Educational Shopping Synergy: Informative herb content builds buyer confidence before adding items to cart.",
-          "Frictionless Cart Experience: Instant feedback toasts and clear item lists streamline the journey to checkout.",
-          "Cohesive Brand Presentation: Professional blue-and-white visual identity paired with authentic botanical photography.",
-          "Optimized Mobile Shopping: Touch-friendly variation buttons and fast mobile checkout triggers for smartphone users."
-        ]
-      },
-      {
-        "id": "section-10",
-        "heading": "Transforming Retail Ideas Into Thoughtful Digital Experiences",
-        "paragraphs": [
-          "The Herbsfox case study demonstrates how an herbal e-commerce brand can present its product catalogue, educational content, dynamic weight variations, and shopping cart through a clean and responsive digital interface.",
-          "Discuss Your E-Commerce Project © 2026 Zentrix Infotech. Herbsfox Case Study."
-        ]
-      }
-    ],
-    "tags": [
-      "Ayurvedic Health & E-Commerce",
-      "UI/UX Design",
-      "High Performance",
-      "SEO Engineered"
-    ]
-  },
-  "ima-mbd": {
-    "slug": "ima-mbd",
-    "title": "IMA Moradabad",
-    "headline": "Connecting Medical Professionals. Supporting Community Healthcare.",
-    "category": "Medical Association & Healthcare Portal",
-    "year": "2025",
-    "description": "A central destination for the Indian Medical Association (IMA) Moradabad Branch connecting registered doctors, accredited medical education events, and public health seva initiatives.",
-    "intro": "A central destination for the Indian Medical Association (IMA) Moradabad Branch connecting registered doctors, accredited medical education events, and public health seva initiatives.",
-    "cover": "/images/projects/ima-mbd-scroll.webp",
-    "heroImage": "/images/projects/ima-mbd-hero.webp",
-    "liveUrl": "https://imamoradabad.com/",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "A Central Destination Connecting Medica..."
-      },
-      {
-        "id": "section-2",
-        "title": "Designed Around Key Association Objectives"
-      },
-      {
-        "id": "section-3",
-        "title": "Addressing Key Communication & Design C..."
-      },
-      {
-        "id": "section-4",
-        "title": "Clarity → Credibility → Connection → Co..."
-      },
-      {
-        "id": "section-5",
-        "title": "The IMA Moradabad Digital Ecosystem"
-      },
-      {
-        "id": "section-6",
-        "title": "Community Impact Framework: Educate → O..."
-      },
-      {
-        "id": "section-7",
-        "title": "Website Features & Association Initiatives"
-      },
-      {
-        "id": "section-8",
-        "title": "Impact of a Connected Association Portal"
-      },
-      {
-        "id": "section-9",
-        "title": "Transforming Ideas Into Thoughtful Digi..."
-      }
-    ],
-    "sections": [
-      {
-        "id": "section-1",
-        "heading": "A Central Destination Connecting Medical Professionals and Society",
-        "paragraphs": [
-          "The goal of the IMA Moradabad digital platform is to unite the association's educational programs, community outreach, health awareness drives, and professional welfare activities into one organized online destination.",
-          "Zentrix Infotech engineered a clean, trustworthy website architecture that serves two distinct audiences: medical specialists looking for CME workshops or association circulars, and community members seeking health camp information or contact channels."
-        ]
-      },
-      {
-        "id": "section-2",
-        "heading": "Designed Around Key Association Objectives",
-        "paragraphs": [
-          "A strategic framework built to serve doctors, event participants, and the wider public."
-        ],
-        "bullets": [
-          "Strengthen Digital Identity: Present IMA Moradabad as an established regional medical association with a clear mission, history, and institutional purpose.",
-          "Improve Information Discovery: Organize association activities, CME schedules, public initiatives, and leadership details into intuitive navigation paths.",
-          "Highlight Community Service: Give high visibility to health camps, blood donation drives, public health awareness, and national health-day observances.",
-          "Support Medical Professionals: Communicate opportunities for continuing medical education (CME), professional networking, workshops, and member welfare.",
-          "Encourage Member Engagement: Help doctors and community members discover upcoming events, announcements, and direct registration/contact channels.",
-          "Build Institutional Trust: Use a clean, accessible blue-and-white visual identity appropriate for a premier medical association."
-        ]
-      },
-      {
-        "id": "section-3",
-        "heading": "Addressing Key Communication & Design Challenges",
-        "paragraphs": [
-          "Harmonizing institutional credibility with community accessibility."
-        ],
-        "bullets": [
-          "Communicating a Broad Mission: Balancing professional doctor support with public health initiatives without creating conflicting visual priorities.",
-          "Organizing Multiple Initiatives: Categorizing health camps, awareness drives, blood donation, CME lectures, and member welfare logically.",
-          "Making Events Discoverable: Presenting event dates, speaker announcements, CME topics, and participation triggers clearly for busy physicians.",
-          "Serving Different Audiences: Designing an interface that communicates with medical specialists, junior doctors, event attendees, and the public.",
-          "Maintaining Professional Credibility: Ensuring the website feels dependable, authoritative, and dignified rather than resembling a generic commercial site."
-        ]
-      },
-      {
-        "id": "section-4",
-        "heading": "Clarity → Credibility → Connection → Community",
-        "paragraphs": [
-          "Four core principles guiding the architecture of the IMA Moradabad platform.",
-          "Organize association information into clear sections with descriptive headings, structured menus, and readable typography.",
-          "Use a professional navy and blue color palette, verified leadership data, and authoritative institutional layouts.",
-          "Make event details, CME announcements, member registration, and association contacts easy to discover and access.",
-          "Highlight health camps, blood donation drives, and public education campaigns that demonstrate the association's social impact."
-        ],
-        "bullets": [
-          "Clarity: Organized Hierarchy",
-          "Credibility: Restrained Blue-White System",
-          "Connection: Direct Engagement Pathways",
-          "Community: Public Health Prominence"
-        ]
-      },
-      {
-        "id": "section-5",
-        "heading": "The IMA Moradabad Digital Ecosystem",
-        "paragraphs": [
-          "Central hub connecting doctor welfare, medical education, community care, and public awareness.",
-          "Select a surrounding node to inspect:",
-          "Connecting doctors through peer networks, professional advocacy, mentorship, and member welfare support programs."
-        ],
-        "bullets": [
-          "Medical Professionals: Networking & Member Welfare",
-          "Medical Education: CME & Clinical Seminars",
-          "Community Healthcare: Health Camps & Blood Drives",
-          "Public Awareness: Preventive Health Campaigns",
-          "Events & Engagement: Announcements & Participation"
-        ]
-      },
-      {
-        "id": "section-6",
-        "heading": "Community Impact Framework: Educate → Organize → Participate → Support",
-        "paragraphs": [
-          "A 4-stage visual breakdown demonstrating how IMA Moradabad connects professional education to community welfare."
-        ],
-        "bullets": [
-          "Educate: Share preventive health advice with the public and organize continuing medical education (CME) for doctors.",
-          "Organize: Coordinate free health camps, blood donation drives, public health seminars, and medical conferences across Moradabad.",
-          "Participate: Encourage doctor involvement, member attendance, and active community participation in health awareness drives.",
-          "Support: Provide professional welfare support for physicians and extend medical aid to underserved community sections."
-        ]
-      },
-      {
-        "id": "section-7",
-        "heading": "Website Features & Association Initiatives",
-        "paragraphs": [
-          "Detailed exploration of key digital modules engineered for IMA Moradabad.",
-          "An introductory experience communicating IMA Moradabad's history, executive committee, and vital role as the regional voice of medical professionals."
-        ],
-        "bullets": [
-          "Association Overview & Leadership: Mission, Heritage & Institutional Vision",
-          "Association Overview & Leadership: IMA Moradabad Digital Module"
-        ]
-      },
-      {
-        "id": "section-8",
-        "heading": "Impact of a Connected Association Portal",
-        "paragraphs": [
-          "Enhancing medical professional engagement while serving public healthcare needs."
-        ],
-        "bullets": [
-          "Unified Digital Voice for Doctors: Brings together all regional IMA Moradabad initiatives, announcements, and doctor support into one accessible hub.",
-          "High Visibility for Community Seva: Demonstrates the association's social commitment through prominent health camp and blood donation showcases.",
-          "Streamlined CME Registration: Helps medical professionals discover educational lectures, check dates, and register for credit sessions easily.",
-          "Enhanced Institutional Trust: A clean, blue-and-white visual identity communicates authority, dependability, and professional dignity.",
-          "Frictionless Member Communication: Important notices, legal circulars, and office contact information remain fast to locate on mobile devices.",
-          "Multi-Device Accessibility: Responsive layout, readable typography, and visible keyboard focus support users across all screen sizes."
-        ]
-      },
-      {
-        "id": "section-9",
-        "heading": "Transforming Ideas Into Thoughtful Digital Experiences",
-        "paragraphs": [
-          "The IMA Moradabad case study highlights how a professional medical association can unite doctor welfare, CME learning, and community health initiatives into one accessible digital destination.",
-          "Discuss Your Association Project © 2026 Zentrix Infotech. IMA Moradabad Case Study."
-        ]
-      }
-    ],
-    "tags": [
-      "Healthcare Association Portal",
-      "UI/UX Design",
-      "High Performance",
-      "SEO Engineered"
-    ]
-  },
-  "pratha-healthcare": {
+  {
     "slug": "pratha-healthcare",
     "title": "Pratha Healthcare",
     "headline": "A Comprehensive Digital Healthcare Management & Patient Diagnostic Platform",
@@ -2346,9 +2303,10 @@ export const projectsData = {
       "UI/UX Design",
       "High Performance",
       "SEO Engineered"
-    ]
+    ],
+    "listed": true
   },
-  "kdgoi": {
+  {
     "slug": "kdgoi",
     "title": "KDGOI - Kamla Devi Group of Institutions",
     "headline": "Empowering Education. Inspiring Tomorrow.",
@@ -2573,9 +2531,205 @@ export const projectsData = {
       "UI/UX Design",
       "High Performance",
       "SEO Engineered"
-    ]
+    ],
+    "listed": true
   },
-  "pritha-healthcare": {
+  {
+    "slug": "herbsfox",
+    "title": "Herbsfox",
+    "headline": "Bringing Herbal Products & Nature-Inspired Wellness Into a Digital Shopping Experience",
+    "category": "E-Commerce & Herbal Wellness",
+    "year": "2025",
+    "description": "An organic wellness e-commerce platform featuring dynamic weight and price variation selectors, curated herbal supplements, and seamless direct-to-consumer checkout.",
+    "intro": "An organic wellness e-commerce platform featuring dynamic weight and price variation selectors, curated herbal supplements, and seamless direct-to-consumer checkout.",
+    "cover": "/images/projects/herbsfox-scroll.webp",
+    "heroImage": "/images/projects/herbsfox-hero.webp",
+    "liveUrl": "https://herbsfox.com/",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Organizing Herbal Product Discovery int..."
+      },
+      {
+        "id": "section-2",
+        "title": "Key E-Commerce & Variation Selection Ch..."
+      },
+      {
+        "id": "section-3",
+        "title": "Dynamic Weight & Price Variation Selector"
+      },
+      {
+        "id": "section-4",
+        "title": "Four Pillars of the Herbsfox E-Commerce..."
+      },
+      {
+        "id": "section-5",
+        "title": "Herbsfox E-Commerce Ecosystem Architecture"
+      },
+      {
+        "id": "section-6",
+        "title": "Customer Shopping Journey Stepper"
+      },
+      {
+        "id": "section-7",
+        "title": "Product Page Information Architecture"
+      },
+      {
+        "id": "section-8",
+        "title": "Website Experience & E-Commerce Features"
+      },
+      {
+        "id": "section-9",
+        "title": "E-Commerce Value Delivered"
+      },
+      {
+        "id": "section-10",
+        "title": "Transforming Retail Ideas Into Thoughtf..."
+      }
+    ],
+    "sections": [
+      {
+        "id": "section-1",
+        "heading": "Organizing Herbal Product Discovery into a Seamless Shopping Experience",
+        "paragraphs": [
+          "Herbsfox is an online herbal brand created to connect customers with authentic botanical roots, powders, and wellness essentials. Its website combines an intuitive product catalogue with detailed product pages, educational herb information, selectable weights, dynamic pricing, and shopping-cart functionality.",
+          "Zentrix Infotech designed a structured e-commerce platform that balances botanical authenticity with modern online shopping standards. Customers can seamlessly learn about individual herbs before selecting their preferred pack weight (50g to 1kg) and completing their order."
+        ]
+      },
+      {
+        "id": "section-2",
+        "heading": "Key E-Commerce & Variation Selection Challenges",
+        "paragraphs": [
+          "Organizing herbal products, dynamic pack weights, botanical descriptions, and cart feedback cleanly."
+        ],
+        "bullets": [
+          "Organizing a Diverse Catalogue: Creating an intuitive browsing experience for raw herbs, roots, powders, and wellness items without cognitive overload.",
+          "Presenting Information Clearly: Structuring herbal names (botanical & local), weight options, pricing, and descriptions consistently across all products.",
+          "Connecting Education With Shopping: Helping customers learn about a herb's traditional uses while keeping purchase pathways immediate and frictionless.",
+          "Simplifying Product Selection: Engineering clear weight variation buttons (50g, 100g, 250g, 500g, 1kg) that dynamically recalculate prices accurately.",
+          "Building Brand Trust: Establishing a professional visual identity with transparent pricing, purity guarantees, and secure cart feedback.",
+          "Supporting Mobile E-Commerce: Ensuring variation selection, image zoom, cart drawers, and checkout triggers respond effortlessly on touch devices."
+        ]
+      },
+      {
+        "id": "section-3",
+        "heading": "Dynamic Weight & Price Variation Selector",
+        "paragraphs": [
+          "Test how Herbsfox's weight selection dynamically updates pack pricing and triggers instant cart feedback."
+        ],
+        "bullets": [
+          "Pure Kutki Root (Picrorhiza Kurroa): Wildcrafted raw Kutki root known for traditional metabolic & digestive wellness."
+        ]
+      },
+      {
+        "id": "section-4",
+        "heading": "Four Pillars of the Herbsfox E-Commerce Journey",
+        "paragraphs": [
+          "A structured shopping flow guiding customers smoothly from herb discovery to checkout.",
+          "Make the online product catalogue easy to search and filter by herb category, form, or health concern.",
+          "Present botanical names, origin details, available weights, and prices with high typography contrast.",
+          "Provide interactive variation selectors with real-time price updates and clear cart feedback.",
+          "Guide customers smoothly from product discovery to cart review and checkout confirmation."
+        ],
+        "bullets": [
+          "Discover: Effortless Catalogue Browsing",
+          "Understand: Clear Product & Botanical Info",
+          "Select: Dynamic Weight & Price Option",
+          "Shop: Consistent Checkout Journey"
+        ]
+      },
+      {
+        "id": "section-5",
+        "heading": "Herbsfox E-Commerce Ecosystem Architecture",
+        "paragraphs": [
+          "A functional matrix mapping five store areas connected to the central Herbsfox platform.",
+          "Click any surrounding node to inspect:",
+          "Centralized browsing index for raw roots, herbal powders, seeds, and natural wellness items."
+        ],
+        "bullets": [
+          "Product Catalogue: Categorized Herbal Shop",
+          "Herbal Information: Botanical Knowledge & Uses",
+          "Product Variations: Selectable Weights & Pricing",
+          "Shopping Cart: Cart Review & Item State",
+          "Customer Support: Enquiry & Order Assistance"
+        ]
+      },
+      {
+        "id": "section-6",
+        "heading": "Customer Shopping Journey Stepper",
+        "paragraphs": [
+          "A 5-step timeline guiding shoppers from initial product discovery to cart checkout."
+        ],
+        "bullets": [
+          "Discover Products: Browse the organized online store by herb category or search for specific items like Kutki or Anantmool.",
+          "Explore Product Details: Read detailed product descriptions, botanical background, purity guarantees, and traditional uses.",
+          "Select a Variation: Choose the desired weight option (50g, 100g, 250g, 500g, 1kg) and watch the price update automatically.",
+          "Add to Cart: Click the add-to-cart action, review the item summary, and receive instant confirmation feedback.",
+          "Continue to Checkout: Proceed to secure checkout with saved product options, delivery address, and payment confirmation."
+        ]
+      },
+      {
+        "id": "section-7",
+        "heading": "Product Page Information Architecture",
+        "paragraphs": [
+          "Showing how four information nodes unite on a single Herbsfox product page.",
+          "Botanical title, regional herb name, category tag, and high-definition photography of dried roots.",
+          "Current price, original MRP, savings tag, and selectable weight options (50g to 1kg).",
+          "Botanical background, sourcing standards, quality assurance, and traditional preparation guidance.",
+          "Quantity increment buttons, instant add-to-cart trigger, and direct checkout link."
+        ],
+        "bullets": [
+          "Product Identity: Name & High-Res Photography",
+          "Purchase Information: Dynamic Weight & Price",
+          "Product Details: Description & Purity Notes",
+          "Shopping Actions: Cart & Quantity Controls"
+        ]
+      },
+      {
+        "id": "section-8",
+        "heading": "Website Experience & E-Commerce Features",
+        "paragraphs": [
+          "Detailed breakdown of key digital features engineered for Herbsfox.",
+          "Brings herbal products together in a central browsing experience with category filters, clear pricing, and responsive product cards."
+        ],
+        "bullets": [
+          "Online Product Catalogue: Structured Herbal Store Layout",
+          "Online Product Catalogue: Herbsfox E-Commerce Feature"
+        ]
+      },
+      {
+        "id": "section-9",
+        "heading": "E-Commerce Value Delivered",
+        "paragraphs": [
+          "Helping Herbsfox communicate product purity, weight options, and streamline online purchases."
+        ],
+        "bullets": [
+          "Better Product Discoverability: Categorized catalogue helps customers discover raw herbs, roots, and powders easily.",
+          "Clear Variant & Price Transparency: Real-time price updates for 50g–1kg pack sizes prevent customer confusion.",
+          "Educational Shopping Synergy: Informative herb content builds buyer confidence before adding items to cart.",
+          "Frictionless Cart Experience: Instant feedback toasts and clear item lists streamline the journey to checkout.",
+          "Cohesive Brand Presentation: Professional blue-and-white visual identity paired with authentic botanical photography.",
+          "Optimized Mobile Shopping: Touch-friendly variation buttons and fast mobile checkout triggers for smartphone users."
+        ]
+      },
+      {
+        "id": "section-10",
+        "heading": "Transforming Retail Ideas Into Thoughtful Digital Experiences",
+        "paragraphs": [
+          "The Herbsfox case study demonstrates how an herbal e-commerce brand can present its product catalogue, educational content, dynamic weight variations, and shopping cart through a clean and responsive digital interface.",
+          "Discuss Your E-Commerce Project © 2026 Zentrix Infotech. Herbsfox Case Study."
+        ]
+      }
+    ],
+    "tags": [
+      "Ayurvedic Health & E-Commerce",
+      "UI/UX Design",
+      "High Performance",
+      "SEO Engineered"
+    ],
+    "listed": false
+  },
+  {
     "slug": "pritha-healthcare",
     "title": "Pratha Healthcare",
     "headline": "A Comprehensive Digital Healthcare Management & Patient Diagnostic Platform",
@@ -2726,9 +2880,10 @@ export const projectsData = {
       "UI/UX Design",
       "High Performance",
       "SEO Engineered"
-    ]
+    ],
+    "listed": false
   },
-  "space-build": {
+  {
     "slug": "space-build",
     "title": "Space Build",
     "headline": "Space Build – Architecture & Interior Design",
@@ -2846,9 +3001,10 @@ export const projectsData = {
       "Web Design",
       "Next.js",
       "Tailwind CSS"
-    ]
+    ],
+    "listed": false
   },
-  "a-square-marketing": {
+  {
     "slug": "a-square-marketing",
     "title": "A Square Marketing",
     "headline": "A Square Marketing – Digital Growth Partners",
@@ -2965,9 +3121,10 @@ export const projectsData = {
       "SEO & Performance",
       "Branding",
       "Web Platform"
-    ]
+    ],
+    "listed": false
   },
-  "kairvi-fort-resort": {
+  {
     "slug": "kairvi-fort-resort",
     "title": "Kairvi Fort Resort",
     "headline": "Kairvi Fort Resort – Luxury Regal Wedding Estate",
@@ -3085,9 +3242,10 @@ export const projectsData = {
       "Event Management",
       "Next.js",
       "Responsive Design"
-    ]
+    ],
+    "listed": false
   },
-  "select-handicrafts": {
+  {
     "slug": "select-handicrafts",
     "title": "Select Handicrafts",
     "headline": "Select Handicrafts – Global Export & Handcrafted Collection",
@@ -3204,9 +3362,10 @@ export const projectsData = {
       "E-commerce Catalog",
       "Next.js",
       "Tailwind CSS"
-    ]
+    ],
+    "listed": false
   },
-  "deal360": {
+  {
     "slug": "deal360",
     "title": "Deal360",
     "headline": "Deal360 – Smart Electronics & Appliances Hub",
@@ -3324,9 +3483,10 @@ export const projectsData = {
       "Product Catalog",
       "Next.js",
       "Fast Performance"
-    ]
+    ],
+    "listed": false
   },
-  "pssic": {
+  {
     "slug": "pssic",
     "title": "PSSIC",
     "headline": "PSSIC – Premier Educational Institution Platform",
@@ -3443,44 +3603,10 @@ export const projectsData = {
       "School & College Portal",
       "Academic Showcase",
       "Responsive Design"
-    ]
-  },
-  "jyoti-hydraulic": {
-    "slug": "jyoti-hydraulic",
-    "title": "Jyoti Hydraulic",
-    "headline": "Precision Hydraulic Solutions, Presented for Industrial Discovery",
-    "category": "Industrial Manufacturing",
-    "year": "2026",
-    "description": "A high-performance industrial product platform for a hydraulic equipment manufacturer, built to make complex product categories easy to explore and convert into qualified enquiries.",
-    "intro": "Jyoti Hydraulic manufactures hydraulic power packs, cylinders, rotary joints, screw jacks, and other precision-engineered solutions for diverse industrial requirements. Zentrix Infotech shaped its digital presence around product clarity, technical credibility, and quote-ready journeys.",
-    "cover": "/images/projects/jyoti-hydraulic-scroll.webp",
-    "heroImage": "/images/projects/jyoti-hydraulic-hero.webp",
-    "liveUrl": "https://jyotihydraulic.com/",
-    "toc": [
-      { "id": "section-1", "title": "The Industrial Discovery Challenge" },
-      { "id": "section-2", "title": "What Jyoti Hydraulic Needed" },
-      { "id": "section-3", "title": "A Structured Product Architecture" },
-      { "id": "section-4", "title": "Engineering Trust Into Every Page" },
-      { "id": "section-5", "title": "Quote-Ready Customer Journeys" },
-      { "id": "section-6", "title": "SEO & Performance Foundation" },
-      { "id": "section-7", "title": "The Delivered Digital Platform" }
     ],
-    "sections": [
-      { "id": "section-1", "heading": "The Industrial Discovery Challenge", "paragraphs": ["Industrial buyers need more than a visual catalogue: they need to identify the correct product class, understand capabilities, and reach an expert without friction.", "The digital experience needed to communicate Jyoti Hydraulic’s engineering range clearly while keeping the journey fast and practical for mobile and desktop visitors."] },
-      { "id": "section-2", "heading": "What Jyoti Hydraulic Needed", "paragraphs": ["A credible, scalable website that represented an extensive hydraulic product range and created clear paths from product research to an enquiry."], "bullets": ["Product clarity across hydraulic power packs, cylinders, rotary joints, and screw jacks.", "A professional industrial visual system that reinforces engineering credibility.", "Product detail pages that support technical discovery and search visibility.", "Direct quote and contact pathways for high-intent buyers.", "A responsive experience for plant teams, procurement teams, and distributors."] },
-      { "id": "section-3", "heading": "A Structured Product Architecture", "paragraphs": ["We organized the catalogue into logical equipment families so visitors can move from a broad category to the right hydraulic solution without navigating an unstructured list.", "Dedicated product paths create room for specifications, use cases, and supporting content as the product range continues to grow."], "bullets": ["Hydraulic Power Packs", "Hydraulic Cylinders", "Rotary Joints", "Worm Gear & Screw Jacks", "Product-led navigation and internal linking"] },
-      { "id": "section-4", "heading": "Engineering Trust Into Every Page", "paragraphs": ["The design uses a confident industrial blue palette, equipment-led imagery, and clear hierarchy to make technical information approachable without diluting the brand’s manufacturing expertise.", "Focused calls to action, certification visibility, and service information help buyers evaluate the business with confidence."], "bullets": ["Industrial visual language", "Equipment-focused product presentation", "Clear contact and catalogue access", "Quality and support messaging"] },
-      { "id": "section-5", "heading": "Quote-Ready Customer Journeys", "paragraphs": ["Every key path leads naturally to an action: request a quote, call the team, explore a catalogue, or open a relevant product page. This reduces the distance between product discovery and a commercial conversation."], "bullets": ["Prominent Get a Free Quote action", "Direct call and WhatsApp touchpoints", "Contextual product-level enquiries", "Catalogue access for detailed research"] },
-      { "id": "section-6", "heading": "SEO & Performance Foundation", "paragraphs": ["The information structure supports search discovery for both broad hydraulic categories and specific product types. A modular content structure also makes it practical to add new products, resources, and technical articles over time."], "bullets": ["Search-friendly product hierarchy", "Dedicated category and product URLs", "Responsive, mobile-first layouts", "Expandable blog and resource architecture"] },
-      { "id": "section-7", "heading": "The Delivered Digital Platform", "paragraphs": ["Jyoti Hydraulic now has a focused industrial platform that presents its manufacturing capabilities with clarity, supports product discovery, and gives potential customers a direct route to start an enquiry.", "The foundation is designed to grow alongside the catalogue, content strategy, and sales requirements."], "bullets": ["Clear industrial product discovery", "Stronger digital credibility", "Conversion-focused enquiry paths", "Scalable catalogue foundation"] }
-    ],
-    "tags": ["Industrial Manufacturing", "Product Catalogue", "UI/UX Design", "SEO Architecture"]
+    "listed": false
   }
-};
-
-const PROJECT_DISPLAY_ORDER = [
-  'mt-boss', 'buyzaar', 'ps-decor', 'vasterior', 'jyoti-hydraulic', 'oracle-hospital',
-  'balprada-ashram', 'jigyasa-hospital', 'ima-mbd', 'alluring-glimpses', 'pratha-healthcare', 'kdgoi'
 ];
 
-export const ALL_PROJECTS = PROJECT_DISPLAY_ORDER.map((slug) => projectsData[slug]).filter(Boolean);
+export const projectsData = Object.fromEntries(projectRecords.map(project => [project.slug, project]));
+export const ALL_PROJECTS = projectRecords.filter(project => project.listed);

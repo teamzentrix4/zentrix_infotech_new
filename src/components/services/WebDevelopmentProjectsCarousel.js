@@ -9,7 +9,7 @@ import ProjectCard from '@/components/projects/ProjectCard';
 
 export default function WebDevelopmentProjectsCarousel() {
   const autoplay = useRef(
-    Autoplay({ delay: 3600, stopOnInteraction: false, stopOnMouseEnter: false })
+    Autoplay({ breakpoints: { '(prefers-reduced-motion: reduce)': { active: false } }, delay: 3600, stopOnInteraction: false, stopOnMouseEnter: false })
   );
   const [emblaRef] = useEmblaCarousel(
     { loop: true, align: 'start', dragFree: true, skipSnaps: false },
@@ -17,7 +17,9 @@ export default function WebDevelopmentProjectsCarousel() {
   );
 
   const pauseAutoplay = useCallback(() => autoplay.current.stop(), []);
-  const resumeAutoplay = useCallback(() => autoplay.current.play(), []);
+  const resumeAutoplay = useCallback(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) autoplay.current.play();
+  }, []);
   const handleBlur = useCallback((event) => {
     if (!event.currentTarget.contains(event.relatedTarget)) resumeAutoplay();
   }, [resumeAutoplay]);

@@ -49,7 +49,7 @@ export default function ProjectDetailTemplate({ project }) {
       />
 
       <div className="w-full relative z-10 flex flex-col items-center">
-        <div className="w-full flex flex-col items-center mt-28 xxxs:mt-24 xxs:mt-24 xs:mt-28 sm:mt-32 md:mt-32 lg:mt-36 xl:mt-40 mb-20 z-10">
+        <div className="w-full flex flex-col items-center mt-0 mb-20 z-10">
           <div className="w-full flex flex-col items-center relative">
             {/* Back to Projects Breadcrumb */}
             <div className="blueprint-row spotlight-line w-full flex justify-center relative border-y">
@@ -85,7 +85,7 @@ export default function ProjectDetailTemplate({ project }) {
                         href={project.liveUrl} 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        className="h-11 sm:h-12 flex items-center justify-between pl-4 sm:pl-5 pr-2 gap-3 sm:gap-4 rounded-xl bg-serviceBtnBg border border-border hover:border-[#8356FB] hover:bg-[#8356FB] text-textHeading hover:text-white transition-all duration-200 group/live shadow-sm"
+                        className="h-11 sm:h-12 flex items-center justify-between pl-4 sm:pl-5 pr-2 gap-3 sm:gap-4 rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200 group/live shadow-sm"
                       >
                         <span className="font-semibold text-xs sm:text-sm font-headingfont whitespace-nowrap">Visit Live Site</span>
                         <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-navTextHover flex items-center justify-center text-white group-hover/live:bg-white group-hover/live:text-navTextHover transition-all duration-200 flex-shrink-0">
@@ -154,7 +154,7 @@ export default function ProjectDetailTemplate({ project }) {
                   <div className="border border-border bg-[#0a0a0a] w-full aspect-[16/9] max-h-[640px] rounded-xl sm:rounded-2xl overflow-hidden relative shadow-lg flex items-center justify-center">
                     <img 
                       alt={`${project.title} — Homepage Hero view`} 
-                      className="object-cover object-top w-full h-full" 
+                      className={`${['jigyasa-hospital', 'balprada-ashram'].includes(project.slug) ? 'object-contain bg-white' : 'object-cover object-top'} w-full h-full`}
                       src={project.heroImage || `/images/projects/${project.slug}-hero.webp`} 
                     />
                   </div>

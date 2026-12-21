@@ -230,7 +230,7 @@ export function DesktopServicesDropdown() {
             animationTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
-          <div className="min-w-[270px] bg-navBg/95 dark:bg-[#0f0e17]/95 light:bg-white/95 backdrop-blur-xl border border-navBorder rounded-xl p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.25)] flex flex-col gap-0.5">
+          <div className="min-w-[270px] bg-navBg/95 dark:bg-[#0e1617]/95 light:bg-white/95 backdrop-blur-xl border border-navBorder rounded-xl p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.25)] flex flex-col gap-0.5">
 
             {servicesNavConfig.map((item, idx) => {
               const hasChildren = Boolean(item.children && item.children.length > 0);
@@ -306,7 +306,7 @@ export function DesktopServicesDropdown() {
                         animationTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
                       }}
                     >
-                      <div className="min-w-[240px] bg-navBg/95 dark:bg-[#0f0e17]/95 light:bg-white/95 backdrop-blur-xl border border-navBorder rounded-xl p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.25)] flex flex-col gap-0.5">
+                      <div className="min-w-[240px] bg-navBg/95 dark:bg-[#0e1617]/95 light:bg-white/95 backdrop-blur-xl border border-navBorder rounded-xl p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.25)] flex flex-col gap-0.5">
                         {item.children.map((sub, subIdx) => {
                           const isSubActive = pathname === sub.href;
                           return (
@@ -351,37 +351,24 @@ export function MobileServicesAccordion({ onItemClick }) {
   const [servicesExpanded, setServicesExpanded] = useState(false);
   const [digitalMarketingExpanded, setDigitalMarketingExpanded] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
 
   const isServicesActive = pathname.startsWith('/services');
 
   return (
     <div className="w-full flex flex-col">
       {/* Services Header Row */}
-      <div
-        className={`flex items-center justify-between px-4 py-2.5 rounded-lg font-semibold transition-all ${
+      <button
+        type="button"
+        onClick={() => setServicesExpanded((expanded) => !expanded)}
+        aria-expanded={servicesExpanded}
+        className={`flex w-full min-h-11 items-center justify-between px-4 py-2.5 rounded-lg text-left font-bold transition-all ${
           isServicesActive
             ? 'text-navTextHover bg-navBtnsBG'
             : 'text-textHeading hover:text-navTextHover hover:bg-white/5'
         }`}
       >
-        <Link
-          href="/services"
-          onClick={() => onItemClick?.()}
-          className="text-base font-bold flex-1"
-        >
-          Services
-        </Link>
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setServicesExpanded((prev) => !prev);
-          }}
-          className="p-1 hover:bg-white/10 rounded-md transition-colors"
-          aria-label="Toggle services list"
-          aria-expanded={servicesExpanded}
-        >
+        <span>Services</span>
+        <span className="p-1">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="18"
@@ -399,8 +386,8 @@ export function MobileServicesAccordion({ onItemClick }) {
           >
             <path d="m6 9 6 6 6-6" />
           </svg>
-        </button>
-      </div>
+        </span>
+      </button>
 
       {/* Accordion Content */}
       {servicesExpanded && (
@@ -477,7 +464,7 @@ export function MobileServicesAccordion({ onItemClick }) {
 
                   {/* Sub-items (SEO, SMO, Ads) */}
                   {digitalMarketingExpanded && (
-                    <div className="mt-1 pl-3 py-1 flex flex-col gap-1 border-l-2 border-[#8356FB]/40 ml-3 animate-fadeIn">
+                    <div className="mt-1 pl-3 py-1 flex flex-col gap-1 border-l-2 border-[#56e6ef]/40 ml-3 animate-fadeIn">
                       {item.children.map((sub) => {
                         const isSubActive = pathname === sub.href;
                         return (
