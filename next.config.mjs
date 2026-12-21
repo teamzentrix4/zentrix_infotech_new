@@ -1,5 +1,10 @@
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+
+const redirectMappings = JSON.parse(
+  readFileSync(new URL('./src/lib/redirectMappings.json', import.meta.url), 'utf8')
+);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -30,6 +35,13 @@ const nextConfig = {
         hostname: 'images.unsplash.com'
       }
     ]
+  },
+  async redirects() {
+    return redirectMappings.map(({ source, destination }) => ({
+      source,
+      destination,
+      permanent: true
+    }));
   },
   compress: true,
   poweredByHeader: false,

@@ -24,7 +24,7 @@ function literal(n) {
 
 function eligible(file) {
   return /^(components\/(?!admin\/|cms\/)|lib\/(?:projectsData|servicesData)\.js$|app\/(?!admin\/|api\/)(?:.*\/page|not-found)\.js$)/.test(file)
-    && !/^(app\/(?:blog\/\[slug\]|\[\.\.\.slug\])\/page|components\/SiteChrome)\.js$/.test(file);
+    && !/^(app\/(?:blog\/\[slug\]|\[\.\.\.slug\]|moradabad|cities\/moradabad)\/page|components\/SiteChrome)\.js$/.test(file);
 }
 
 function compile(source, file) {
