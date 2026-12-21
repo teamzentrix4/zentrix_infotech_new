@@ -19,7 +19,7 @@ function isLightColor(value) {
   const color=parseInt(match[1],16),r=(color>>16)&255,g=(color>>8)&255,b=color&255;
   return (r*299+g*587+b*114)/1000>155;
 }
-export default function SEOPageRenderer({ page, relatedPages=[] }) {
+export default function SEOPageRenderer({ page }) {
   const p=normalizeSeoPage(page), h=p.hero;
   const lightHero=!h.imageUrl&&isLightColor(h.backgroundColor);
   const faqs=p.faqs.filter(f=>f.question?.trim()&&f.answer?.trim());
@@ -69,7 +69,6 @@ export default function SEOPageRenderer({ page, relatedPages=[] }) {
     })}
     {faqs.length>0&&<section className="seo-related seo-article-faq"><h2>Frequently Asked Questions</h2>{faqs.map((f,i)=><details key={i}><summary>{f.question}</summary>{f.answerHtml?<div className="seo-rich-content" dangerouslySetInnerHTML={{__html:sanitizeHtml(f.answerHtml,{allowedTags:['p','br','h2','h3','h4','strong','b','em','i','u','s','strike','code','pre','ul','ol','li','a','blockquote','img','table','thead','tbody','tr','th','td'],allowedAttributes:{a:['href','title'],img:['src','alt']},allowedSchemes:['http','https','mailto'],allowProtocolRelative:false})}}/>:<p>{f.answer}</p>}</details>)}</section>}
     </div><aside className="seo-form-card"><h2>Get a Free Consultation</h2><p>Tell us about your project and our team will get in touch.</p><ContactForm seoPage={{id:p.id,title:p.pageTitle,slug:p.slug}}/></aside></div>
-    {(p.relatedLinks.some(l=>safeHref(l.url))||relatedPages.length>0)&&<section className="seo-related"><h2>Related links</h2><div className="seo-related-grid">{relatedPages.map(l=><Link key={l.slug} href={'/'+l.slug}>{l.title} →</Link>)}{p.relatedLinks.map((l,i)=>{const href=safeHref(l.url);return !href?null:href.startsWith('/')?<Link key={i} href={href}>{l.title} →</Link>:<a key={i} href={href} target="_blank" rel="noopener noreferrer">{l.title} ↗</a>;})}</div></section>}
     {p.pageSections.showMainServices&&<div className="seo-related"><ServiceExploreCarousel/></div>}
   </div>;
 }
