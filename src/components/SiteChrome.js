@@ -8,5 +8,6 @@ import ConsultationPopup from './ConsultationPopup';
 export default function SiteChrome({ children }) {
   const pathname = usePathname();
   if (pathname === '/admin' || pathname.startsWith('/admin/')) return <main id="main-content">{children}</main>;
-  return <><LogoIntro /><ConsultationPopup /><Header /><main id="main-content">{children}</main><Footer /></>;
+  const hasInlineConsultationForm = pathname === '/moradabad' || pathname === '/cities/moradabad';
+  return <><LogoIntro />{!hasInlineConsultationForm && <ConsultationPopup />}<Header /><main id="main-content">{children}</main><Footer /></>;
 }
