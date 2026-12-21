@@ -1,19 +1,35 @@
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
+import MoradabadFaq from './MoradabadFaq';
 import MoradabadSeoDirectory from './MoradabadSeoDirectory';
 import seoCategories from '@/lib/moradabadSeoLinks.json';
 import './moradabad.css';
 
 export const metadata = {
-  title: 'Web, App & Software Development Company in Moradabad | Zentrix Infotech',
-  description: 'Zentrix Infotech helps Moradabad businesses grow with custom websites, mobile apps, software, e-commerce platforms, SEO and digital marketing.',
+  title: 'IT & Digital Marketing Company in Moradabad | Zentrix',
+  description: 'Zentrix Infotech is an IT and digital marketing company in Moradabad offering SEO, website development, custom software, mobile apps and advertising services.',
+  keywords: [
+    'IT Company in Moradabad',
+    'Digital Marketing Company in Moradabad',
+    'Software Company in Moradabad',
+    'Website Development Company in Moradabad',
+    'SEO Company in Moradabad',
+    'Social Media Marketing in Moradabad',
+    'App Development Company in Moradabad',
+    'Custom Software Development in Moradabad',
+    'Google Ads Agency in Moradabad',
+    'CRM Software Moradabad',
+    'ERP Software Moradabad',
+    'Video Editing Services in Moradabad',
+    'Zentrix Infotech',
+  ],
   alternates: {
-    canonical: 'https://www.zentrixinfotech.com/moradabad',
+    canonical: 'https://www.zentrixinfotech.com/cities/moradabad',
   },
   openGraph: {
-    title: 'Digital Solutions for Moradabad Businesses | Zentrix Infotech',
-    description: 'Build your next website, app or business platform with Zentrix Infotech in Moradabad.',
-    url: 'https://www.zentrixinfotech.com/moradabad',
+    title: 'IT & Digital Marketing Company in Moradabad | Zentrix',
+    description: 'Zentrix Infotech is an IT and digital marketing company in Moradabad offering SEO, website development, custom software, mobile apps and advertising services.',
+    url: 'https://www.zentrixinfotech.com/cities/moradabad',
     type: 'website',
   },
 };
@@ -22,17 +38,17 @@ const services = [
   {
     title: 'Custom Software Development',
     description: 'Purpose-built business tools, portals and integrations designed around the way your team works.',
-    href: '/software-development',
+    href: '/services/software-development',
   },
   {
     title: 'Website & E-commerce Development',
     description: 'Fast, responsive websites and online stores that make it easier for customers to find and choose you.',
-    href: '/web-development',
+    href: '/services/web-development',
   },
   {
     title: 'Mobile App Development',
     description: 'User-focused Android and cross-platform apps planned for real customer and business needs.',
-    href: '/app-development',
+    href: '/services/app-development',
   },
   {
     title: 'SEO & Digital Marketing',
@@ -79,14 +95,27 @@ export default function MoradabadPage() {
       />
 
       <header className="moradabad-hero">
-        <img src="/images/software-development-hero.webp" alt="" className="moradabad-hero-image" />
+        <div className="moradabad-hero-background" aria-hidden="true">
+          <img src="/HeroBG1.svg" alt="" />
+          <img className="moradabad-hero-corner moradabad-hero-corner-left" src="/HeroLeftCornerBG.svg" alt="" />
+          <img className="moradabad-hero-corner moradabad-hero-corner-right" src="/HeroRightCornerBG.svg" alt="" />
+        </div>
         <div className="moradabad-hero-content">
           <span className="moradabad-eyebrow">DIGITAL PARTNER FOR LOCAL BUSINESSES</span>
-          <h1>Web, App &amp; Software Development in Moradabad</h1>
-          <p>Thoughtful digital products and marketing that help Moradabad businesses move forward.</p>
-          <Link href="#moradabad-consultation" className="moradabad-button">
-            Discuss your project <span aria-hidden="true">→</span>
-          </Link>
+          <h1>IT &amp; Digital Marketing Company in Moradabad</h1>
+          <p>
+            Transform your business with innovative technology, customized software, modern
+            websites and data-driven digital marketing solutions. Based in Moradabad, Zentrix
+            Infotech helps businesses compete locally, nationally and internationally.
+          </p>
+          <div className="moradabad-hero-actions">
+            <Link href="#moradabad-consultation" className="moradabad-button moradabad-button-light">
+              Book a consultation
+            </Link>
+            <Link href="#moradabad-services" className="moradabad-button">
+              Explore services <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -95,20 +124,37 @@ export default function MoradabadPage() {
       </div>
 
       <main className="moradabad-main">
-        <section className="moradabad-intro-grid">
+        <div className="moradabad-page-layout">
           <article className="moradabad-intro">
             <span className="moradabad-kicker">ZENTRIX INFOTECH · MORADABAD</span>
-            <h2>Digital solutions built around your business</h2>
+            <h2>Empowering Moradabad Businesses Through Technology &amp; Digital Innovation</h2>
             <p>
-              Looking for a technology partner in Moradabad? Zentrix Infotech helps local
-              businesses plan, design and build websites, mobile apps and custom software.
-              We bring strategy, development and digital marketing together, so your online
-              presence can support real business goals.
+              Zentrix Infotech LLP is an IT and digital marketing company based in Moradabad,
+              Uttar Pradesh, providing comprehensive technology and digital growth solutions to
+              startups, small businesses, manufacturers, exporters, healthcare institutions and
+              established enterprises.
             </p>
             <p>
-              From manufacturers and retailers to healthcare, education and growing startups,
-              we shape each project around its audience, workflow and next stage of growth.
-              Start with a clear brief and our team will help you choose a practical way forward.
+              Moradabad, popularly known as the Brass City of India, has a strong manufacturing
+              and handicraft export industry with connections to international markets. As
+              businesses increasingly adopt digital technologies, having a professional online
+              presence and efficient business management systems has become essential.
+            </p>
+            <p>
+              At Zentrix Infotech, we help businesses bridge the gap between traditional
+              operations and modern digital opportunities. From building responsive websites
+              and launching targeted marketing campaigns to developing customized CRM, ERP and
+              mobile applications, we deliver solutions tailored to your business requirements.
+            </p>
+            <p>
+              Our approach combines modern technology, intuitive UI/UX design, creative marketing
+              and data-driven strategies to help businesses improve operational efficiency,
+              strengthen brand visibility and attract new customers.
+            </p>
+            <p>
+              Whether you want to reach customers in Moradabad, expand across India or connect
+              with international buyers, our team can help you build the right digital
+              foundation.
             </p>
             <div className="moradabad-actions">
               <Link href="#moradabad-consultation" className="moradabad-button">Book a free consultation</Link>
@@ -117,113 +163,54 @@ export default function MoradabadPage() {
             <div className="moradabad-stats" aria-label="Moradabad service page directory">
               <div><strong>15</strong><span>service categories</span></div>
               <div><strong>476</strong><span>Moradabad SEO pages</span></div>
-              <div><strong>One team</strong><span>from planning to launch</span></div>
+              <div><strong>Local to global</strong><span>business growth</span></div>
             </div>
           </article>
+
+          <div className="moradabad-long-content">
+            <section className="moradabad-section" id="moradabad-services">
+              <div className="moradabad-section-heading">
+                <span className="moradabad-kicker">WHAT WE CAN BUILD</span>
+                <h2>Technology services for Moradabad businesses</h2>
+                <p>Get the right expertise for your next digital project, from the first conversation through delivery.</p>
+              </div>
+              <div className="moradabad-service-grid">
+                {services.map((service, index) => (
+                  <article className="moradabad-service-card" key={service.title}>
+                    <span className="moradabad-service-number">0{index + 1}</span>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                    <Link href={service.href}>Explore service <span aria-hidden="true">→</span></Link>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="moradabad-directory" aria-labelledby="moradabad-directory-title">
+              <div className="moradabad-section-heading">
+                <span className="moradabad-kicker">EXPLORE LOCAL SERVICES</span>
+                <h2 id="moradabad-directory-title">Moradabad services &amp; resources</h2>
+                <p>Browse our dedicated pages for software, websites, apps, marketing and more.</p>
+              </div>
+              <MoradabadSeoDirectory categories={seoCategories} />
+            </section>
+
+            <section className="moradabad-section moradabad-faq">
+              <div className="moradabad-section-heading">
+                <span className="moradabad-kicker">COMMON QUESTIONS</span>
+                <h2>Frequently Asked Questions</h2>
+              </div>
+              <MoradabadFaq faqs={faqs} />
+            </section>
+          </div>
 
           <aside className="moradabad-form-card" id="moradabad-consultation">
             <span className="moradabad-kicker">LET&apos;S TALK</span>
             <h2>Get a Free Consultation</h2>
             <p>Tell us what you want to build. Our team will get in touch to discuss your requirements.</p>
-            <ContactForm seoPage={{ title: 'Zentrix Infotech in Moradabad', slug: 'moradabad' }} />
+            <ContactForm seoPage={{ title: 'Zentrix Infotech in Moradabad', slug: 'cities/moradabad' }} />
           </aside>
-        </section>
-
-        <section className="moradabad-section">
-          <div className="moradabad-section-heading">
-            <span className="moradabad-kicker">WHAT WE CAN BUILD</span>
-            <h2>Technology services for Moradabad businesses</h2>
-            <p>Get the right expertise for your next digital project, from the first conversation through delivery.</p>
-          </div>
-          <div className="moradabad-service-grid">
-            {services.map((service, index) => (
-              <article className="moradabad-service-card" key={service.title}>
-                <span className="moradabad-service-number">0{index + 1}</span>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <Link href={service.href}>Explore service <span aria-hidden="true">→</span></Link>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="moradabad-two-column">
-          <article className="moradabad-prose">
-            <span className="moradabad-kicker">A PRACTICAL APPROACH</span>
-            <h2>From the first idea to a product your customers can use</h2>
-            <p>
-              A successful digital project starts with understanding the problem. We work with
-              you to define the audience, essential features and measures of success before
-              recommending a design or technology stack.
-            </p>
-            <h3>Built for your customers and your team</h3>
-            <p>
-              Good software should be easy to use, reliable and ready to evolve. We keep
-              performance, accessibility and maintainability in mind while designing responsive
-              websites, mobile experiences, business applications and online stores.
-            </p>
-            <h3>Clear communication throughout</h3>
-            <p>
-              You stay involved at key milestones, with regular progress updates and a shared
-              view of what is being built. After launch, we can help with improvements,
-              integrations and ongoing digital growth.
-            </p>
-          </article>
-          <aside className="moradabad-process-card">
-            <h2>How we work</h2>
-            <ol>
-              <li><strong>Understand</strong><span>Discuss goals, users, requirements and constraints.</span></li>
-              <li><strong>Plan</strong><span>Agree on a clear scope, milestones and priorities.</span></li>
-              <li><strong>Design &amp; build</strong><span>Review the experience as we develop and refine it.</span></li>
-              <li><strong>Launch &amp; improve</strong><span>Go live, measure results and plan the next iteration.</span></li>
-            </ol>
-          </aside>
-        </section>
-
-        <section className="moradabad-section moradabad-benefits">
-          <div className="moradabad-section-heading">
-            <span className="moradabad-kicker">WHY ZENTRIX INFOTECH</span>
-            <h2>A collaborative technology partner</h2>
-          </div>
-          <ul>
-            <li>One team for planning, design, development and digital marketing</li>
-            <li>Solutions shaped around your users and business requirements</li>
-            <li>Modern, scalable technology with performance in mind</li>
-            <li>Transparent project communication and clear delivery milestones</li>
-            <li>Support for businesses, startups and teams ready to grow online</li>
-          </ul>
-        </section>
-
-        <section className="moradabad-section moradabad-faq">
-          <div className="moradabad-section-heading">
-            <span className="moradabad-kicker">COMMON QUESTIONS</span>
-            <h2>Frequently Asked Questions</h2>
-          </div>
-          {faqs.map((faq) => (
-            <details key={faq.question}>
-              <summary>{faq.question}</summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </section>
-
-        <section className="moradabad-directory" aria-labelledby="moradabad-directory-title">
-          <div className="moradabad-section-heading">
-            <span className="moradabad-kicker">EXPLORE LOCAL SERVICES</span>
-            <h2 id="moradabad-directory-title">Moradabad services &amp; resources</h2>
-            <p>Browse our dedicated pages for software, websites, apps, marketing and more.</p>
-          </div>
-          <MoradabadSeoDirectory categories={seoCategories} />
-        </section>
-
-        <section className="moradabad-final-cta">
-          <div>
-            <span className="moradabad-kicker">YOUR NEXT STEP</span>
-            <h2>Have a project in mind?</h2>
-            <p>Let&apos;s talk about what your business needs and find a clear way to get started.</p>
-          </div>
-          <Link href="#moradabad-consultation" className="moradabad-button">Get a free consultation <span aria-hidden="true">→</span></Link>
-        </section>
+        </div>
       </main>
     </div>
   );

@@ -840,10 +840,6 @@
     "destination": "/personalized-software-solutions"
   },
   {
-    "source": "/services/web-development",
-    "destination": "/web-development"
-  },
-  {
     "source": "/software-development-services-india",
     "destination": "/services/software-development"
   },

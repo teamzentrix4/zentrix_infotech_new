@@ -13,7 +13,7 @@ function slugTitle(slug) {
 }
 
 export default function MoradabadSeoDirectory({ categories }) {
-  const [activeCategory, setActiveCategory] = useState(0);
+  const [activeCategory, setActiveCategory] = useState(-1);
   const [visibleCount, setVisibleCount] = useState(20);
 
   function toggleCategory(index) {
