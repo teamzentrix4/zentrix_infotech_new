@@ -5,20 +5,14 @@ import Link from 'next/link';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { servicesData } from '@/lib/servicesData';
+import { servicesNavConfig } from '@/components/NavServicesDropdown';
 
-const NAV_SERVICE_SLUGS = [
-  'digital-marketing',
-  'digital-marketing/seo',
-  'digital-marketing/social-media-optimization',
-  'digital-marketing/ads-management',
-  'software-development',
-  'web-development',
-  'app-development',
-  'video-shoot-editing',
-];
+const NAV_SERVICE_SLUGS = servicesNavConfig
+  .flatMap(service => [service, ...(service.children || [])])
+  .map(service => service.href.slice('/services/'.length));
 export default function ServiceExploreCarousel({ currentService, catalog }) {
   const services = useMemo(
-    () => catalog ? catalog.map(item => ({ ...servicesData[item.href.slice(10)], ...item })) : NAV_SERVICE_SLUGS.map((slug) => servicesData[slug]).filter((service) => service && service.slug !== currentService),
+    () => catalog ? catalog.filter(item => servicesData[item.href?.slice(10)]).map(item => ({ ...item, ...servicesData[item.href.slice(10)] })) : NAV_SERVICE_SLUGS.map((slug) => servicesData[slug]).filter((service) => service && service.slug !== currentService),
     [currentService, catalog]
   );
   const autoplay = useRef(Autoplay({ breakpoints: { '(prefers-reduced-motion: reduce)': { active: false } }, delay: 3800, stopOnInteraction: false, stopOnMouseEnter: false }));
