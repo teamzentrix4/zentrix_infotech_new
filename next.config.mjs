@@ -18,6 +18,15 @@ const nextConfig = {
       }
     ]
   },
+  async redirects() {
+    return [
+      {
+        source: '/bareilly/digital-marketing-for-exporters-bareilly',
+        destination: '/bareilly/digital-marketing-for-exporters-in-bareilly',
+        permanent: true
+      }
+    ];
+  },
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true

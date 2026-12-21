@@ -9,5 +9,5 @@ import ConsultationPopup from './ConsultationPopup';
 export default function SiteChrome({ children }) {
   const pathname = usePathname();
   if (pathname === '/admin' || pathname.startsWith('/admin/')) return <main id="main-content">{children}</main>;
-  return <><LogoIntro /><ConsultationPopup /><CustomCursor /><Header /><main id="main-content">{children}</main><Footer /></>;
+  return <><LogoIntro />{pathname !== '/moradabad' && <ConsultationPopup />}<CustomCursor /><Header /><main id="main-content">{children}</main><Footer /></>;
 }
