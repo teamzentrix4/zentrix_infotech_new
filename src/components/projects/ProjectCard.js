@@ -72,11 +72,11 @@ export default function ProjectCard({ project }) {
             aria-label={`Read the ${project.title} case study`}
             href={`/projects/${project.slug}`}
           >
-            <div className="h-9 sm:h-10 w-full flex items-center justify-between p-1.5 pl-3.5 rounded-lg sm:rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200">
+            <div className="service-explore-button h-9 sm:h-10 w-full flex items-center justify-between p-1.5 pl-3.5 rounded-lg sm:rounded-xl bg-serviceBtnBg border border-border hover:border-[#56e6ef] hover:bg-[#56e6ef] text-textHeading hover:text-white transition-all duration-200">
               <p className="font-semibold text-xs sm:text-sm mb-0.5 truncate font-headingfont">
                 View Case Study
               </p>
-              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-md bg-navTextHover flex items-center justify-center text-white group-hover/btn:bg-white group-hover/btn:text-navTextHover transition-all duration-200 flex-shrink-0">
+              <div className="service-explore-icon w-6 h-6 sm:w-7 sm:h-7 rounded-md bg-navTextHover flex items-center justify-center text-white group-hover/btn:bg-white group-hover/btn:text-navTextHover transition-all duration-200 flex-shrink-0">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
@@ -103,7 +103,7 @@ export default function ProjectCard({ project }) {
               rel="noopener noreferrer"
               aria-label={`Open the live ${project.title} site in a new tab`}
               title={`Visit ${project.title}`}
-              className="h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 flex items-center justify-center rounded-lg sm:rounded-xl bg-serviceBtnBg border border-border text-textHeading hover:border-[#56e6ef] hover:bg-[#56e6ef] hover:text-white transition-all duration-200"
+              className="project-live-button h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 flex items-center justify-center rounded-lg sm:rounded-xl bg-serviceBtnBg border border-border text-textHeading hover:border-[#56e6ef] hover:bg-[#56e6ef] hover:text-white transition-all duration-200"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

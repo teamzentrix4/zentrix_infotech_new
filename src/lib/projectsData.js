@@ -1230,8 +1230,8 @@ export const projectsData = {
     "year": "2025",
     "description": "Organizing an interconnected healing ecosystem of classical Ayurvedic treatments, Panchakarma therapies, herbal wellness products, and community seva initiatives into an intuitive visitor journey.",
     "intro": "Organizing an interconnected healing ecosystem of classical Ayurvedic treatments, Panchakarma therapies, herbal wellness products, and community seva initiatives into an intuitive visitor journey.",
-    "cover": "/images/projects/balprada-ashram-homepage.webp",
-    "heroImage": "/images/projects/balprada-ashram-hero.webp",
+    "cover": "/images/projects/balprada-ashram-screenshot.jpeg",
+    "heroImage": "/images/projects/balprada-ashram-hero-banner.png",
     "liveUrl": "https://balprada.org/",
     "toc": [
       {
@@ -1463,8 +1463,8 @@ export const projectsData = {
     "year": "2025",
     "description": "An organized, patient-first healthcare portal connecting families to multispeciality doctors, 24/7 emergency departments, diagnostic testing, and frictionless appointment booking.",
     "intro": "An organized, patient-first healthcare portal connecting families to multispeciality doctors, 24/7 emergency departments, diagnostic testing, and frictionless appointment booking.",
-    "cover": "/images/projects/jigyasa-hospital-scroll.webp",
-    "heroImage": "/images/projects/jigyasa-hospital-hero.webp",
+    "cover": "/images/projects/jigyasa-hospital-screenshot.jpeg",
+    "heroImage": "/images/projects/jigyasa-hospital-hero-banner.png",
     "liveUrl": "https://jigyasahospital.com/",
     "toc": [
       {

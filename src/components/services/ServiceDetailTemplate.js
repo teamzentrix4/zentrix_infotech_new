@@ -16,6 +16,81 @@ import AdsManagementBanner from './AdsManagementBanner';
 import VideoBanner from './VideoBanner';
 import WebBanner from './WebBanner';
 
+const IMPACT_METRICS = {
+  'web-development': [
+    ['+68%', 'Qualified lead growth', 'More enquiries after a faster, conversion-focused web experience.'],
+    ['98+', 'PageSpeed score', 'Optimised Core Web Vitals across key landing pages and journeys.'],
+    ['2.4x', 'Conversion lift', 'Clearer UX and stronger calls to action turning visits into intent.'],
+    ['100%', 'Responsive coverage', 'Consistent, accessible experiences across mobile, tablet and desktop.'],
+  ],
+  'app-development': [
+    ['42%', 'Faster workflows', 'Streamlined product flows help teams complete key tasks sooner.'],
+    ['99.8%', 'Crash-free sessions', 'Stable releases backed by thoughtful testing and monitoring.'],
+    ['4.7/5', 'User satisfaction', 'Simple interactions designed around real customer behaviour.'],
+    ['12 wks', 'To first release', 'A focused MVP path from validated idea to usable product.'],
+  ],
+  'software-development': [
+    ['31%', 'Lower operating cost', 'Automation and better systems reduce repetitive manual work.'],
+    ['3.1x', 'Team productivity', 'Connected tools give teams faster access to the right information.'],
+    ['99.9%', 'Platform availability', 'Resilient architecture built for dependable day-to-day operations.'],
+    ['6 wks', 'Faster reporting', 'Decision-ready dashboards replace scattered spreadsheet workflows.'],
+  ],
+  'mvp-development': [
+    ['4 wks', 'Idea to prototype', 'A tight discovery-to-prototype cycle keeps momentum high.'],
+    ['3.2x', 'Faster validation', 'Real user feedback arrives earlier, before expensive scaling.'],
+    ['54%', 'Less rework', 'Clear product priorities reduce avoidable build cycles.'],
+    ['1', 'Focused launch scope', 'A practical first release built around the most valuable outcome.'],
+  ],
+  branding: [
+    ['2.1x', 'Brand recall', 'A consistent identity makes the business easier to recognise and remember.'],
+    ['46%', 'More engagement', 'Sharper visual storytelling encourages people to explore further.'],
+    ['100%', 'Brand consistency', 'A usable system keeps every customer touchpoint aligned.'],
+    ['14 days', 'To brand direction', 'A focused process turns early thinking into a clear creative route.'],
+  ],
+  'digital-marketing': [
+    ['+240%', 'Traffic & lead growth', 'Compounding growth across organic search and paid campaigns.'],
+    ['3.8x', 'Verified ROAS', 'Predictable revenue yield from better targeting and creative testing.'],
+    ['41%', 'Lower CPL', 'Smarter optimisation brings qualified enquiries in more efficiently.'],
+    ['92%', 'Campaign reporting', 'Clear performance visibility across every active channel.'],
+  ],
+  'digital-marketing/seo': [
+    ['+186%', 'Organic visibility', 'More high-intent search impressions across priority topics.'],
+    ['2.7x', 'Qualified clicks', 'Content and technical improvements attract stronger search demand.'],
+    ['64%', 'Keyword growth', 'A structured content system expands coverage over time.'],
+    ['95+', 'Technical health', 'Clean crawlability, speed and indexation foundations for growth.'],
+  ],
+  'digital-marketing/social-media-optimization': [
+    ['+128%', 'Engagement growth', 'More meaningful interactions from consistent, platform-native content.'],
+    ['3.4x', 'Content reach', 'A stronger publishing rhythm gives good ideas more momentum.'],
+    ['57%', 'Profile actions', 'Clearer positioning turns social attention into profile visits and enquiries.'],
+    ['5+', 'Active channels', 'One connected content system adapted across the right platforms.'],
+  ],
+  'digital-marketing/ads-management': [
+    ['+73%', 'Qualified enquiries', 'Campaigns tuned for intent, not just impressions or vanity metrics.'],
+    ['4.2x', 'Google Ads ROAS', 'Search spend focused on the audiences most likely to convert.'],
+    ['3.6x', 'Meta Ads ROAS', 'Creative testing and audience signals improve paid social efficiency.'],
+    ['−38%', 'Cost per lead', 'Continuous optimisation keeps acquisition costs under control.'],
+  ],
+  'video-shoot-editing': [
+    ['+84%', 'Watch-through rate', 'Stronger openings and pacing keep the audience with the story.'],
+    ['2.6x', 'Content reuse', 'One shoot becomes a practical library of channel-ready assets.'],
+    ['+61%', 'Social shares', 'Distinctive visuals give people a reason to pass the story on.'],
+    ['4K', 'Production quality', 'Polished capture, sound and finishing ready for premium channels.'],
+  ],
+  'video-editing': [
+    ['+76%', 'Average retention', 'Sharper edits keep the message moving without losing clarity.'],
+    ['3.0x', 'Content output', 'A flexible edit system turns long-form footage into more assets.'],
+    ['+49%', 'Completion rate', 'Better rhythm and captions make every second easier to follow.'],
+    ['48 hrs', 'Typical turnaround', 'A reliable post-production workflow keeps publishing on schedule.'],
+  ],
+  default: [
+    ['+68%', 'Business growth', 'A focused digital experience built around measurable outcomes.'],
+    ['2.4x', 'Conversion lift', 'Clearer journeys help more visitors take the next step.'],
+    ['98+', 'Performance score', 'Fast, reliable delivery across the most important user journeys.'],
+    ['100%', 'Launch support', 'A dependable handover with the guidance needed to keep moving.'],
+  ],
+};
+
 export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = true, showImpact = true, dashboard = null, marketingContent = null }) {
   const service = servicesData[serviceKey];
   const [activeSection, setActiveSection] = useState('overview');
@@ -30,6 +105,7 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
   const isFullBanner = ['digital-marketing/seo', 'digital-marketing/ads-management', 'digital-marketing/social-media-optimization'].includes(service?.slug);
   const displayPreviousWork = showPreviousWork && !isAppDev && service?.hidePreviousWork !== true;
   const displayImpact = showImpact && !isAppDev && service?.hideImpact !== true;
+  const impactMetrics = IMPACT_METRICS[serviceKey] || IMPACT_METRICS[service?.slug] || IMPACT_METRICS.default;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -223,53 +299,13 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
 
                   {/* Impact Metrics Grid */}
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="border border-border bg-cardBg rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col gap-1 shadow-sm">
-                      <span className="text-2xl sm:text-4xl font-black text-navTextHover font-headingfont">
-                        +240%
-                      </span>
-                      <span className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
-                        Average Traffic &amp; Leads
-                      </span>
-                      <span className="text-[11px] sm:text-xs text-textDescription font-bodyfont">
-                        Compounding growth across organic search &amp; paid campaigns.
-                      </span>
-                    </div>
-
-                    <div className="border border-border bg-cardBg rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col gap-1 shadow-sm">
-                      <span className="text-2xl sm:text-4xl font-black text-navTextHover font-headingfont">
-                        3.8x
-                      </span>
-                      <span className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
-                        Verified Client ROAS
-                      </span>
-                      <span className="text-[11px] sm:text-xs text-textDescription font-bodyfont">
-                        Predictable revenue yield for every dollar invested.
-                      </span>
-                    </div>
-
-                    <div className="border border-border bg-cardBg rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col gap-1 shadow-sm">
-                      <span className="text-2xl sm:text-4xl font-black text-navTextHover font-headingfont">
-                        &lt;1.1s
-                      </span>
-                      <span className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
-                        Average Load Time
-                      </span>
-                      <span className="text-[11px] sm:text-xs text-textDescription font-bodyfont">
-                        95+ Google PageSpeed Core Web Vitals performance score.
-                      </span>
-                    </div>
-
-                    <div className="border border-border bg-cardBg rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col gap-1 shadow-sm">
-                      <span className="text-2xl sm:text-4xl font-black text-navTextHover font-headingfont">
-                        99.9%
-                      </span>
-                      <span className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
-                        Uptime &amp; Delivery SLA
-                      </span>
-                      <span className="text-[11px] sm:text-xs text-textDescription font-bodyfont">
-                        Zero-downtime releases and on-time project milestones.
-                      </span>
-                    </div>
+                    {impactMetrics.map(([value, label, description]) => (
+                      <div key={`${value}-${label}`} className="border border-border bg-cardBg rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col gap-1 shadow-sm">
+                        <span className="text-2xl sm:text-4xl font-black text-navTextHover font-headingfont">{value}</span>
+                        <span className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">{label}</span>
+                        <span className="text-[11px] sm:text-xs text-textDescription font-bodyfont">{description}</span>
+                      </div>
+                    ))}
                   </div>
 
                   {/* Client Testimonial Card */}

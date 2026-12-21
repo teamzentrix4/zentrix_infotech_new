@@ -73,7 +73,7 @@ export default function Footer() {
           <section>
             <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-teal-800 dark:text-[#a8f4f9]">Explore</p>
             <h2 className="mt-2 font-headingfont text-xl font-bold">Services</h2>
-            <nav aria-label="Services links" className="mt-5 flex flex-col gap-3">{servicesNavConfig.map((service) => <Link key={service.href} className={linkClass} href={service.href}><span className="h-1 w-1 rounded-full bg-[#56e6ef] opacity-0 transition group-hover:opacity-100" />{service.name}</Link>)}</nav>
+            <nav aria-label="Services links" className="mt-5 flex flex-col gap-3">{servicesNavConfig.map((service) => <Link key={service.href} className={linkClass} href={service.href}>{service.name}</Link>)}</nav>
             <Link href="/services" className="mt-6 inline-flex items-center gap-2 font-bodyfont text-sm font-bold text-teal-800 dark:text-[#a8f4f9] transition hover:gap-3">View all services <span aria-hidden="true">→</span></Link>
           </section>
           <section className="justify-self-end lg:justify-self-auto">

@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import ConsultationSelect, { services } from '../ConsultationSelect';
 
 export default function BlogEnquiryForm() {
   const [formData, setFormData] = useState({
@@ -10,16 +11,7 @@ export default function BlogEnquiryForm() {
     message: ''
   });
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
-
-  const servicesList = [
-    'Web Development',
-    'Mobile App Development',
-    'UI/UX Design',
-    'Software Development',
-    'Digital Marketing',
-    'Branding & Creative',
-    'Custom SaaS / MVP'
-  ];
+  const [activeSelect, setActiveSelect] = useState('');
 
   const handleChange = (e) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -49,8 +41,8 @@ export default function BlogEnquiryForm() {
   };
 
   return (
-    <div className="w-full bg-cardBg border border-border rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-9 shadow-[0_12px_40px_rgb(0,0,0,0.12)] dark:shadow-[0_0_30px_rgba(0,0,0,0.5)] font-headingfont transition-all">
-      <div className="text-center mb-6 sm:mb-8">
+    <div className="blog-enquiry-form w-full bg-cardBg border border-border rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-9 shadow-[0_12px_40px_rgb(0,0,0,0.12)] dark:shadow-[0_0_30px_rgba(0,0,0,0.5)] font-headingfont transition-all">
+      <div className="text-center mb-4 sm:mb-8">
         <h3 className="font-headingfont font-bold text-2xl sm:text-3xl lg:text-[28px] text-textHeading tracking-tight leading-snug">
           Let&apos;s Grow Your Business Together
         </h3>
@@ -71,10 +63,10 @@ export default function BlogEnquiryForm() {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5 sm:gap-6 font-bodyfont">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:gap-6 font-bodyfont">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5">
             {/* Name */}
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <label htmlFor="blog-name" className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
                 Name
               </label>
@@ -86,12 +78,12 @@ export default function BlogEnquiryForm() {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Name"
-                className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all"
+                className="blog-enquiry-input w-full py-2.5 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all"
               />
             </div>
 
             {/* Email */}
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <label htmlFor="blog-email" className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
                 Email
               </label>
@@ -103,14 +95,14 @@ export default function BlogEnquiryForm() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="Email"
-                className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all"
+                className="blog-enquiry-input w-full py-2.5 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5">
             {/* Phone */}
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <label htmlFor="blog-phone" className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
                 Phone <span className="text-red-500">*</span>
               </label>
@@ -122,39 +114,29 @@ export default function BlogEnquiryForm() {
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="Phone"
-                className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all"
+                className="blog-enquiry-input w-full py-2.5 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all"
               />
             </div>
 
             {/* Services */}
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <label htmlFor="blog-service" className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
                 Services
               </label>
-              <div className="relative">
-                <select
-                  id="blog-service"
-                  name="service"
-                  value={formData.service}
-                  onChange={handleChange}
-                  className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all appearance-none cursor-pointer pr-10"
-                >
-                  <option value="" className="bg-cardBg text-textDescription">Select a Service</option>
-                  {servicesList.map(s => (
-                    <option key={s} value={s} className="bg-cardBg text-textHeading">{s}</option>
-                  ))}
-                </select>
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-textDescription">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m6 9 6 6 6-6"/>
-                  </svg>
-                </div>
-              </div>
+              <ConsultationSelect
+                name="service"
+                value={formData.service}
+                placeholder="Select a Service"
+                options={services}
+                active={activeSelect}
+                setActive={setActiveSelect}
+                setValue={(value) => setFormData(prev => ({ ...prev, service: value }))}
+              />
             </div>
           </div>
 
           {/* Message */}
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1">
             <label htmlFor="blog-message" className="text-xs sm:text-sm font-semibold text-textHeading font-headingfont">
               Message
             </label>
@@ -165,7 +147,7 @@ export default function BlogEnquiryForm() {
               value={formData.message}
               onChange={handleChange}
               placeholder="Tell us about your project..."
-              className="w-full py-3 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all resize-none leading-relaxed"
+              className="blog-enquiry-input w-full py-2.5 sm:py-3.5 px-4 rounded-xl border border-border bg-background/70 dark:bg-black/30 text-textHeading placeholder:text-textDescription/50 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] text-sm sm:text-base transition-all resize-none leading-relaxed"
             />
           </div>
 
@@ -177,7 +159,7 @@ export default function BlogEnquiryForm() {
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="CTA-Button w-full mt-2 py-4 px-6 rounded-xl text-slate-950 font-headingfont font-bold text-base sm:text-lg shadow-lg shadow-cyan-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navTextHover disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 group/btn"
+            className="CTA-Button w-full mt-1 sm:mt-2 py-3 sm:py-4 px-6 rounded-xl text-slate-950 font-headingfont font-bold text-base sm:text-lg shadow-lg shadow-cyan-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navTextHover disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 group/btn"
           >
             <span>{status === 'submitting' ? 'Submitting...' : 'Submit Enquiry'}</span>
           </button>

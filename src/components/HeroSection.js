@@ -82,7 +82,7 @@ export default function HeroSection() {
 
             <Link
               href="#products"
-              className="h-11 sm:h-12 px-6 sm:px-8 rounded-lg bg-[#56e6ef] text-white hover:bg-[#44d4db] font-headingfont font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-[0_4px_25px_rgba(86,230,239,0.45)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              className="hero-products-button h-11 sm:h-12 px-6 sm:px-8 rounded-lg bg-[#56e6ef] text-white hover:bg-[#44d4db] font-headingfont font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-[0_4px_25px_rgba(86,230,239,0.45)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer whitespace-nowrap"
             >
               <span>See Our Products</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right w-4 h-4 sm:w-4.5 sm:h-4.5 text-white">

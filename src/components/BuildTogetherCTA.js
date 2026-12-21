@@ -36,7 +36,7 @@ export default function BuildTogetherCTA() {
               href="https://wa.me/916397036898?text=Hi%20Zentrix%20Infotech,%20I%20would%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20BA5A] text-white font-headingfont font-bold text-sm transition-all duration-200 shadow-xl hover:scale-105 active:scale-95"
+              className="whatsapp-cta inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20BA5A] text-white font-headingfont font-bold text-sm transition-all duration-200 shadow-xl hover:scale-105 active:scale-95"
             >
               <span>WhatsApp Us</span>
             </a>

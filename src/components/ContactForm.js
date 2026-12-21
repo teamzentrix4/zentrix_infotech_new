@@ -59,7 +59,7 @@ export default function ContactForm({ seoPage = null }) {
     </div>
     <label className="flex flex-1 flex-col gap-1.5 min-h-[140px]"><span className={labelClass}>Message *</span><textarea name="message" placeholder="Tell us about your requirements..." required className={`${inputClass} flex-1 min-h-[120px] resize-y`} /></label>
     {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
-    <button type="submit" disabled={status === 'sending'} className="w-full mt-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#56e6ef] to-[#3accd3] hover:from-[#45dfe8] hover:to-[#2fbcc4] text-white font-headingfont font-bold text-base sm:text-lg transition-all duration-200 shadow-[0_0_24px_rgba(86,230,239,0.35)] disabled:opacity-50">{status === 'sending' ? 'Sending…' : 'Get Free Consultation →'}</button>
+    <button type="submit" disabled={status === 'sending'} className="contact-submit w-full mt-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#56e6ef] to-[#3accd3] hover:from-[#45dfe8] hover:to-[#2fbcc4] text-white font-headingfont font-bold text-base sm:text-lg transition-all duration-200 shadow-[0_0_24px_rgba(86,230,239,0.35)] disabled:opacity-50">{status === 'sending' ? 'Sending…' : 'Get Free Consultation →'}</button>
     <p className="font-bodyfont text-[11px] text-textDescription text-center -mt-1">Your information is safe with us!</p>
   </form>;
 }

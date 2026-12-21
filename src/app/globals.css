@@ -146,23 +146,78 @@ input:focus, textarea:focus, select:focus {
 /* Clean outlined consultation CTA; it stays separate from the hero artwork. */
 .hero-consultation-button {
   border: 1px solid rgba(0, 177, 198, .78) !important;
-  border-radius: 10px !important;
-  color: #12383b !important;
-  background: #f2ffff !important;
+  border-radius: 15px !important;
+  color: #d8fbfd !important;
+  background: #10272b !important;
   box-shadow: none !important;
 }
 .hero-consultation-button:hover {
-  border-color: #00aabf !important;
-  background: #e5fbfb !important;
-  box-shadow: 0 4px 12px rgba(0, 145, 160, .12) !important;
+  border-color: #56e6ef !important;
+  background: #173a3d !important;
+  box-shadow: 0 4px 14px rgba(0, 229, 255, .14) !important;
 }
 .dark .hero-consultation-button {
-  color: #dcfeff !important;
+  color: #d8fbfd !important;
   background: #10272b !important;
   border-color: rgba(86, 230, 239, .8) !important;
 }
-.dark .hero-consultation-button svg { color: #a9f4f9 !important; }
+.hero-consultation-button svg,
+.dark .hero-consultation-button svg { color: #8df3f8 !important; }
 .dark .hero-consultation-button:hover { background: #173a3d !important; }
+
+/* Keep the text and icons inside public cyan action buttons consistently black. */
+.hero-products-button,
+.hero-products-button span,
+.hero-products-button svg,
+.hero-products-button:hover,
+.hero-products-button:hover span,
+.hero-products-button:hover svg {
+  color: #062427 !important;
+}
+
+.service-explore-button,
+.service-explore-button p,
+.service-explore-button svg,
+.service-explore-icon {
+  color: #fff !important;
+}
+
+.service-explore-icon {
+  background: #56e6ef !important;
+}
+
+.service-explore-button:hover {
+  background: #56e6ef !important;
+  border-color: #56e6ef !important;
+  color: #062427 !important;
+}
+
+.service-explore-button:hover p,
+.service-explore-button:hover svg {
+  color: #062427 !important;
+}
+
+.service-explore-button:hover .service-explore-icon {
+  background: #fff !important;
+  color: #062427 !important;
+}
+
+.project-live-button {
+  color: #fff !important;
+}
+
+.project-live-button:hover {
+  background: #56e6ef !important;
+  border-color: #56e6ef !important;
+  color: #062427 !important;
+}
+
+.contact-submit,
+.whatsapp-cta,
+.contact-submit svg,
+.whatsapp-cta svg {
+  color: #062427 !important;
+}
 
 /* Consultation popup shown whenever the site is opened or refreshed. */
 .consultation-overlay {
@@ -303,8 +358,8 @@ input:focus, textarea:focus, select:focus {
 .light .consultation-select-menu button:hover, .light .consultation-select-menu button.is-selected { color: #fff; background: linear-gradient(90deg, #56e6ef, #44d4dd); }
 
 @media (max-width: 560px) {
-  .consultation-overlay { align-items: center; padding: 8px; }
-  .consultation-popup { width: min(500px, 100%); max-height: calc(100dvh - 16px); margin: 0; padding: 16px 14px 13px; border-radius: 22px 22px 32px 22px; }
+  .consultation-overlay { display: flex; align-items: center; justify-content: center; padding: 12px 8px; overflow-y: auto; }
+  .consultation-popup { width: min(500px, 100%); max-height: calc(100dvh - 24px); margin: 0 auto; padding: 16px 14px 13px; border-radius: 22px 22px 32px 22px; overflow-x: hidden; overflow-y: auto; }
   .consultation-close { top: 13px; right: 14px; width: 29px; height: 29px; font-size: 25px; line-height: 25px; }
   .consultation-topbar { margin: 0 38px 14px 0; padding-bottom: 10px; }
   .consultation-logo { width: 114px; height: 28px; }
@@ -659,10 +714,26 @@ html:has(.intro-overlay) {
 }
 
 /* CTA Buttons */
+.vision-core img { width: 38px; height: 42px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(0, 229, 255, .35)); }
+
 .CTA-Button {
   background: linear-gradient(105deg, #00d6b8 0%, #00e5ff 52%, #00b9e8 100%);
+  color: #062427 !important;
   transition: all 0.3s ease;
 }
+
+/* Compact the blog enquiry card on phones without changing its desktop layout. */
+@media (max-width: 639px) {
+  .blog-enquiry-form h3 { font-size: 1.35rem; line-height: 1.35; }
+  .blog-enquiry-form > div > p { font-size: .75rem; }
+  .blog-enquiry-form .consultation-select-trigger { min-height: 43px; padding: 10px 12px; border-radius: 12px; font-size: .875rem; }
+  .blog-enquiry-form .consultation-select-menu { max-height: 180px; }
+  .blog-enquiry-form .consultation-select-menu button { padding: 9px 10px; font-size: .8125rem; }
+}
+
+.CTA-Button p,
+.CTA-Button svg,
+.CTA-Button span { color: #062427 !important; }
 
 .CTA-Button:hover {
   background: linear-gradient(105deg, #00bfa4 0%, #00cfe8 52%, #009fd0 100%);
@@ -673,8 +744,16 @@ html:has(.intro-overlay) {
 /* Header contact CTA matched to the turquoise logo palette */
 .header-contact-button {
   background: linear-gradient(105deg, #00d6b8 0%, #00e5ff 48%, #00b9e8 100%);
+  color: #062427 !important;
   box-shadow: 0 4px 18px rgba(0, 229, 255, 0.28);
 }
+
+.header-contact-button svg,
+.mobile-contact,
+.mobile-contact svg,
+.about-button,
+.consultation-submit,
+.consultation-success button { color: #062427 !important; }
 
 .header-contact-button:hover {
   background: linear-gradient(105deg, #00bfa4 0%, #00cfe8 48%, #009fd0 100%);

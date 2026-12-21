@@ -154,7 +154,7 @@ export default function ProjectDetailTemplate({ project }) {
                   <div className="border border-border bg-[#0a0a0a] w-full aspect-[16/9] max-h-[640px] rounded-xl sm:rounded-2xl overflow-hidden relative shadow-lg flex items-center justify-center">
                     <img 
                       alt={`${project.title} — Homepage Hero view`} 
-                      className="object-cover object-top w-full h-full" 
+                      className={`${['jigyasa-hospital', 'balprada-ashram'].includes(project.slug) ? 'object-contain bg-white' : 'object-cover object-top'} w-full h-full`}
                       src={project.heroImage || `/images/projects/${project.slug}-hero.webp`} 
                     />
                   </div>
