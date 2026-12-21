@@ -1,30 +1,25 @@
-import './globals.css';
+﻿import './globals.css';
+import defaults from '@/lib/siteMetadata.json';
+import { cache } from 'react';
 import SiteChrome from '@/components/SiteChrome';
+import { SiteContent } from '@/components/cms/SiteContent';
+import { loadSiteContent } from '@/lib/siteContentStore';
 
-export const metadata = {
-  metadataBase: new URL('https://www.zentrixinfotech.com'),
-  title: 'Zentrix Infotech — Powering Businesses with Tech',
-  description: 'Zentrix Infotech builds websites, mobile apps and ordering platforms for businesses across India. Fixed-price quotes and published rates.',
-  keywords: 'web development,app development,UI/UX design,custom website,React,Next.js,digital transformation,Zentrix Infotech,landing page design',
-  authors: [{ name: 'Zentrix Infotech', url: 'https://www.zentrixinfotech.com' }],
-  icons: {
-    icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
-    ],
-    shortcut: '/favicon.svg',
-    apple: '/apple-touch-icon.png',
-  },
-  openGraph: {
-    title: 'Zentrix Infotech — Powering Businesses with Tech',
-    description: 'We build custom websites, apps, and digital experiences that help businesses grow. Expert web development, app development, and UI/UX design services.',
-    url: 'https://www.zentrixinfotech.com',
-    siteName: 'Zentrix Infotech',
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
-    locale: 'en_US',
-    type: 'website',
-  },
-};
+export const dynamic = 'force-dynamic';
+
+const publicContent = cache(() => loadSiteContent().catch(error => {
+  console.error('Website content is unavailable:', error.message);
+  return {};
+}));
+
+export async function generateMetadata() {
+  const overrides = await publicContent();
+  return {
+    metadataBase: new URL('https://www.zentrixinfotech.com'),
+    ...defaults,
+    ...overrides['Site metadata'],
+  };
+}
 
 export const viewport = {
   width: 'device-width',
@@ -32,7 +27,9 @@ export const viewport = {
   viewportFit: 'cover',
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const overrides = await publicContent();
+
   return (
     <html lang="en" className="dark" data-scroll-behavior="smooth">
       <head>
@@ -41,18 +38,25 @@ export default function RootLayout({ children }) {
             __html: `
               (function() {
                 try {
+                  var theme = localStorage.getItem('theme');
                   var el = document.documentElement;
-                  el.classList.add('dark');
-                  el.classList.remove('light');
-                  localStorage.setItem('theme', 'dark');
-                } catch(e) {}
+                  if (theme === 'light') {
+                    el.classList.remove('dark');
+                    el.classList.add('light');
+                  } else {
+                    el.classList.add('dark');
+                    el.classList.remove('light');
+                  }
+                } catch (error) {}
               })();
             `,
           }}
         />
       </head>
       <body className="min-h-screen bg-background font-headingfont text-textHeading antialiased relative">
-        <SiteChrome>{children}</SiteChrome>
+        <SiteContent overrides={overrides}>
+          <SiteChrome>{children}</SiteChrome>
+        </SiteContent>
       </body>
     </html>
   );
