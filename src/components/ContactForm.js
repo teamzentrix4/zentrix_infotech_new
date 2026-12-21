@@ -1,7 +1,8 @@
 'use client';
 import { useState } from 'react';
 
-import ConsultationSelect, { services, cities } from './ConsultationSelect';
+import ConsultationSelect from './ConsultationSelect';
+import { services, cities } from '@/lib/consultationOptions';
 const inputClass = 'w-full py-3 px-4 rounded-xl border border-border bg-background/60 dark:bg-black/30 text-textHeading placeholder:text-textDescription/60 focus:outline-none focus:ring-2 focus:ring-[#56e6ef] font-bodyfont text-xs sm:text-sm transition-all';
 const labelClass = 'font-headingfont font-bold text-xs sm:text-sm text-textHeading tracking-wide';
 

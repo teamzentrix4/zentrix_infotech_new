@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
-import ConsultationSelect, { services, cities } from './ConsultationSelect';
+import ConsultationSelect from './ConsultationSelect';
+import { services, cities } from '@/lib/consultationOptions';
 
 export default function ConsultationPopup() {
   const [open, setOpen] = useState(false);

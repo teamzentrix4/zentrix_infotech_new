@@ -2,9 +2,6 @@
 
 import { useEffect, useId, useRef } from 'react';
 
-export const services = ['Digital Marketing', 'Software Development', 'Web Development', 'App Development', 'Video Shoot & Editing'];
-export const cities = ['Agra', 'Aligarh', 'Bareilly', 'Delhi', 'Ghaziabad', 'Gurugram', 'Kanpur', 'Lucknow', 'Meerut', 'Moradabad', 'Mumbai', 'Noida', 'Other'];
-
 export default function ConsultationSelect({ name, value, placeholder, options, active, setActive, setValue, allowClear = false }) {
   const expanded = active === name;
   const listId = useId();

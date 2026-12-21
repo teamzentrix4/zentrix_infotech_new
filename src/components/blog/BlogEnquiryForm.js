@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
-import ConsultationSelect, { services } from '../ConsultationSelect';
+import ConsultationSelect from '../ConsultationSelect';
+import { services } from '@/lib/consultationOptions';
 
 export default function BlogEnquiryForm() {
   const [formData, setFormData] = useState({
