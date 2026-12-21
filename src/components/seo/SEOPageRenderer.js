@@ -32,12 +32,15 @@ export default function SEOPageRenderer({ page, relatedPages=[] }) {
   const autoSchema=[{'@context':'https://schema.org','@type':'WebPage',name:p.pageTitle,url:baseUrl+'/'+p.slug,description:p.metadata.metaDescription||p.shortDescription},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:baseUrl+'/'},{'@type':'ListItem',position:2,name:p.pageTitle,item:baseUrl+'/'+p.slug}]}];
   const schemas=[...customList,...autoSchema.filter(a=>!customList.some(x=>x?.['@type']===a['@type'])),...(faqSchema?[faqSchema]:[])];
   const consultationHref=safeHref(h.primaryButtonLink)||'/contact';
+  const heroStyle=h.imageUrl
+    ? { backgroundColor:h.backgroundColor, backgroundImage:'url("' + h.imageUrl.replace(/"/g, '\\"') + '")' }
+    : { backgroundColor:h.backgroundColor };
   return <div className="seo-page">
     {schemas.length>0&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schemas.length===1?schemas[0]:schemas).replace(/</g,'\\u003c')}}/>}
     <nav className="seo-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true"> / </span><span>{p.pageTitle}</span></nav>
-    <div className={'seo-hero'+(lightHero?' seo-hero-light':'')} style={{backgroundColor:h.backgroundColor}}>
-      {h.imageUrl&&<><img className="seo-hero-background" src={h.imageUrl} alt="" aria-hidden="true" onError={e=>{e.currentTarget.style.display='none';if(e.currentTarget.nextElementSibling)e.currentTarget.nextElementSibling.style.display='none';if(isLightColor(h.backgroundColor))e.currentTarget.closest('.seo-hero')?.classList.add('seo-hero-light');}}/><span className="seo-hero-overlay" aria-hidden="true"/></>}
-    <header className="seo-introduction seo-introduction-custom" style={{backgroundColor:h.backgroundColor}}>
+    <div className={'seo-hero'+(lightHero?' seo-hero-light':'')} style={heroStyle} data-hero-image={h.imageUrl||undefined}>
+      {h.imageUrl&&<><img className="seo-hero-background" src={h.imageUrl} alt="" aria-hidden="true" style={{position:'absolute',inset:0,zIndex:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:'center'}} onError={e=>{e.currentTarget.style.display='none';if(isLightColor(h.backgroundColor))e.currentTarget.closest('.seo-hero')?.classList.add('seo-hero-light');}}/><span className="seo-hero-overlay" aria-hidden="true" style={{position:'absolute',inset:0,zIndex:1}}/></>}
+    <header className="seo-introduction seo-introduction-custom">
       {h.badge&&<span className="seo-intro-badge">{h.badge}</span>}
       <h1>{h.h1}</h1>
       {h.subtitle&&<p>{h.subtitle}</p>}
