@@ -15,6 +15,8 @@ import SeoBanner from './SeoBanner';
 import AdsManagementBanner from './AdsManagementBanner';
 import VideoBanner from './VideoBanner';
 import WebBanner from './WebBanner';
+import { ClientReviewCard } from '@/components/ClientReviewsSection';
+import { getClientReviewsForService } from '@/lib/clientReviews';
 
 const IMPACT_METRICS = {
   'web-development': [
@@ -118,6 +120,7 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
   const displayPreviousWork = showPreviousWork && !isAppDev && service?.hidePreviousWork !== true;
   const displayImpact = showImpact && !isAppDev && service?.hideImpact !== true;
   const impactMetrics = service?.metrics || IMPACT_METRICS[serviceKey] || IMPACT_METRICS[service?.slug] || IMPACT_METRICS.default;
+  const clientReviews = getClientReviewsForService(service?.slug);
 
   const sectionIds = useMemo(() => getSectionIds(service?.sections || {}), [service]);
   const toc = useMemo(() => (service?.toc || []).map((item) => {
@@ -372,37 +375,16 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                     ))}
                   </div>
 
-                  {/* Client Testimonial Card */}
-                  <div className="border border-border bg-cardBg/70 rounded-2xl p-5 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#56e6ef]/10 rounded-full blur-3xl pointer-events-none"></div>
-                    <div className="flex flex-col gap-3 max-w-[50rem]">
-                      <div className="flex items-center gap-1 text-[#F5A623]">
-                        {[...Array(5)].map((_, i) => (
-                          <svg key={i} xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                          </svg>
-                        ))}
+                  {clientReviews.length > 0 && (
+                    <div className="flex flex-col gap-5">
+                      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+                        {clientReviews.slice(0, 3).map((review) => <ClientReviewCard key={review.id} review={review} />)}
                       </div>
-                      <p className="font-bodyfont text-sm sm:text-base italic text-textHeading leading-relaxed">
-                        &ldquo;Partnering with Zentrix Infotech completely redefined how our brand performs online. From technical architecture planning to launch, the delivery was spotless, and we saw a direct 3x spike in qualified customer inquiries within 30 days of release.&rdquo;
-                      </p>
-                      <div className="flex items-center gap-3 pt-1">
-                        <div className="w-10 h-10 rounded-full bg-[#56e6ef]/20 border border-[#56e6ef]/40 flex items-center justify-center text-navTextHover font-bold text-sm">
-                          TB
-                        </div>
-                        <div>
-                          <p className="text-sm font-bold text-textHeading font-headingfont">The Buyzaar Mart</p>
-                          <p className="text-xs text-textDescription font-bodyfont">Retail &amp; E-Commerce Enterprise</p>
-                        </div>
-                      </div>
+                      <Link href={service.ctaHref} className="CTA-Button inline-flex self-start whitespace-nowrap rounded-xl px-5 py-2.5 text-xs font-semibold text-white shadow-md sm:text-sm">
+                        Discuss Your Project <span aria-hidden="true" className="ml-2">?</span>
+                      </Link>
                     </div>
-                    <Link
-                      href={service.ctaHref}
-                      className="CTA-Button whitespace-nowrap text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md self-start sm:self-center shrink-0"
-                    >
-                      Work With Us →
-                    </Link>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
