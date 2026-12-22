@@ -1234,3 +1234,12 @@ pre, code { overflow-wrap: anywhere; }
 .about-button:hover {
   background: linear-gradient(105deg, #00bfa4, #00cfe8 52%, #009fd0);
 }
+
+/* Keep the blog contact CTA readable over its cyan background. */
+a.blog-contact-cta,
+a.blog-contact-cta:visited,
+a.blog-contact-cta:hover,
+a.blog-contact-cta:focus-visible,
+a.blog-contact-cta svg {
+  color: #000 !important;
+}
