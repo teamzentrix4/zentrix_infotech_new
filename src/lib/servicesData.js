@@ -2,44 +2,68 @@ export const servicesData = {
   'web-development': {
     slug: 'web-development',
     title: 'Web Development',
-    headline: "Turning Ideas Into Powerful Websites.",
-    category: 'Full-Stack Web Engineering',
-    tagline: 'Custom websites, high-speed web applications, and scalable digital platforms engineered with Next.js and React to engage visitors, convert leads, and accelerate business growth.',
-    timeline: '2–6 weeks from design to website launch',
-    engagement: 'Fixed-Price or Monthly Sprint',
-    deliverables: 'Custom Web Platform, Headless CMS, REST/GraphQL APIs, SEO Foundation',
-    outcome: '98+ PageSpeed, 100% Mobile Responsive',
-    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Full-Stack', 'SEO Architecture', 'Cloudflare'],
+    headline: 'Beyond Websites. We Build Digital Experiences That Drive Growth.',
+    category: 'Custom Websites & Full-Stack Web Development',
+    tagline: 'Modern, responsive and SEO-friendly websites with premium UI/UX, customized functionality and conversion-focused design.',
+    timeline: '2-8+ weeks, depending on website complexity, functionality and integrations',
+    engagement: 'Custom Project-Based Development',
+    deliverables: 'End-to-end website development: UI/UX, frontend, backend, SEO setup, testing and deployment',
+    outcome: 'A stronger digital presence with improved credibility, engagement and conversion opportunities',
+    tags: ['Custom Websites', 'React.js', 'Next.js', 'WordPress', 'E-commerce', 'Full-Stack Development', 'Modern UI/UX', 'Responsive Design', 'Technical SEO', 'CMS Integration', 'API Integration', 'Performance Optimization'],
     image: '/images/web-development-hero.webp',
     ctaText: 'Start a Project',
     ctaHref: '/contact?service=web-development&source=service-detail',
-    quote: 'Modern web development is not just about writing code — it is about building a high-speed engine that commands authority, captivates users, and turns curious visitors into paying customers.',
-    shortDesc: 'Fully responsive websites, custom web applications, and headless architectures engineered for top-tier speed, SEO dominance, and effortless scalability.',
+    quote: 'A website should reflect your brand, serve your customers and support the way your business grows.',
+    shortDesc: 'Zentrix Infotech builds modern, responsive and SEO-friendly websites with premium UI/UX, custom functionality and conversion-focused design.',
     toc: [
       { id: 'overview', title: 'Overview' },
-      { id: 'marketing-dashboard', title: 'Marketing Dashboard' },
-      { id: 'what-we-provide', title: 'What We Provide' },
-      { id: 'why-zentrix', title: 'Why Choose Zentrix' },
-      { id: 'the-challenge', title: 'The Challenge' },
-      { id: 'what-we-deliver', title: 'What We Deliver', sub: [
-        { id: 'custom-web-applications', title: 'Custom Web Applications' },
-        { id: 'marketing-corporate-portals', title: 'Marketing & Corporate Portals' },
-        { id: 'scalable-backend-apis', title: 'Scalable Backend & APIs' },
-        { id: 'headless-cms-workflows', title: 'Headless CMS & Workflows' }
+      { id: 'what-is-website-development', title: 'What Is Website Development?' },
+      { id: 'why-professional-website', title: 'Why Does Your Business Need a Professional Website?' },
+      { id: 'the-challenge', title: 'Website Design vs Website Development' },
+      { id: 'the-challenge-details', title: 'The Challenges We Solve' },
+      { id: 'what-we-deliver', title: 'Our Website Development Services', sub: [
+        { id: 'custom-website-development', title: 'Custom Website Development' },
+        { id: 'business-corporate-websites', title: 'Business & Corporate Websites' },
+        { id: 'ecommerce-website-development', title: 'E-commerce Website Development' },
+        { id: 'dynamic-website-development', title: 'Dynamic Website Development' },
+        { id: 'wordpress-cms-development', title: 'WordPress & CMS Development' },
+        { id: 'landing-page-development', title: 'Landing Page Development' },
+        { id: 'web-applications-portals', title: 'Web Applications & Portals' },
+        { id: 'website-redesign-modernization', title: 'Website Redesign & Modernization' },
+        { id: 'full-stack-website-development', title: 'Full-Stack Website Development' },
+        { id: 'industry-specific-websites', title: 'Industry-Specific Website Development' }
       ]},
-      { id: 'technology', title: 'Technology' },
-      { id: 'our-process', title: 'Our Process' },
-      { id: 'standards-support', title: 'Standards & Support' }
+      { id: 'modern-website-ux', title: 'Modern UI/UX & Website Experience' },
+      { id: 'core-website-features', title: 'Core Website Features & Capabilities' },
+      { id: 'technology', title: 'Our Technology Stack' },
+      { id: 'seo-friendly-websites', title: 'SEO-Friendly Website Development' },
+      { id: 'website-performance', title: 'Website Speed & Performance Optimization' },
+      { id: 'mobile-first-websites', title: 'Mobile-First & Responsive Website Development' },
+      { id: 'website-security', title: 'Website Security & Data Protection' },
+      { id: 'third-party-integrations', title: 'Third-Party Integrations' },
+      { id: 'custom-vs-template', title: 'Custom Website vs Template-Based Website' },
+      { id: 'static-vs-dynamic', title: 'Static vs Dynamic Website' },
+      { id: 'industries-we-serve', title: 'Industries We Serve' },
+      { id: 'our-process', title: 'Our Website Development Process' },
+      { id: 'domain-hosting-deployment', title: 'Domain, Hosting & Deployment' },
+      { id: 'website-portfolio', title: 'Our Website Development Portfolio' },
+      { id: 'website-cost', title: 'How Much Does Website Development Cost?' },
+      { id: 'website-timeline', title: 'How Long Does Website Development Take?' },
+      { id: 'why-choose-zentrix', title: 'Why Choose Zentrix Infotech?' },
+      { id: 'website-maintenance', title: 'Website Maintenance & Technical Support' },
+      { id: 'website-faqs', title: 'Frequently Asked Questions' }
     ],
     sections: {
       intro: (
         <>
-          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
-            In today&apos;s digital ecosystem, your website is the primary storefront, credibility benchmark, and conversion engine for your business. Slow loading speeds, cluttered navigation, and fragile code cost companies up to <strong className="font-bold text-textHeading">50% of potential leads</strong> before a single conversation happens.
-          </p>
-          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
-            At <strong className="font-bold text-textHeading">Zentrix Infotech</strong>, we approach web development as a precision engineering discipline. We build bespoke digital platforms that load under 1.2 seconds, adapt fluidly to every screen size, rank at the top of Google searches, and provide an intuitive editing experience for your marketing team.
-          </p>
+          <section id="overview" className="scroll-mt-36">
+            <h2 className="font-headingfont text-3xl sm:text-4xl font-bold leading-tight mb-4 text-textHeading">Building Websites That Create First Impressions and Lasting Business Impact</h2>
+            <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">In today&apos;s digital-first world, your website is more than an online presence. It is your digital storefront, your brand representative and one of your business growth tools. A professionally developed website can establish credibility, communicate your value, attract potential customers and create useful digital experiences.</p>
+            <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">At Zentrix Infotech LLP, we develop modern, responsive and high-performance websites for startups, small businesses, established brands and enterprises across India. Our approach combines current technologies, thoughtful UI/UX, scalable architecture, SEO foundations and functionality planned around business objectives.</p>
+            <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Whether you need a business website, e-commerce store, corporate platform, custom portal or redesign, we shape the solution around your brand, audience and requirements. We do not just build websites; we build digital assets that work for your business around the clock.</p>
+          </section>
+          <section id="what-is-website-development" className="mt-10 scroll-mt-36"><h2 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">What Is Website Development?</h2><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Website development is the process of designing, programming, testing, deploying and maintaining websites and web-based platforms according to business requirements. It can include planning and content structure, interface design, frontend and backend development, databases, integrations, quality assurance, launch and ongoing maintenance.</p></section>
+          <section id="why-professional-website" className="mt-10 scroll-mt-36"><h2 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Why Does Your Business Need a Professional Website?</h2><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">A professional website can strengthen credibility and digital identity, explain your services, generate enquiries, reach customers beyond your local market and support digital marketing. Analytics can help you understand customer behaviour, while a website gives your business a channel it can manage directly. A considered website can contribute long-term value as your needs evolve.</p></section>
         </>
       ),
       marketingDashboard: (
@@ -82,208 +106,246 @@ export const servicesData = {
       ),
       theChallenge: (
         <>
-          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
-            Most business websites are hindered by outdated CMS templates, heavy WordPress plugins, and bloated page builders. When user traffic surges or business needs evolve, these off-the-shelf setups inevitably stall:
-          </p>
-          <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Sluggish performance:</strong> Heavy third-party scripts cripple Core Web Vitals, causing visitor drop-offs and low Google search rankings.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Brittle monolithic systems:</strong> Introducing custom workflows, calculators, or payment options requires months of risky refactoring.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Developer dependency:</strong> Marketing and sales teams are held hostage by external developers just to update copy, banners, or case studies.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Security and uptime risks:</strong> Vulnerable plugins and unmaintained database servers expose confidential customer inquiries to breaches and unexpected downtime.</li>
-          </ul>
+          <section id="the-challenge-details" className="mb-8 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">The Challenges We Solve</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Businesses may need to launch a first website, refresh an outdated design, improve enquiries, speed up slow pages, support mobile visitors, strengthen search foundations, simplify content updates or prepare for growth. We plan design and development around the needs identified during discovery.</p><ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover"><li>Outdated branding, navigation or mobile experience</li><li>Pages that are slow or difficult to use</li><li>Limited lead capture and conversion paths</li><li>Content that is hard for the team to update</li><li>Technical foundations that cannot support planned features</li></ul></section>
+          <section id="the-challenge" className="scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Website Design vs Website Development</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Website design shapes how a site looks and how people move through it. Website development implements that experience with frontend and backend code, content tools and integrations. Both disciplines work together to create a site that is usable and functional.</p></section>
         </>
       ),
       whatWeDeliver: [
-        {
-          id: 'custom-web-applications',
-          title: 'Custom Web Applications',
-          desc: 'High-performance interactive web apps engineered with Next.js, React, and TypeScript. Featuring server-side rendering (SSR), incremental static regeneration (ISR), real-time client state updates, and micro-animations that deliver an app-like desktop and mobile experience.'
-        },
-        {
-          id: 'marketing-corporate-portals',
-          title: 'Marketing & Corporate Portals',
-          desc: 'Immaculately branded corporate websites designed to establish category leadership. Clean visual hierarchies, clear value propositions, interactive product showcases, and high-converting inquiry funnels engineered to convert visitors into qualified sales pipeline.'
-        },
-        {
-          id: 'scalable-backend-apis',
-          title: 'Scalable Backend & APIs',
-          desc: 'Secure, production-grade cloud services built using Node.js, Express, PostgreSQL, and Redis. Features include token-based authentication (JWT/OAuth), automated webhook processing, transactional email engines, and CRM integrations (HubSpot, Salesforce, Zoho).'
-        },
-        {
-          id: 'headless-cms-workflows',
-          title: 'Headless CMS & Workflows',
-          desc: 'Modern, modular content management (Sanity, Strapi, or tailored admin dashboards) giving your internal team autonomous control over copy, blog posts, project case studies, and localized landing pages without writing a single line of code.'
-        }
+        { id: 'custom-website-development', title: 'Custom Website Development', desc: 'Purpose-built websites with tailored layouts, functions and integrations matched to your brand, audience and business requirements.' },
+        { id: 'business-corporate-websites', title: 'Business & Corporate Websites', desc: 'Professional business and corporate websites that present your services clearly, establish credibility and make it easy for visitors to enquire.' },
+        { id: 'ecommerce-website-development', title: 'E-commerce Website Development', desc: 'Online stores with product discovery, shopping cart, checkout, payment integration and order workflows planned for your business.' },
+        { id: 'dynamic-website-development', title: 'Dynamic Website Development', desc: 'Content-driven websites with database-backed pages and features that can be managed through suitable CMS or administrative tools.' },
+        { id: 'wordpress-cms-development', title: 'WordPress & CMS Development', desc: 'Flexible websites with WordPress or another suitable content management system, configured for authorized team members to update content.' },
+        { id: 'landing-page-development', title: 'Landing Page Development', desc: 'Focused campaign pages with clear messaging, responsive layouts and enquiry paths aligned with your marketing goals.' },
+        { id: 'web-applications-portals', title: 'Web Applications & Portals', desc: 'Interactive web platforms, portals and dashboards with user roles and business functionality scoped to your requirements.' },
+        { id: 'website-redesign-modernization', title: 'Website Redesign & Modernization', desc: 'Refresh an existing website with updated design, navigation, mobile responsiveness, performance and technical foundations.' },
+        { id: 'full-stack-website-development', title: 'Full-Stack Website Development', desc: 'Frontend, backend, database and API development for complete web solutions and connected digital workflows.' },
+        { id: 'industry-specific-websites', title: 'Industry-Specific Website Development', desc: 'Website experiences tailored to the terminology, customer journeys and operational requirements of your industry.' }
       ],
       technology: (
         <>
-          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
-            We reject legacy website builders in favor of a modern, composable tech stack trusted by the world&apos;s leading technology enterprises:
-          </p>
-          <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Next.js & React:</strong> Uncompromising speed, automatic code-splitting, edge rendering, and flawless search engine crawlability.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Tailwind CSS:</strong> Highly performant, responsive utility styling with zero unneeded CSS payload delivered to the client.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Node.js, PostgreSQL & Prisma:</strong> Type-safe database management, resilient API pipelines, and bulletproof relational data modeling.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Cloudflare & Edge CDN:</strong> Worldwide SSL encryption, DDoS mitigation, and instantaneous global content caching.</li>
-          </ul>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">We select a technology stack to fit the website&apos;s content, functionality, integrations, team workflow and future plans. The toolkit can include modern frontend frameworks, backend services, CMS and e-commerce platforms, databases, hosting, analytics and performance tools.</p>
+          <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover"><li><strong>Frontend:</strong> React, Next.js, TypeScript, HTML, CSS and responsive UI components.</li><li><strong>Backend:</strong> Node.js and suitable frameworks, APIs and application services.</li><li><strong>CMS and commerce:</strong> WordPress, WooCommerce, Shopify or a custom content workflow when appropriate.</li><li><strong>Data and hosting:</strong> MySQL, MongoDB, PostgreSQL, Firebase, Supabase and suitable cloud or CDN infrastructure.</li><li><strong>Design and measurement:</strong> Figma, Google Analytics, Search Console and performance diagnostics as scoped.</li></ul>
+          <section id="modern-website-ux" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Modern UI/UX & Website Experience</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Design can include a consistent visual identity, responsive layouts, intuitive navigation, accessible interactions, clear calls to action and performance-aware page composition. The visual direction should reflect your brand and be reviewed against actual project work before publication.</p></section>
+          <section id="core-website-features" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Core Website Features & Capabilities</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Depending on scope, websites may include responsive design, CMS editing, enquiry forms, WhatsApp or communication links, search-friendly structure, analytics, interactive elements, multilingual content, secure authentication, payments, product search and filtering, and an architecture that can support future development.</p></section>
+          <section id="seo-friendly-websites" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">SEO-Friendly Website Development</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Technical SEO foundations can include crawlable page structure, descriptive metadata, semantic headings, internal links, structured data where suitable, XML sitemap and indexability checks. Development creates a foundation; search rankings depend on many factors and are not guaranteed.</p></section>
+          <section id="website-performance" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Website Speed & Performance Optimization</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Performance work may include image and asset optimization, efficient code, caching, responsive delivery and checks against real page requirements. Results vary with content, hosting and third-party services.</p></section>
+          <section id="mobile-first-websites" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Mobile-First & Responsive Website Development</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Responsive layouts adapt content and interactions across supported phones, tablets and desktop screens. We consider touch use, readable typography, navigation and page performance on smaller screens.</p></section>
+          <section id="website-security" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Website Security & Data Protection</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Security measures are selected for the project and may include HTTPS configuration, access controls, secure forms, software updates, backups and careful handling of user data. Scope depends on the website and its integrations.</p></section>
+          <section id="third-party-integrations" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Third-Party Integrations</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Websites can connect with compatible payment gateways, CRM and ERP systems, analytics, maps, communication services, inventory tools and other APIs according to requirements and provider capabilities.</p></section>
+          <section id="custom-vs-template" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Custom Website vs Template-Based Website</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Custom websites allow more control over design and functionality and can require more planning and investment. Template-based websites may suit simpler needs and shorter timelines, with design and functionality shaped by the selected template. We recommend based on scope and budget.</p></section>
+          <section id="static-vs-dynamic" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Static vs Dynamic Website</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Static sites serve content that changes through development, while dynamic sites can use a database or CMS to support frequent content updates, accounts or interactive functionality. The suitable model depends on who will manage content and what the site needs to do.</p></section>
+          <section id="industries-we-serve" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Industries We Serve</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">We create websites for healthcare and hospitals, manufacturing, retail and e-commerce, hospitality, real estate and construction, interior design, education, franchise businesses, NGOs, professional services, startups and technology companies.</p></section>
         </>
       ),
       ourProcess: [
-        {
-          step: '01. Architecture Blueprint & Scoping',
-          desc: 'We map out site architecture, content models, technical requirements, and target KPIs before committing to code.'
-        },
-        {
-          step: '02. UI/UX Wireframing & Component Design',
-          desc: 'Interactive Figma design systems and responsive prototypes to lock down brand aesthetics and user flows.'
-        },
-        {
-          step: '03. Agile Engineering & Bi-Weekly Sprints',
-          desc: 'Transparent progress with working staging links provided every sprint so you can test features in real-time.'
-        },
-        {
-          step: '04. QA Testing, SEO Validation & Launch',
-          desc: 'Exhaustive cross-device validation, Google Lighthouse 95+ performance audits, structured schema markup, and seamless domain migration.'
-        }
+        { step: '01. Business Discovery & Requirements', desc: 'Understand your business, target audience, goals, content and required functionality.' },
+        { step: '02. Website Strategy & Information Architecture', desc: 'Plan the page structure, user journeys, content needs and technical approach.' },
+        { step: '03. UI/UX Design & Prototyping', desc: 'Create wireframes and visual designs for review before implementation.' },
+        { step: '04. Frontend Development', desc: 'Build responsive page layouts and interactions for supported devices.' },
+        { step: '05. Backend & Database Development', desc: 'Implement agreed application logic, data models, CMS workflows and APIs.' },
+        { step: '06. Content Integration & SEO Setup', desc: 'Add approved content and configure agreed technical and on-page SEO foundations.' },
+        { step: '07. Testing & Quality Assurance', desc: 'Review functionality, links, responsiveness and performance across agreed environments.' },
+        { step: '08. Client Review & Final Approval', desc: 'Share a working preview, collect feedback and confirm the agreed release scope.' },
+        { step: '09. Website Deployment', desc: 'Prepare hosting and domain configuration and deploy the approved website.' },
+        { step: '10. Maintenance & Continuous Improvement', desc: 'Plan updates and improvements according to the selected support arrangement.' }
       ],
       standards: (
         <>
-          <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Performance Guarantee:</strong> Consistently scores 95+ across desktop and mobile on Google PageSpeed Insights.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Structured Data & SEO:</strong> Pre-configured Schema.org JSON-LD tags, OpenGraph social cards, canonical tags, and XML sitemaps.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">30-Day Post-Launch Warranty:</strong> Dedicated technical support, bug fixing, and continuous monitoring included with every project.</li>
-          </ul>
+          <section id="domain-hosting-deployment" className="mb-8 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Domain, Hosting & Deployment</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Deployment planning may cover domain configuration, hosting selection, SSL, backups, launch checks and handover. Requirements and ongoing hosting responsibilities are agreed for each project.</p></section>
+          <section id="website-portfolio" className="mb-8 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Our Website Development Portfolio</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Explore selected websites and digital projects across healthcare, wellness, hospitality, interior design and other industries. Each case study should use client-approved visuals and accurate details about the work completed.</p></section>
+          <section id="website-cost" className="mb-8 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">How Much Does Website Development Cost?</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Cost depends on page count, design complexity, content, custom functionality, CMS, e-commerce, integrations and technical requirements. We prepare a customized quotation after understanding the project scope.</p></section>
+          <section id="website-timeline" className="mb-8 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">How Long Does Website Development Take?</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">A professional business website may take around two to eight weeks, depending on complexity. Advanced e-commerce websites and web applications can take longer. Content readiness, integrations and review timing also affect delivery.</p></section>
+          <section id="why-choose-zentrix" className="mb-8 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Why Choose Zentrix Infotech?</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">We tailor websites to business requirements, combine design and development planning, include agreed SEO foundations, consider mobile usability and performance, and communicate scope and milestones. Our team can also support connected software and digital services when needed.</p></section>
+          <section id="website-maintenance" className="mb-8 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Website Maintenance & Technical Support</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Maintenance can include software updates, backups, bug fixes, security checks, content changes, performance monitoring, integration updates and new functionality. Coverage and response expectations are defined in the agreed support plan.</p></section>
+          <section id="website-faqs" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Frequently Asked Questions</h3>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Which website development company should I choose in Moradabad?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Choose a company offering customized development, modern UI/UX, responsive design, technical SEO foundations and reliable support. Zentrix Infotech provides services focused on these needs.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">How much does website development cost in Moradabad?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Costs depend on the number of pages, design complexity, functionality, integrations and technical requirements. We provide a customized quotation after discussing your project.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">How long does it take to develop a website?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">A professional business website may take approximately two to eight weeks. Advanced e-commerce sites and web applications may need more time.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Do you develop customized websites?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Yes. We develop websites around your business requirements, brand identity, audience and desired functionality.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Do you use ready-made website templates?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">We offer custom development and suitable template-based solutions depending on project requirements, budget and timeline.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">What technologies do you use for website development?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">We select frontend frameworks, backend technologies, databases, CMS platforms and hosting according to each project.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Can you develop websites using React.js and Next.js?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Yes. React.js and Next.js can suit projects that need modern interfaces, custom functionality and scalable architecture.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Do you develop WordPress and e-commerce websites?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Yes. We can develop and customize WordPress sites and e-commerce experiences with product, cart, payment and order functionality according to scope.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Will my website work on mobile phones and be SEO-friendly?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">We focus on responsive layouts and can include agreed technical and on-page SEO foundations. Search rankings depend on competition, content, authority and ongoing optimization, so first-page positions cannot be guaranteed.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Can you redesign my website without losing its Google rankings?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">SEO migration practices such as URL mapping, redirects, metadata preservation and sitemap updates can reduce disruption, but ranking fluctuations cannot be ruled out.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Can I update my website myself and add features later?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">A CMS or administrative dashboard can let authorized users manage content. Websites can also be planned for future pages, functionality and integrations.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Do you provide content writing and SEO services?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Content writing can be included according to scope. Ongoing SEO services are available separately.</p></details>
+          </section>
         </>
       )
     }
   ,
-    metaTitle: "Web Development | Zentrix Infotech",
-    metaDescription: "Custom websites, high-speed web applications, and scalable digital platforms engineered with Next.js and React to engage visitors, convert leads, and accelerate",
-    metaKeywords: "Web Development, Full-Stack Web Engineering, Web Development services, Zentrix Infotech",
+    impact: { badge: 'Digital Transformation', title: 'Impact of Work on Clients', description: 'Our websites are developed to strengthen digital credibility, improve customer experiences and create meaningful business opportunities. Project outcomes depend on the complete digital strategy and implementation.' },
+    metrics: [['Mobile-First', 'Responsive Experiences', 'Website designs adapted for supported screen sizes and user journeys.'], ['24/7', 'Digital Business Presence', 'A clear online channel for customers to learn about your products and services.'], ['Multi-Device', 'Accessible Content', 'Responsive layouts designed for use across phones, tablets and desktops.'], ['SEO-Ready', 'Technical Foundations', 'Search-friendly structure according to the agreed development scope.']],
+    metaTitle: 'Website Development Company in Moradabad | Zentrix Infotech',
+    metaDescription: 'Zentrix Infotech builds modern, responsive and SEO-friendly websites with premium UI/UX, custom functionality and conversion-focused design.',
+    metaKeywords: 'website development company Moradabad, website design, custom website development, web development, e-commerce website, WordPress development',
   },
 
   'app-development': {
     slug: 'app-development',
     title: 'App Development',
-    headline: "Crafting Intuitive Mobile Apps People Love to Use.",
+    headline: 'Custom Mobile App Development Services for Your Business.',
     hidePreviousWork: true,
     hideImpact: true,
-    category: 'Native & Cross-Platform Mobile Apps',
-    tagline: 'High-performance mobile applications for iOS and Android, built for fluid user experience, real-time connectivity, offline-first reliability, and rapid scaling.',
-    timeline: '4–8 weeks from prototype to app store submission',
-    engagement: 'Turnkey Build or Dedicated Team',
-    deliverables: 'iOS & Android Apps, App Store & Google Play Deployments, Admin Management Panel, Cloud APIs',
-    outcome: '60 FPS Fluid UI, 99.9% Crash-Free Rate',
+    category: 'Custom Android, iOS & Cross-Platform Applications',
+    tagline: 'Business-focused mobile applications with thoughtful UI/UX, suitable modern technologies and room to scale.',
+    timeline: 'Project timelines depend on features, platforms, integrations and review requirements.',
+    engagement: 'Product planning, custom development and ongoing support',
+    deliverables: 'Android and iOS applications, backend integrations, testing and deployment assistance',
+    outcome: 'A mobile experience aligned with your customers, business workflows and growth plans',
     tags: ['React Native', 'Flutter', 'iOS', 'Android', 'Firebase', 'Node.js', 'WebSockets', 'Push Notifications', 'Cross-Platform'],
     image: '/images/app-development-hero.webp',
     ctaText: 'Start an App Project',
     ctaHref: '/contact?service=app-development&source=service-detail',
-    quote: 'A great mobile app is not just a responsive website inside a wrapper — it feels tactile, instantaneous, and dependable even under spotty network conditions.',
-    shortDesc: 'Native & cross-platform iOS and Android apps engineered with fluid 60 FPS interfaces, offline-first sync, push notifications, and robust cloud backends.',
+    quote: 'We build mobile applications around real business requirements, customer needs and long-term product goals.',
+    shortDesc: 'Build a custom Android or iOS application with Zentrix Infotech. We create business-focused mobile experiences with modern UI/UX, suitable architecture and integrations.',
     toc: [
       { id: 'overview', title: 'Overview' },
-      { id: 'the-challenge', title: 'The Challenge' },
-      { id: 'what-we-deliver', title: 'What We Deliver', sub: [
-        { id: 'cross-platform-apps', title: 'Cross-Platform iOS & Android Apps' },
-        { id: 'real-time-cloud-sync', title: 'Real-Time Sync & WebSockets' },
-        { id: 'admin-dashboards-analytics', title: 'Admin Dashboards & Control' },
-        { id: 'store-approval-deploy', title: 'Store Approval & Submissions' }
+      { id: 'what-is-mobile-app-development', title: 'What Is Mobile App Development?' },
+      { id: 'why-mobile-app', title: 'Why Does Your Business Need a Mobile App?' },
+      { id: 'the-challenge', title: 'The Challenges We Solve' },
+      { id: 'what-we-deliver', title: 'Our Mobile App Development Services', sub: [
+        { id: 'custom-mobile-app-development', title: 'Custom Mobile App Development' },
+        { id: 'android-app-development', title: 'Android App Development' },
+        { id: 'ios-app-development', title: 'iOS App Development' },
+        { id: 'cross-platform-app-development', title: 'Cross-Platform App Development' },
+        { id: 'ecommerce-app-development', title: 'E-commerce App Development' },
+        { id: 'enterprise-app-development', title: 'Enterprise App Development' },
+        { id: 'ondemand-service-applications', title: 'On-Demand Service Applications' },
+        { id: 'healthcare-app-development', title: 'Healthcare App Development' },
+        { id: 'saas-subscription-applications', title: 'SaaS & Subscription Applications' },
+        { id: 'mvp-development', title: 'MVP Development for Startups' },
+        { id: 'app-redesign-modernization', title: 'App Redesign & Modernization' }
       ]},
-      { id: 'technology', title: 'Technology' },
-      { id: 'our-process', title: 'Our Process' },
-      { id: 'standards-support', title: 'Standards & Support' }
+      { id: 'modern-mobile-ui-ux', title: 'Modern UI/UX & Mobile Experiences' },
+      { id: 'core-app-features', title: 'Core App Features & Capabilities' },
+      { id: 'advanced-integrations', title: 'Advanced Technologies & Integrations' },
+      { id: 'technology', title: 'Technology Stack & Integrations' },
+      { id: 'native-vs-cross-platform', title: 'Native vs Cross-Platform Development' },
+      { id: 'mobile-app-vs-website', title: 'Mobile App vs Website' },
+      { id: 'application-security', title: 'Application Security & Data Protection' },
+      { id: 'app-performance-scalability', title: 'App Performance & Scalability' },
+      { id: 'industries-we-serve', title: 'Industries We Serve' },
+      { id: 'our-process', title: 'Our App Development Process' },
+      { id: 'app-store-deployment', title: 'Play Store & App Store Deployment' },
+      { id: 'app-store-optimization', title: 'App Store Optimization (ASO)' },
+      { id: 'app-monetization', title: 'App Monetization Models' },
+      { id: 'our-portfolio', title: 'Our Portfolio' },
+      { id: 'impact-of-work', title: 'Impact of Work on Clients' },
+      { id: 'app-development-cost', title: 'How Much Does App Development Cost?' },
+      { id: 'app-development-timeline', title: 'How Long Does App Development Take?' },
+      { id: 'why-choose-zentrix', title: 'Why Choose Zentrix Infotech?' },
+      { id: 'app-maintenance', title: 'App Maintenance & Technical Support' },
+      { id: 'client-reviews', title: 'Client Reviews' },
+      { id: 'frequently-asked-questions', title: 'Frequently Asked Questions' }
     ],
     sections: {
       intro: (
         <>
-          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
-            Mobile applications are the most intimate channel connecting your brand with your customers. Whether you are building an on-demand delivery platform, a field-service tool for industrial staff, or a consumer marketplace, your app needs to respond instantly to touch gestures and work flawlessly under varying network conditions.
-          </p>
-          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
-            At <strong className="font-bold text-textHeading">Zentrix Infotech</strong>, we build mobile apps using <strong className="font-bold text-textHeading">React Native</strong> and <strong className="font-bold text-textHeading">Flutter</strong>. This allows businesses to deploy a single, unified codebase to both Apple App Store and Google Play Store, cutting build timelines in half while maintaining true 60 FPS native performance.
-          </p>
+          <section id="overview" className="scroll-mt-36">
+            <h2 className="font-headingfont text-3xl sm:text-4xl font-bold leading-tight mb-4 text-textHeading">Custom Mobile App Development Services</h2>
+            <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">In today's mobile-first world, businesses need more than a conventional digital presence. Customers expect convenient access to products, services and information directly from their smartphones. A professionally developed mobile application can help strengthen customer relationships, streamline operations, improve accessibility and create new revenue opportunities.</p>
+            <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">At Zentrix Infotech LLP, we develop customized mobile applications for startups, small businesses, established organizations and enterprises across India. Our approach combines modern technologies, thoughtful UI/UX design, backend architecture and integrations selected for each business requirement.</p>
+          </section>
+          <section id="what-is-mobile-app-development" className="mt-10 scroll-mt-36">
+            <h2 className="font-headingfont text-2xl sm:text-3xl font-bold leading-tight mb-4 text-textHeading">What Is Mobile App Development?</h2>
+            <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Mobile app development is the process of planning, designing, developing, testing, deploying and maintaining software for smartphones, tablets and other supported mobile devices. Applications can be made for Android, iOS or multiple platforms using cross-platform technologies. The work can include product strategy, UI/UX, frontend and backend development, databases, APIs, security, quality assurance, deployment and maintenance.</p>
+          </section>
+          <section id="why-mobile-app" className="mt-10 scroll-mt-36">
+            <h2 className="font-headingfont text-2xl sm:text-3xl font-bold leading-tight mb-4 text-textHeading">Why Does Your Business Need a Mobile App?</h2>
+            <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">A mobile application can give customers convenient access to your services, support personalized communication and loyalty programs, and create another consistent brand touchpoint. Depending on the business model, it can support online sales, bookings, memberships or subscriptions. Custom workflows and integrations can also reduce manual work and connect customers, employees and management. Analytics can help your team understand usage and identify opportunities to improve the experience.</p>
+          </section>
         </>
       ),
       theChallenge: (
         <>
-          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
-            Developing mobile software requires balancing complex device ecosystems, fragmented screen sizes, battery constraints, and strict store guidelines:
-          </p>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Every business has different customers, workflows and growth goals. Mobile projects need to balance platform requirements, useful functionality, usability, security, performance and budget.</p>
           <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Double development costs:</strong> Maintaining separate Swift (iOS) and Kotlin (Android) codebases doubles team costs and slows feature releases.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">App Store rejection hazards:</strong> Strict Apple App Store and Google Play compliance guidelines frequently delay launches by weeks.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Spotty offline handling:</strong> Most apps freeze or fail when a user moves through low-signal areas or underground spaces.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Battery and memory drainage:</strong> Inefficient state management and unoptimized network polling lead to 1-star reviews and uninstalls.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Choosing a development approach:</strong> Native and cross-platform options have different strengths; the choice depends on product requirements and device-specific features.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Connecting business systems:</strong> Apps may need to work with existing websites, CRM, ERP, billing, inventory or third-party services where technically compatible.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Planning a dependable experience:</strong> Clear navigation, responsive interfaces, appropriate security and testing all contribute to usability and reliability.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Preparing for launch and growth:</strong> Store requirements, project scope and future maintenance should be considered early.</li>
           </ul>
         </>
       ),
       whatWeDeliver: [
-        {
-          id: 'cross-platform-apps',
-          title: 'Cross-Platform iOS & Android Apps',
-          desc: 'Single-codebase mobile applications built with React Native and Flutter. We utilize native bridges for haptics, geolocation, camera sensors, and biometric authentication (FaceID / Fingerprint) ensuring an authentic native feel.'
-        },
-        {
-          id: 'real-time-cloud-sync',
-          title: 'Real-Time Sync & WebSockets',
-          desc: 'Low-latency data synchronization for live order tracking, chat messaging, push notifications, and live status updates using WebSockets, Firebase Cloud Messaging (FCM), and optimized background workers.'
-        },
-        {
-          id: 'admin-dashboards-analytics',
-          title: 'Admin Dashboards & Control',
-          desc: 'Web-based command centers enabling your operations team to manage products, inspect customer accounts, track revenue, dispatch orders, and configure promotional campaigns without touching code.'
-        },
-        {
-          id: 'store-approval-deploy',
-          title: 'Store Approval & Submissions',
-          desc: 'End-to-end management of developer accounts, provisioning profiles, privacy policies, automated build pipelines, and store review responses until your app is live and publicly downloadable.'
-        }
+        { id: 'custom-mobile-app-development', title: 'Custom Mobile App Development', desc: 'Applications designed around your business model, user roles, workflows and functional requirements, with a tailored interface and architecture.' },
+        { id: 'android-app-development', title: 'Android App Development', desc: 'Android applications planned for your target devices and users, with suitable integrations and features selected for the product.' },
+        { id: 'ios-app-development', title: 'iOS App Development', desc: 'iPhone and iPad experiences designed around your requirements, platform conventions and the functionality your customers need.' },
+        { id: 'cross-platform-app-development', title: 'Cross-Platform App Development', desc: 'Shared-code applications for Android and iOS using technologies such as Flutter or React Native when cross-platform delivery fits the project.' },
+        { id: 'ecommerce-app-development', title: 'E-commerce App Development', desc: 'Mobile shopping experiences with product discovery, customer accounts, checkout and payment integrations according to project scope.' },
+        { id: 'enterprise-app-development', title: 'Enterprise App Development', desc: 'Business applications that can support operational workflows, multiple user roles and connections to compatible business systems.' },
+        { id: 'ondemand-service-applications', title: 'On-Demand Service Applications', desc: 'Service booking and on-demand product experiences with customer and provider workflows, scheduling and relevant status updates.' },
+        { id: 'healthcare-app-development', title: 'Healthcare App Development', desc: 'Healthcare application experiences for functions such as appointment booking, patient access and operational integrations, subject to agreed requirements.' },
+        { id: 'saas-subscription-applications', title: 'SaaS & Subscription Applications', desc: 'Subscription-based digital products with account access, plan-related functionality and scalable foundations shaped around the product model.' },
+        { id: 'mvp-development', title: 'MVP Development for Startups', desc: 'A focused first version that prioritizes essential features, helps gather user feedback and provides a foundation for future product decisions.' },
+        { id: 'app-redesign-modernization', title: 'App Redesign & Modernization', desc: 'Improvements to an existing application?s interface, navigation, performance and technical foundation based on its current needs.' }
       ],
       technology: (
         <>
-          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
-            Our mobile engineering architecture leverages modern cross-platform frameworks and enterprise cloud backends:
-          </p>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">We select technologies according to the application?s features, platform needs, integrations, team workflow and plans for future development. The stack can include mobile frameworks, backend services, databases, cloud infrastructure and analytics or monitoring tools.</p>
           <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">React Native & Flutter:</strong> Maximum code reuse, hot reloading, and direct compilation to native ARM machine code.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Node.js & GraphQL / REST:</strong> Scalable microservices handling business logic, transaction safety, and high-concurrency requests.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">SQLite & WatermelonDB:</strong> High-performance local caching for sub-second offline queries and seamless data synchronization.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Firebase & Sentry:</strong> Real-time crash diagnostics, remote config, push notification pipelines, and performance telemetry.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Mobile development:</strong> Flutter, React Native, Kotlin and Swift, based on the agreed native or cross-platform approach.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Backend and data:</strong> Suitable APIs, application logic and database technologies selected for the product requirements.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Integrations:</strong> Payments, maps, messaging, analytics and compatible business systems as scoped for the application.</li>
+            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Security and performance:</strong> Appropriate access controls, data protection, testing and monitoring practices for the application?s risk profile.</li>
           </ul>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Native development builds specifically for Android or iOS and may be suited to platform-specific requirements. Cross-platform development can share much of the code between platforms. We recommend an approach after reviewing the features and constraints. A mobile app complements a website: apps can support repeat use and device integration, while websites remain accessible through browsers and can support discovery and search visibility.</p>
+          <section id="modern-mobile-ui-ux" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Modern UI/UX & Mobile Experiences</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">The design approach can include clear navigation, responsive layouts, accessible interfaces, interaction feedback, consistent components and light or dark themes where they suit the product. Prototypes help review user journeys before development.</p></section>
+          <section id="core-app-features" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Core App Features & Capabilities</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Features are scoped to the product and may include authentication, profiles, push notifications, booking and scheduling, payment flows, chat, maps and location services, scanning, offline access, multilingual content, analytics, cloud synchronization, automation and role-based permissions.</p></section>
+          <section id="advanced-integrations" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Advanced Technologies & Integrations</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Applications can connect to suitable third-party services for payments, maps, messaging, analytics, identity and business workflows. AI-assisted capabilities, recommendations or automation can be considered when they support a clear product need.</p></section>
+          <section id="native-vs-cross-platform" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Native vs Cross-Platform Development</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Native apps use platform-specific technologies such as Kotlin or Swift and can suit specialized device requirements. Cross-platform frameworks such as Flutter and React Native share much of the code across Android and iOS. Cost, schedule, functionality and maintenance depend on the project and chosen approach.</p></section>
+          <section id="mobile-app-vs-website" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Mobile App vs Website</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Websites are available through a browser and support search discovery. Installed mobile applications can provide deeper device integration, tailored offline functionality and direct engagement features. Businesses that need both can connect an application with a website and administrative software.</p></section>
+          <section id="application-security" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Application Security & Data Protection</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Security planning may cover authentication, role-based access, permissions, protected data handling, API access and testing. Measures are selected according to application functionality and risk profile.</p></section>
+          <section id="app-performance-scalability" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">App Performance & Scalability</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Performance work may include profiling, efficient data requests, asset optimization, testing on supported devices and monitoring. Architecture can be planned to accommodate new features and user demand as the product develops.</p></section>
+          <section id="industries-we-serve" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Industries We Serve</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">We plan application solutions for healthcare, retail and e-commerce, manufacturing, education, hospitality, real estate, food services, logistics, franchise businesses, fitness and wellness, professional services, startups and SaaS products.</p></section>
         </>
       ),
       ourProcess: [
-        {
-          step: '01. Product Scope & Wireframes',
-          desc: 'Defining core user stories, database models, third-party API dependencies, and mobile touch journeys.'
-        },
-        {
-          step: '02. Mobile UI/UX & Native Prototyping',
-          desc: 'Interactive Figma design systems adhering to Apple Human Interface Guidelines and Google Material Design 3.'
-        },
-        {
-          step: '03. Feature Sprints & TestFlight Testing',
-          desc: 'Weekly test builds delivered via TestFlight and Google Play Internal Testing for hands-on feedback.'
-        },
-        {
-          step: '04. Security Audits & Store Publication',
-          desc: 'Data encryption checks, API token security, app store metadata preparation, and public rollout.'
-        }
+        { step: '01. Discovery & Consultation', desc: 'Understand the business idea, users, business model and project goals.' },
+        { step: '02. Product Strategy & Requirements', desc: 'Define the essential features, user roles, workflows, platforms and agreed deliverables.' },
+        { step: '03. UI/UX Design', desc: 'Plan the information structure and create interface designs and prototypes for review.' },
+        { step: '04. Technology Planning', desc: 'Select a suitable development approach, integrations, data model and application architecture.' },
+        { step: '05. Application Development', desc: 'Build the agreed mobile experience, backend, APIs and administrative functionality in planned stages.' },
+        { step: '06. Testing & Quality Assurance', desc: 'Review functionality, compatibility, usability, performance and security against agreed requirements.' },
+        { step: '07. Client Review', desc: 'Share the application for feedback and confirm the agreed requirements before release preparation.' },
+        { step: '08. App Store Deployment', desc: 'Prepare production builds and assist with store submission and release requirements.' },
+        { step: '09. Maintenance & Scaling', desc: 'Plan ongoing updates, maintenance and additional features according to the agreed support scope.' }
       ],
       standards: (
         <>
-          <ul className="font-bodyfont list-disc pl-6 my-4 space-y-2 text-base sm:text-lg text-textDescription marker:text-navTextHover">
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Stability Benchmark:</strong> Guaranteed 99.9% crash-free session rate backed by real-time automated error tracking.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Store Approval Guarantee:</strong> We resolve all review feedback directly with Apple and Google reviewers until publication.</li>
-            <li className="leading-relaxed"><strong className="font-bold text-textHeading">Post-Launch Support:</strong> 60 days of OS compatibility updates and performance monitoring included.</li>
-          </ul>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Application security and data protection measures are planned around the application?s functionality and risk profile. Depending on scope, work may include secure authentication, role-based access, permission configuration, protected data handling and appropriate testing.</p>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Deployment assistance may cover production build preparation, developer account setup guidance, app listing materials, privacy and permission configuration, testing and submission. Store approval remains subject to each marketplace?s review policies. App Store Optimization (ASO) can include guidance on listing text, screenshots and metadata.</p>
+          <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Mobile products can use subscription, e-commerce, commission, freemium, advertising, in-app purchase, licensing or booking models. Development cost and timeline depend on platforms, screens, design, features, backend, integrations, infrastructure, security, testing and approvals. We define a project estimate after understanding the requirements. Ongoing support can include bug fixes, compatibility and security updates, backend and API maintenance, monitoring, version updates and new features, as defined in the agreed support plan.</p>
+          <section id="app-store-deployment" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Play Store & App Store Deployment</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Release assistance can include developer account setup guidance, production build preparation, store listing materials, privacy and permission configuration, testing and submission support. Final approval is subject to each store?s review policies.</p></section>
+          <section id="app-store-optimization" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">App Store Optimization (ASO)</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">ASO support may include planning listing copy, screenshots and metadata to clearly explain the application to prospective users.</p></section>
+          <section id="app-monetization" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">App Monetization Models</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Possible models include subscriptions, direct e-commerce sales, commissions, freemium access, advertising, in-app purchases, business licensing and bookings. The right fit depends on the product and audience.</p></section>
+          <section id="our-portfolio" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Our Portfolio</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Our existing portfolio includes business software projects such as franchise billing and manufacturing CRM and inventory systems, alongside a hospital management system under development. These are software projects; we describe them by their actual scope and status.</p></section>
+          <section id="impact-of-work" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Impact of Work on Clients</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">A well-scoped mobile product can improve service access, connect business workflows, enable timely information and provide a foundation for future functionality. Outcomes depend on each product and its implementation.</p></section>
+          <section id="app-development-cost" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">How Much Does App Development Cost?</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Cost depends on platform requirements, screens, UI/UX, features, backend, databases, dashboards, payments, third-party APIs, infrastructure, security, testing and maintenance. We provide a project-specific quotation after understanding the requirements.</p></section>
+          <section id="app-development-timeline" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">How Long Does App Development Take?</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">A basic app may take several weeks, while complex products can take several months. Scope, integrations, testing, content readiness and approval timing all affect the schedule. We agree on milestones before development begins.</p></section>
+          <section id="why-choose-zentrix" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Why Choose Zentrix Infotech?</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">We shape each project around its business requirements, select technologies to suit the product, plan the experience and architecture together, and define scope, milestones and deliverables before development. Our work can connect applications with compatible websites and business systems.</p></section>
+          <section id="app-maintenance" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">App Maintenance & Technical Support</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Support may cover bug fixes, operating system and security updates, backend and API maintenance, performance and crash monitoring, database care, version and listing updates, integration changes, UI/UX improvements and new features. Coverage is defined by the agreed support plan.</p></section>
+          <section id="client-reviews" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Client Reviews</h3><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">Contact our team to discuss your application requirements and review relevant project experience.</p></section>
+          <section id="frequently-asked-questions" className="mt-10 scroll-mt-36"><h3 className="font-headingfont text-2xl sm:text-3xl font-bold mb-4 text-textHeading">Frequently Asked Questions</h3>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Which mobile app development company should I choose in Moradabad?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Choose a company that provides customized development, modern UI/UX, suitable technologies, scalable architecture and reliable support. Zentrix Infotech focuses on these requirements.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">How much does mobile app development cost in India?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Costs depend on features, design, platform requirements, backend functionality and integrations. We provide customized quotations after reviewing your requirements.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">How long does it take to develop a mobile application?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Basic applications may take several weeks; advanced applications may require several months. Timing depends on functionality, complexity, testing and approvals.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Do you develop customized Android and iOS applications?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Yes. We plan Android, iOS and cross-platform applications around the project?s business requirements, audience and workflows.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Which is better, Flutter or React Native?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Both can suit cross-platform projects. The appropriate choice depends on functionality, integrations, development requirements and long-term maintenance.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Can you develop an application based on my startup idea?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Yes. We can scope an MVP around essential features, then use feedback and product priorities to plan future development.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Can a mobile app connect with my website or business software?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Applications can connect with compatible websites, CRM, ERP, inventory, billing and third-party services according to technical requirements.</p></details>
+          <details className="mb-4"><summary className="font-bold text-textHeading cursor-pointer">Do you provide app maintenance after launch?</summary><p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription my-3">Maintenance and technical support can be arranged for updates, fixes, monitoring and additional features under an agreed support plan.</p></details>
+          </section>
         </>
       )
     }
   ,
-    metaTitle: "App Development | Zentrix Infotech",
-    metaDescription: "High-performance mobile applications for iOS and Android, built for fluid user experience, real-time connectivity, offline-first reliability, and rapid scaling.",
-    metaKeywords: "App Development, Native & Cross-Platform Mobile Apps, App Development services, Zentrix Infotech",
+    metaTitle: 'App Development Company in Moradabad | Zentrix Infotech',
+    metaDescription: 'Build custom Android and iOS apps with Zentrix Infotech. We deliver modern UI/UX, scalable architecture and business-focused mobile app development.',
+    metaKeywords: 'app development company Moradabad, mobile app development, Android app development, iOS app development, custom mobile applications',
   },
   'video-editing': {
     slug: "video-editing",
