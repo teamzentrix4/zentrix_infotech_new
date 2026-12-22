@@ -19,6 +19,10 @@ const productsList = [
     liveUrl: 'https://givelyf.zentrixinfotech.in/',
     buttonText: 'Open Givelyf',
     isExternal: true
+  ,
+    metaTitle: "Givelyf | Zentrix Infotech",
+    metaDescription: "A secure blood donor management system that helps healthcare teams organize donor records, blood requests, donation drives, and availability from one dashboard.",
+    metaKeywords: "Givelyf, Healthcare SaaS, Givelyf, Zentrix Infotech",
   },
   {
     id: 'zflow',
@@ -36,6 +40,10 @@ const productsList = [
     liveUrl: 'https://zflow.in/',
     buttonText: 'Visit ZFlow',
     isExternal: true
+  ,
+    metaTitle: "ZFlow | Zentrix Infotech",
+    metaDescription: "A focused workflow platform designed to help teams move work from idea to done with clear projects, tasks, and progress tracking.",
+    metaKeywords: "ZFlow, Workflow Platform, ZFlow, Zentrix Infotech",
   },
 ];
 
@@ -169,6 +177,9 @@ export default function ProductsPage() {
                       <p className="font-bodyfont text-textDescription text-xs sm:text-sm lg:text-base leading-relaxed">
                         {product.description}
                       </p>
+                      <Link href={`/products/${product.id}`} className="mt-1 inline-flex w-fit text-sm font-semibold text-navTextHover hover:underline">
+                        View product details →
+                      </Link>
 
                       {/* Feature Tags */}
                       <div className="flex flex-wrap gap-1.5 pt-2">

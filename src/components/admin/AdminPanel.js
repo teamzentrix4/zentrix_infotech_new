@@ -1,18 +1,15 @@
 ﻿'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import dynamic from 'next/dynamic';
 import AdminSection from './AdminSection';
+import AuroraLogin from './AuroraLogin';
+import ManageBlog from './ManageBlog';
+import ManageSeo from './ManageSeo';
+import ManageEmployees from './ManageEmployees';
+import AuditDashboard from './AuditDashboard';
+import ManageSitemap from './ManageSitemap';
+import ManageSiteContent from './ManageSiteContent';
 import './dashboard.css';
 import './website-menu.css';
-
-const AuroraLogin = dynamic(() => import('./AuroraLogin'));
-const ManageBlog = dynamic(() => import('./ManageBlog'));
-const ManageSeo = dynamic(() => import('./ManageSeo'));
-const ManageEmployees = dynamic(() => import('./ManageEmployees'));
-const AuditDashboard = dynamic(() => import('./AuditDashboard'));
-const ManageWebsite = dynamic(() => import('./ManageWebsite'));
-const ManageSitemap = dynamic(() => import('./ManageSitemap'));
-const ManageSiteContent = dynamic(() => import('./ManageSiteContent'));
 
 const emptyCounts = { seoPages: 0, blogs: 0, leads: 0, closedLeads: 0 };
 

@@ -156,6 +156,10 @@ export const servicesData = {
         </>
       )
     }
+  ,
+    metaTitle: "Web Development | Zentrix Infotech",
+    metaDescription: "Custom websites, high-speed web applications, and scalable digital platforms engineered with Next.js and React to engage visitors, convert leads, and accelerate",
+    metaKeywords: "Web Development, Full-Stack Web Engineering, Web Development services, Zentrix Infotech",
   },
 
   'app-development': {
@@ -276,6 +280,10 @@ export const servicesData = {
         </>
       )
     }
+  ,
+    metaTitle: "App Development | Zentrix Infotech",
+    metaDescription: "High-performance mobile applications for iOS and Android, built for fluid user experience, real-time connectivity, offline-first reliability, and rapid scaling.",
+    metaKeywords: "App Development, Native & Cross-Platform Mobile Apps, App Development services, Zentrix Infotech",
   },
   'video-editing': {
     slug: 'video-editing',
@@ -393,6 +401,10 @@ export const servicesData = {
         </>
       )
     }
+  ,
+    metaTitle: "Video Editing | Zentrix Infotech",
+    metaDescription: "High-retention promo videos, product walkthroughs, social media reels, and dynamic motion graphics tailored to grab attention, build recall, and drive conversio",
+    metaKeywords: "Video Editing, Video Production & Motion Graphics, Video Editing services, Zentrix Infotech",
   },
 
   'branding': {
@@ -510,6 +522,10 @@ export const servicesData = {
         </>
       )
     }
+  ,
+    metaTitle: "Branding & Identity | Zentrix Infotech",
+    metaDescription: "Distinctive, timeless visual identities that command authority, inspire customer trust, and set your business apart across digital, print, and physical touchpoi",
+    metaKeywords: "Branding & Identity, Brand Identity & Strategy, Branding & Identity services, Zentrix Infotech",
   },
 
   'mvp-development': {
@@ -628,6 +644,10 @@ export const servicesData = {
         </>
       )
     }
+  ,
+    metaTitle: "MVP Development | Zentrix Infotech",
+    metaDescription: "Launch your software concept into a fully functioning, market-ready MVP in just 14 days, complete with authentication, payments, database, and analytics.",
+    metaKeywords: "MVP Development, Rapid Startup Prototyping, MVP Development services, Zentrix Infotech",
   }
   ,
   'software-development': {
@@ -745,6 +765,10 @@ export const servicesData = {
         </>
       )
     }
+  ,
+    metaTitle: "Software Development | Zentrix Infotech",
+    metaDescription: "Custom cloud software, mission-critical internal automation, and scalable microservices architectures engineered to streamline operations, cut overhead, and acc",
+    metaKeywords: "Software Development, Enterprise Engineering & Custom Systems, Software Development services, Zentrix Infotech",
   },
 
   'digital-marketing': {
@@ -862,6 +886,10 @@ export const servicesData = {
         </>
       )
     }
+  ,
+    metaTitle: "Digital Marketing | Zentrix Infotech",
+    metaDescription: "High-ROI paid advertising, search engine dominance, high-impact social media, and conversion rate optimization designed to generate qualified pipeline and scale",
+    metaKeywords: "Digital Marketing, Omnichannel Performance & Revenue Growth, Digital Marketing services, Zentrix Infotech",
   },
 
   'digital-marketing/seo': {
@@ -1017,6 +1045,10 @@ export const servicesData = {
         </>
       )
     }
+  ,
+    metaTitle: "Search Engine Optimization (SEO) | Zentrix Infotech",
+    metaDescription: "Technical SEO excellence, semantic search architecture, authoritative backlink acquisition, and high-intent content strategy engineered to rank #1 on Google and",
+    metaKeywords: "Search Engine Optimization (SEO), Organic Search & Technical Authority, Search Engine Optimization (SEO) services, Zentrix Infotech",
   },
 
   'digital-marketing/social-media-optimization': {
@@ -1133,6 +1165,10 @@ export const servicesData = {
         </>
       )
     }
+  ,
+    metaTitle: "Social Media Optimization (SMO) | Zentrix Infotech",
+    metaDescription: "High-impact visual creative, strategic viral short-form video pacing, community engagement systems, and executive profile branding across LinkedIn, Instagram, X",
+    metaKeywords: "Social Media Optimization (SMO), Social Brand Amplification & Viral Growth, Social Media Optimization (SMO) services, Zentrix Infotech",
   },
 
   'digital-marketing/ads-management': {
@@ -1249,6 +1285,10 @@ export const servicesData = {
         </>
       )
     }
+  ,
+    metaTitle: "Ads Management (PPC & Meta Ads) | Zentrix Infotech",
+    metaDescription: "High-converting Google Search, Meta Ads (Instagram & Facebook), and LinkedIn ad campaigns engineered with deep audience segmentation, continuous creative testin",
+    metaKeywords: "Ads Management (PPC & Meta Ads), Paid Media & High-ROAS Performance Marketing, Ads Management (PPC & Meta Ads) services, Zentrix Infotech",
   },
 
   'video-shoot-editing': {
@@ -1365,6 +1405,10 @@ export const servicesData = {
         </>
       )
     }
+  ,
+    metaTitle: "Video Shoot & Editing | Zentrix Infotech",
+    metaDescription: "Professional on-location video shooting, multi-camera corporate setups, cinema-grade color grading, sound design, and viral short-form social editing tailored t",
+    metaKeywords: "Video Shoot & Editing, Cinematography, Production & High-Retention Editing, Video Shoot & Editing services, Zentrix Infotech",
   }
 };
 
