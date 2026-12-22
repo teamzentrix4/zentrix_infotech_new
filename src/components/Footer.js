@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { servicesNavConfig } from './NavServicesDropdown';
 
-// The footer uses its own mobile light/dark surface; lg: keeps the desktop styling unchanged.
-const linkClass = 'group inline-flex w-fit items-center gap-2 font-bodyfont text-sm leading-6 text-[#525252] dark:text-[#adadad] lg:text-textDescription transition-all duration-300 hover:translate-x-1 hover:text-[#56e6ef] dark:hover:text-[#a8f4f9]';
+const linkClass = 'group inline-flex w-fit items-center gap-2 font-bodyfont text-sm leading-6 text-textDescription transition-all duration-300 hover:translate-x-1 hover:text-navTextHover';
 const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/zentrixinfotech', icon: 'linkedin' },
   { label: 'Instagram', href: 'https://www.instagram.com/zentrixinfotech/', icon: 'instagram' },
@@ -39,7 +38,7 @@ export default function Footer() {
   const pathname = usePathname();
 
   return (
-    <footer className="relative mt-20 overflow-hidden border-t border-border bg-white text-[#212121] dark:bg-[#0b0d0d] dark:text-white lg:bg-white lg:text-textHeading dark:lg:bg-[#0b0d0d] dark:lg:text-textHeading">
+    <footer className="relative mt-0 lg:mt-20 overflow-hidden border-t border-border bg-background text-textHeading">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#56e6ef]/80 to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-1/3 hidden h-96 w-96 rounded-full bg-[#56e6ef]/15 blur-3xl lg:block" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-28 bottom-0 hidden h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl lg:block" />
@@ -90,16 +89,16 @@ export default function Footer() {
         </div>
         <div className="flex flex-col gap-3 pt-3 font-bodyfont text-xs text-textDescription sm:flex-row sm:items-center sm:justify-between lg:pt-6"><p>&copy; {new Date().getFullYear()} Zentrix Infotech LLP.   All rights reserved.</p></div>
       </div>
-      <div className="relative flex min-h-[247px] flex-col items-center justify-center bg-[#f8fefe] px-4 py-12 text-[#202d2e] dark:bg-[#071516] dark:text-white lg:hidden">
-        <p className="font-bodyfont text-sm font-normal tracking-wide text-[#657878] dark:text-[#a1b8b9]">FOLLOW US ON</p>
+      <div className="relative flex flex-col items-center justify-center bg-background px-4 py-8 text-textHeading lg:hidden">
+        <p className="font-bodyfont text-sm font-normal tracking-wide text-textDescription">FOLLOW US ON</p>
         <div className="mt-4 flex items-center gap-4">
           {mobileSocialLinks.map((social) => (
-            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow Zentrix Infotech on ${social.label}`} className="grid h-11 w-11 place-items-center rounded-[9px] border border-[#d9e6e7] bg-white text-[#5a6b6b] transition hover:border-[#56e6ef] hover:bg-[#56e6ef]/15 hover:text-[#56e6ef] dark:border-[#2b494b] dark:bg-[#0b1d1f] dark:text-[#bfcecf] dark:hover:text-white">
+            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow Zentrix Infotech on ${social.label}`} className="grid h-11 w-11 place-items-center rounded-[9px] border border-border bg-cardBg text-textDescription transition hover:border-navTextHover hover:bg-navTextHover/10 hover:text-navTextHover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navTextHover">
               <SocialIcon type={social.icon} />
             </a>
           ))}
         </div>
-        <p className="mt-4 font-bodyfont text-xs text-[#465858] dark:text-[#edf4f4]">© {new Date().getFullYear()}. All Rights Reserved By Zentrix Infotech LLP</p>
+        <p className="mt-4 text-center font-bodyfont text-xs text-textDescription">© {new Date().getFullYear()}. All Rights Reserved By Zentrix Infotech LLP</p>
       </div>
     </footer>
   );

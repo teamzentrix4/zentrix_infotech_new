@@ -8,6 +8,22 @@ import PortfolioSection from '@/components/PortfolioSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import FAQSection from '@/components/FAQSection';
 
+export async function generateMetadata(_props, parent) {
+  const inherited = await parent;
+  const title = 'Zentrix Infotech';
+
+  return {
+    title: { absolute: title },
+    openGraph: {
+      ...inherited.openGraph,
+      title,
+      siteName: title,
+      url: 'https://www.zentrixinfotech.com',
+    },
+    twitter: { ...inherited.twitter, title },
+  };
+}
+
 export default function Home() {
   return (
     <div className="flex flex-col items-center w-full font-headingfont bg-background text-textHeading relative transition-all duration-200">
