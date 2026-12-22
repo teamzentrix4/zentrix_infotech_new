@@ -105,7 +105,7 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
   const isFullBanner = ['digital-marketing/seo', 'digital-marketing/ads-management', 'digital-marketing/social-media-optimization'].includes(service?.slug);
   const displayPreviousWork = showPreviousWork && !isAppDev && service?.hidePreviousWork !== true;
   const displayImpact = showImpact && !isAppDev && service?.hideImpact !== true;
-  const impactMetrics = IMPACT_METRICS[serviceKey] || IMPACT_METRICS[service?.slug] || IMPACT_METRICS.default;
+  const impactMetrics = service?.metrics || IMPACT_METRICS[serviceKey] || IMPACT_METRICS[service?.slug] || IMPACT_METRICS.default;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -287,13 +287,13 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                 <div className="w-full flex flex-col gap-8">
                   <div>
                     <span className="text-xs uppercase tracking-wider font-bold text-navTextHover font-headingfont">
-                      Measurable Outcomes
+                      {service.impact?.badge || 'Measurable Outcomes'}
                     </span>
                     <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-textHeading font-headingfont mt-1">
-                      Impact of Work on Clients
+                      {service.impact?.title || 'Impact of Work on Clients'}
                     </h2>
                     <p className="font-bodyfont text-sm sm:text-base text-textDescription mt-1 max-w-[48rem]">
-                      We engineer for quantifiable business outcomes — higher customer conversions, faster platform performance, and verified ROI.
+                      {service.impact?.description || 'We engineer for quantifiable business outcomes — higher customer conversions, faster platform performance, and verified ROI.'}
                     </p>
                   </div>
 
@@ -485,14 +485,14 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                         </p>
 
                         {(service.sections.whatWeDeliver || service.sections.deliverables || []).map((deliv) => (
-                          <div key={deliv.id}>
+                          <div key={deliv.id} className={['video-editing', 'video-shoot-editing'].includes(service.slug) ? 'border border-border bg-cardBg rounded-xl p-5 sm:p-6 mb-4' : undefined}>
                             <h3
                               id={deliv.id}
                               className="font-headingfont text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mt-8 mb-3 text-textHeading tracking-tight scroll-mt-36"
                             >
                               {deliv.title}
                             </h3>
-                            <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
+                            <p className={`font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6 ${['video-editing', 'video-shoot-editing'].includes(service.slug) ? 'whitespace-pre-line' : ''}`}>
                               {deliv.desc}
                             </p>
                           </div>
