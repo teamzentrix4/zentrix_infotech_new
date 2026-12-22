@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
+import ClientLogosMarquee from '@/components/ClientLogosMarquee';
+import TestimonialsSection from '@/components/TestimonialsSection';
 import BareillyFaq from './BareillyFaq';
+import BareillyIndustries from './BareillyIndustries';
+import BareillyWhyChooseUs from './BareillyWhyChooseUs';
 import BareillySeoDirectory from './BareillySeoDirectory';
 import seoCategories from '@/lib/bareillySeoLinks.json';
 import './bareilly.css';
@@ -37,24 +41,24 @@ export const metadata = {
 
 const services = [
   {
-    title: 'Digital Marketing & Lead Generation',
-    description: 'Result-driven SEO, Google Ads, Meta Ads, social media and WhatsApp campaigns built to bring qualified enquiries across Bareilly.',
-    href: '/bareilly/digital-marketing-agency-in-bareilly',
+    title: 'Custom Software Development',
+    description: 'Purpose-built business tools, portals and integrations designed around the way your team works.',
+    href: '/services/software-development',
   },
   {
     title: 'Website & E-commerce Development',
-    description: 'Fast, responsive business websites and online stores that make it easier for customers to discover, trust and contact your brand.',
-    href: '/bareilly/website-development-company-in-bareilly',
+    description: 'Fast, responsive websites and online stores that make it easier for customers to discover, trust and contact your brand.',
+    href: '/services/web-development',
   },
   {
-    title: 'Mobile App Development & ASO',
-    description: 'User-focused Android and cross-platform apps backed by app store optimization to drive downloads and retention.',
-    href: '/bareilly/mobile-app-development-in-bareilly',
+    title: 'Mobile App Development',
+    description: 'User-focused Android and cross-platform apps planned for real customer and business needs.',
+    href: '/services/app-development',
   },
   {
-    title: 'Branding, UI/UX & Video Marketing',
-    description: 'Distinctive brand identities, graphic design, intuitive interfaces and engaging video content that stand out online.',
-    href: '/bareilly/branding-agency-in-bareilly',
+    title: 'SEO & Digital Marketing',
+    description: 'Practical search, social and paid marketing campaigns to improve visibility and bring more qualified enquiries.',
+    href: '/services/digital-marketing',
   },
 ];
 
@@ -123,6 +127,10 @@ export default function BareillyPage() {
         </div>
       </header>
 
+      <div className="bareilly-trusted-strip">
+        <ClientLogosMarquee />
+      </div>
+
       <div className="bareilly-breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Bareilly</span>
       </div>
@@ -164,11 +172,7 @@ export default function BareillyPage() {
               <Link href="#bareilly-consultation" className="bareilly-button">Book a free consultation</Link>
               <a href="https://wa.me/916397036898" target="_blank" rel="noopener noreferrer" className="bareilly-button bareilly-button-secondary">Chat on WhatsApp</a>
             </div>
-            <div className="bareilly-stats" aria-label="Bareilly service page directory">
-              <div><strong>{totalCategories}</strong><span>service categories</span></div>
-              <div><strong>{totalPages}</strong><span>Bareilly SEO pages</span></div>
-              <div><strong>Local to global</strong><span>business growth</span></div>
-            </div>
+
           </article>
 
           <div className="bareilly-long-content">
@@ -190,6 +194,10 @@ export default function BareillyPage() {
               </div>
             </section>
 
+            <BareillyWhyChooseUs />
+
+            <BareillyIndustries />
+
             <section className="bareilly-directory" aria-labelledby="bareilly-directory-title">
               <div className="bareilly-section-heading">
                 <span className="bareilly-kicker">EXPLORE LOCAL SERVICES</span>
@@ -197,14 +205,6 @@ export default function BareillyPage() {
                 <p>Browse our dedicated pages for digital marketing, SEO, social media, paid ads, web &amp; app development, branding and more.</p>
               </div>
               <BareillySeoDirectory categories={seoCategories} />
-            </section>
-
-            <section className="bareilly-section bareilly-faq">
-              <div className="bareilly-section-heading">
-                <span className="bareilly-kicker">COMMON QUESTIONS</span>
-                <h2>Frequently Asked Questions</h2>
-              </div>
-              <BareillyFaq faqs={faqs} />
             </section>
           </div>
 
@@ -216,6 +216,20 @@ export default function BareillyPage() {
           </aside>
         </div>
       </main>
+
+      <div className="bareilly-reviews-strip">
+        <TestimonialsSection />
+      </div>
+
+      <div className="bareilly-main">
+        <section className="bareilly-section bareilly-faq">
+          <div className="bareilly-section-heading">
+            <span className="bareilly-kicker">COMMON QUESTIONS</span>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <BareillyFaq faqs={faqs} />
+        </section>
+      </div>
     </div>
   );
 }

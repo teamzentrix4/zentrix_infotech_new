@@ -913,26 +913,36 @@ html:has(.intro-overlay) {
 }
 
 .animate-scroll-up {
-  animation: scrollUp 24s linear infinite;
+  animation: scrollUp 70s linear infinite;
 }
 
-.animate-scroll-up:hover {
+.animate-scroll-up:hover,
+.animate-scroll-up:focus-within,
+.group:hover > .animate-scroll-up,
+.animate-scroll-up[data-paused="true"] {
   animation-play-state: paused;
 }
 
 .animate-scroll-down {
-  animation: scrollDown 24s linear infinite;
+  animation: scrollDown 70s linear infinite;
 }
 
-.animate-scroll-down:hover {
+.animate-scroll-down:hover,
+.animate-scroll-down:focus-within,
+.group:hover > .animate-scroll-down,
+.animate-scroll-down[data-paused="true"] {
   animation-play-state: paused;
 }
 
 .animate-scroll-left {
-  animation: scrollLeft 25s linear infinite;
+  animation: scrollLeft 70s linear infinite;
 }
 
-.animate-scroll-left:hover {
+.animate-scroll-left:hover,
+.animate-scroll-left:focus-within,
+.animate-scroll-left:active,
+.group:hover > .animate-scroll-left,
+.animate-scroll-left[data-paused="true"] {
   animation-play-state: paused;
 }
 
@@ -1185,6 +1195,10 @@ pre, code { overflow-wrap: anywhere; }
   .mobile-marquee .animate-marquee-left:hover,
   .mobile-marquee:hover .animate-marquee-right,
   .mobile-marquee .animate-scroll-left:hover { animation-play-state: running; }
+  .mobile-marquee .animate-scroll-left:active,
+  .mobile-marquee .animate-scroll-left[data-paused="true"],
+  .animate-scroll-up[data-paused="true"],
+  .animate-scroll-down[data-paused="true"] { animation-play-state: paused; }
 }
 
 @media (prefers-reduced-motion: reduce) {

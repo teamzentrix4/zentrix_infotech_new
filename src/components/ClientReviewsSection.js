@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useRef } from 'react';
 import CLIENT_REVIEWS from '@/lib/clientReviews';
 
 function initials(name) {
@@ -25,9 +26,24 @@ export function ClientReviewCard({ review, className = '' }) {
 }
 
 export default function ClientReviewsSection({ reviews = CLIENT_REVIEWS, title = 'See What Our Clients Say', description = 'Remarkable stories that showcase the magic of collaboration and shared success!', id = 'client-reviews' }) {
+  const [tapPaused, setTapPaused] = useState(false);
+  const lastPointerType = useRef('mouse');
   const col1Reviews = reviews.filter((_, index) => index % 3 === 0);
   const col2Reviews = reviews.filter((_, index) => index % 3 === 1);
   const col3Reviews = reviews.filter((_, index) => index % 3 === 2);
+
+  function handlePointerDown(event) {
+    lastPointerType.current = event.pointerType || 'mouse';
+  }
+
+  function handleTapToggle() {
+    if (lastPointerType.current === 'touch' || lastPointerType.current === 'pen') {
+      setTapPaused((current) => !current);
+    }
+  }
+
+  const pausedAttr = tapPaused ? 'true' : undefined;
+
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="sl-testimonial relative w-full flex flex-col justify-between items-center gap-12 my-14 xxxs:my-10 xxs:my-12 xs:my-14 sm:my-10 xl:gap-16 xl:my-16 2xl:my-20 2xl:gap-20">
       <div className="scroll-reveal w-full flex flex-col items-center">
@@ -40,12 +56,22 @@ export default function ClientReviewsSection({ reviews = CLIENT_REVIEWS, title =
         </div>
       </div>
       <div className="w-10/12 xxxs:w-11/12 md:w-10/12 xl:max-w-[1100px] 2xl:max-w-[1200px]">
-        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6 h-[680px] px-8 py-6 -mx-8 overflow-hidden testimonials-mask-y">
-          <div className="flex flex-col group overflow-visible"><div className="flex flex-col gap-6 animate-scroll-up py-2">{[...col1Reviews, ...col1Reviews].map((review, index) => <ClientReviewCard key={`c1-${review.id}-${index}`} review={review} />)}</div></div>
-          <div className="flex flex-col group overflow-visible"><div className="flex flex-col gap-6 animate-scroll-down py-2">{[...col2Reviews, ...col2Reviews].map((review, index) => <ClientReviewCard key={`c2-${review.id}-${index}`} review={review} />)}</div></div>
-          <div className="hidden lg:flex flex-col group overflow-visible"><div className="flex flex-col gap-6 animate-scroll-up py-2">{[...col3Reviews, ...col3Reviews].map((review, index) => <ClientReviewCard key={`c3-${review.id}-${index}`} review={review} />)}</div></div>
+        <div
+          className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6 h-[680px] px-8 py-6 -mx-8 overflow-hidden testimonials-mask-y"
+          onPointerDown={handlePointerDown}
+          onClick={handleTapToggle}
+        >
+          <div className="flex flex-col group overflow-visible"><div data-paused={pausedAttr} className="flex flex-col gap-6 animate-scroll-up py-2">{[...col1Reviews, ...col1Reviews].map((review, index) => <ClientReviewCard key={`c1-${review.id}-${index}`} review={review} />)}</div></div>
+          <div className="flex flex-col group overflow-visible"><div data-paused={pausedAttr} className="flex flex-col gap-6 animate-scroll-down py-2">{[...col2Reviews, ...col2Reviews].map((review, index) => <ClientReviewCard key={`c2-${review.id}-${index}`} review={review} />)}</div></div>
+          <div className="hidden lg:flex flex-col group overflow-visible"><div data-paused={pausedAttr} className="flex flex-col gap-6 animate-scroll-up py-2">{[...col3Reviews, ...col3Reviews].map((review, index) => <ClientReviewCard key={`c3-${review.id}-${index}`} review={review} />)}</div></div>
         </div>
-        <div className="mobile-marquee sm:hidden w-full overflow-hidden testimonials-mask-x py-6 px-4"><div className="flex gap-4 animate-scroll-left w-max">{[...reviews, ...reviews].map((review, index) => <div key={`mob-${review.id}-${index}`} aria-hidden={index >= reviews.length || undefined} className="w-[min(290px,76vw)] flex-shrink-0"><ClientReviewCard review={review} /></div>)}</div></div>
+        <div
+          className="mobile-marquee sm:hidden w-full overflow-hidden testimonials-mask-x py-6 px-4"
+          onPointerDown={handlePointerDown}
+          onClick={() => setTapPaused((current) => !current)}
+        >
+          <div data-paused={pausedAttr} className="flex gap-4 animate-scroll-left w-max">{[...reviews, ...reviews].map((review, index) => <div key={`mob-${review.id}-${index}`} aria-hidden={index >= reviews.length || undefined} className="w-[min(290px,76vw)] flex-shrink-0"><ClientReviewCard review={review} /></div>)}</div>
+        </div>
       </div>
     </section>
   );
