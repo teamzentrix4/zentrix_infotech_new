@@ -911,6 +911,35 @@ html:has(.intro-overlay) {
   animation-play-state: paused;
 }
 
+@keyframes markets-network-drift {
+  0%, 100% { transform: translate3d(-2%, 0, 0) scale(1); opacity: .5; }
+  50% { transform: translate3d(2%, -4%, 0) scale(1.04); opacity: 1; }
+}
+
+@keyframes markets-network-pulse {
+  0%, 100% { transform: scale(.8); opacity: .35; box-shadow: 0 0 0 0 rgba(86, 230, 239, .25); }
+  50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 0 10px rgba(86, 230, 239, 0); }
+}
+
+.markets-network { background: radial-gradient(circle at 50% 50%, rgba(0, 229, 255, .11), transparent 45%), #0b171b; }
+.markets-network-grid { background-image: linear-gradient(rgba(86, 230, 239, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(86, 230, 239, .08) 1px, transparent 1px); background-size: 34px 34px; animation: markets-network-drift 9s ease-in-out infinite; }
+.markets-world-map { color: rgba(120, 212, 223, .2); opacity: .95; animation: markets-network-drift 12s ease-in-out infinite; }
+.markets-map-land { color: rgba(93, 187, 202, .2); }
+.markets-map-routes { color: rgba(168, 244, 249, .75); }
+.markets-map-points { color: #56e6ef; filter: drop-shadow(0 0 8px rgba(86, 230, 239, .95)); }
+.markets-network-line { position: absolute; height: 1px; width: 70%; background: linear-gradient(90deg, transparent, rgba(168, 244, 249, .7), transparent); transform-origin: center; animation: markets-network-drift 7s ease-in-out infinite; }
+.markets-network-line-one { left: 5%; top: 42%; transform: rotate(9deg); }
+.markets-network-line-two { right: 5%; top: 62%; transform: rotate(-10deg); animation-delay: -3s; }
+.markets-network-node { position: absolute; z-index: 1; height: 8px; width: 8px; border-radius: 999px; background: #56e6ef; animation: markets-network-pulse 3s ease-in-out infinite; }
+.markets-network-node-one { left: 19%; top: 28%; }
+.markets-network-node-two { right: 24%; top: 54%; animation-delay: -1s; }
+.markets-network-node-three { left: 68%; bottom: 18%; animation-delay: -2s; }
+.markets-chip { animation: markets-network-pulse 4s ease-in-out infinite; animation-fill-mode: both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .markets-network-grid, .markets-network-line, .markets-network-node, .markets-chip { animation: none; }
+}
+
 .animate-scroll-up {
   animation: scrollUp 24s linear infinite;
 }
