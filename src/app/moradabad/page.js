@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
+import ClientLogosMarquee from '@/components/ClientLogosMarquee';
+import TestimonialsSection from '@/components/TestimonialsSection';
 import MoradabadFaq from './MoradabadFaq';
+import MoradabadIndustries from './MoradabadIndustries';
+import MoradabadWhyChooseUs from './MoradabadWhyChooseUs';
 import MoradabadSeoDirectory from './MoradabadSeoDirectory';
 import seoCategories from '@/lib/moradabadSeoLinks.json';
 import './moradabad.css';
@@ -119,6 +123,10 @@ export default function MoradabadPage() {
         </div>
       </header>
 
+      <div className="moradabad-trusted-strip">
+        <ClientLogosMarquee />
+      </div>
+
       <div className="moradabad-breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Moradabad</span>
       </div>
@@ -160,11 +168,7 @@ export default function MoradabadPage() {
               <Link href="#moradabad-consultation" className="moradabad-button">Book a free consultation</Link>
               <a href="https://wa.me/916397036898" target="_blank" rel="noopener noreferrer" className="moradabad-button moradabad-button-secondary">Chat on WhatsApp</a>
             </div>
-            <div className="moradabad-stats" aria-label="Moradabad service page directory">
-              <div><strong>15</strong><span>service categories</span></div>
-              <div><strong>476</strong><span>Moradabad SEO pages</span></div>
-              <div><strong>Local to global</strong><span>business growth</span></div>
-            </div>
+
           </article>
 
           <div className="moradabad-long-content">
@@ -186,6 +190,10 @@ export default function MoradabadPage() {
               </div>
             </section>
 
+            <MoradabadWhyChooseUs />
+
+            <MoradabadIndustries />
+
             <section className="moradabad-directory" aria-labelledby="moradabad-directory-title">
               <div className="moradabad-section-heading">
                 <span className="moradabad-kicker">EXPLORE LOCAL SERVICES</span>
@@ -193,14 +201,6 @@ export default function MoradabadPage() {
                 <p>Browse our dedicated pages for software, websites, apps, marketing and more.</p>
               </div>
               <MoradabadSeoDirectory categories={seoCategories} />
-            </section>
-
-            <section className="moradabad-section moradabad-faq">
-              <div className="moradabad-section-heading">
-                <span className="moradabad-kicker">COMMON QUESTIONS</span>
-                <h2>Frequently Asked Questions</h2>
-              </div>
-              <MoradabadFaq faqs={faqs} />
             </section>
           </div>
 
@@ -212,6 +212,20 @@ export default function MoradabadPage() {
           </aside>
         </div>
       </main>
+
+      <div className="moradabad-reviews-strip">
+        <TestimonialsSection />
+      </div>
+
+      <div className="moradabad-main">
+        <section className="moradabad-section moradabad-faq">
+          <div className="moradabad-section-heading">
+            <span className="moradabad-kicker">COMMON QUESTIONS</span>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <MoradabadFaq faqs={faqs} />
+        </section>
+      </div>
     </div>
   );
 }

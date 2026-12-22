@@ -89,11 +89,17 @@
   font: 400 17px/1.65 Lato, Arial, sans-serif;
 }
 
-.moradabad-hero-actions,
-.moradabad-actions {
+.moradabad-hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 12px;
+}
+
+.moradabad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
   gap: 12px;
 }
 
@@ -143,15 +149,28 @@
   color: #071315;
 }
 
+.moradabad-trusted-strip {
+  width: 100%;
+  padding: 12px 0 4px;
+  border-bottom: 1px solid rgb(var(--border));
+  background: rgb(var(--background));
+}
+
+.moradabad-trusted-strip .trustedSlider-5 {
+  margin: 18px auto;
+}
+
 .moradabad-breadcrumb {
   display: flex;
   width: min(1120px, 88%);
   align-items: center;
+  justify-content: flex-start;
   gap: 10px;
   margin: 0 auto;
   padding: 13px 0;
   color: rgb(var(--text-description));
   font: 400 12px/1.4 Lato, Arial, sans-serif;
+  text-align: left;
 }
 
 .moradabad-breadcrumb a {
@@ -175,6 +194,7 @@
   grid-column: 1;
   grid-row: 1;
   padding: 38px 0 48px;
+  text-align: left;
 }
 
 .moradabad-intro h2,
@@ -250,18 +270,180 @@
   font-size: 14px;
 }
 
-.moradabad-section { padding: 48px 0; border-top: 1px solid rgb(var(--border)); }
-.moradabad-section-heading { max-width: 720px; margin-bottom: 25px; }
+.moradabad-section { padding: 48px 0; border-top: 1px solid rgb(var(--border)); text-align: left; }
+.moradabad-section-heading { max-width: 720px; margin-bottom: 25px; text-align: left; }
 .moradabad-section-heading h2 { margin-bottom: 10px; }
 .moradabad-section-heading > p { margin: 0; }
 .moradabad-service-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
-.moradabad-service-card { min-height: 205px; padding: 24px; border: 1px solid rgb(var(--border)); border-radius: 13px; background: rgb(var(--card-bg)); transition: transform .2s ease, border-color .2s ease; }
+.moradabad-service-card { display: flex; min-height: 205px; flex-direction: column; align-items: flex-start; padding: 24px; border: 1px solid rgb(var(--border)); border-radius: 13px; background: rgb(var(--card-bg)); text-align: left; transition: transform .2s ease, border-color .2s ease; }
 .moradabad-service-card:hover { transform: translateY(-3px); border-color: var(--moradabad-accent); }
 .moradabad-service-number { color: var(--moradabad-accent); font: 700 11px/1 Lato, Arial, sans-serif; letter-spacing: .12em; }
 .moradabad-service-card h3 { margin: 14px 0 8px; font-size: 21px; line-height: 1.2; }
 .moradabad-service-card p { margin: 0 0 18px; color: rgb(var(--text-description)); font: 400 13px/1.65 Lato, Arial, sans-serif; }
-.moradabad-service-card a { color: var(--moradabad-accent); font: 700 12px/1.4 Lato, Arial, sans-serif; text-decoration: none; }
+.moradabad-service-card a { margin-top: auto; color: var(--moradabad-accent); font: 700 12px/1.4 Lato, Arial, sans-serif; text-decoration: none; }
 .moradabad-service-card a:hover { text-decoration: underline; }
+
+.moradabad-form-card { text-align: left; }
+
+.moradabad-industry-card {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-color: rgba(86, 230, 239, .14);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(86, 230, 239, .09), transparent 58%),
+    rgb(var(--card-bg));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .2);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.moradabad-industry-card p {
+  margin-bottom: 0;
+}
+
+.moradabad-industry-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(86, 230, 239, .55);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .28), 0 0 0 1px rgba(86, 230, 239, .12);
+}
+
+.moradabad-industry-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.moradabad-industry-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border: 1px solid rgba(86, 230, 239, .24);
+  border-radius: 10px;
+  color: var(--moradabad-accent);
+  background: rgba(86, 230, 239, .08);
+}
+
+.moradabad-industry-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.moradabad-industry-card h3 {
+  margin-top: 16px;
+}
+
+.moradabad-industry-desc-mobile {
+  display: none;
+}
+
+.moradabad-why-layout {
+  display: grid;
+  grid-template-columns: minmax(215px, 0.85fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 48px);
+}
+
+.moradabad-why-intro {
+  text-align: left;
+}
+
+.moradabad-why-intro h2 {
+  margin: 14px 0 0;
+  color: rgb(var(--text-heading));
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+
+.moradabad-why-intro h2 span {
+  display: block;
+  color: var(--moradabad-accent);
+}
+
+.moradabad-why-divider {
+  display: block;
+  width: 52px;
+  height: 2px;
+  margin: 20px 0;
+  background: var(--moradabad-accent);
+}
+
+.moradabad-why-intro p {
+  margin: 0 0 24px;
+  color: rgb(var(--text-description));
+  font: 400 14px/1.75 Lato, Arial, sans-serif;
+}
+
+.moradabad-why-cta {
+  padding: 13px 20px;
+}
+
+.moradabad-why-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgb(var(--border));
+}
+
+.moradabad-why-item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 20px;
+  align-items: start;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgb(var(--border));
+  transition: border-color .2s ease;
+}
+
+.moradabad-why-item:hover {
+  border-bottom-color: rgba(86, 230, 239, .5);
+}
+
+.moradabad-why-number {
+  padding-top: 3px;
+  color: var(--moradabad-accent);
+  font: 700 12px/1.2 Lato, Arial, sans-serif;
+  letter-spacing: .06em;
+}
+
+.moradabad-why-content {
+  min-width: 0;
+}
+
+.moradabad-why-content h3 {
+  margin: 0 0 6px;
+  color: rgb(var(--text-heading));
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: color .2s ease;
+}
+
+.moradabad-why-item:hover .moradabad-why-content h3 {
+  color: var(--moradabad-accent);
+}
+
+.moradabad-why-content p {
+  margin: 0;
+  color: rgb(var(--text-description));
+  font: 400 13.5px/1.65 Lato, Arial, sans-serif;
+}
+
+.moradabad-why-arrow {
+  padding-top: 2px;
+  color: var(--moradabad-accent);
+  font: 400 16px/1 Arial, sans-serif;
+  text-align: right;
+  transition: transform .2s ease;
+}
+
+.moradabad-why-item:hover .moradabad-why-arrow {
+  transform: translate(2px, -2px);
+}
 
 .moradabad-faq-list { border-bottom: 1px solid rgb(var(--border)); }
 .moradabad-faq-item { border-top: 1px solid rgb(var(--border)); }
@@ -287,7 +469,14 @@
 .moradabad-faq-answer p { max-width: 820px; margin: 0 0 18px; color: rgb(var(--text-description)); font: 400 14px/1.7 Lato, Arial, sans-serif; }
 .moradabad-faq-answer[hidden] { display: none; }
 
-.moradabad-directory { padding: 48px 0 0; border-top: 1px solid rgb(var(--border)); }
+.moradabad-directory { padding: 48px 0 48px; border-top: 1px solid rgb(var(--border)); }
+.moradabad-reviews-strip {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 0;
+  border-top: 1px solid rgb(var(--border));
+  background: rgb(var(--background));
+}
 .moradabad-category-list { display: grid; gap: 10px; }
 .moradabad-category { scroll-margin-top: 110px; overflow: hidden; border: 1px solid rgb(var(--border)); border-radius: 12px; background: rgb(var(--card-bg)); }
 .moradabad-category h3 { margin: 0; font-size: 17px; line-height: 1.3; }
@@ -321,7 +510,8 @@
   .moradabad-page { padding-bottom: 45px; }
   .moradabad-hero { min-height: 430px; }
   .moradabad-hero-content, .moradabad-breadcrumb, .moradabad-main { width: min(100% - 36px, 540px); }
-  .moradabad-hero-content { padding: 66px 0 55px; }
+  .moradabad-hero-content { padding: 66px 0 55px; align-items: flex-start; text-align: left; }
+  .moradabad-hero-actions, .moradabad-actions { justify-content: flex-start; }
   .moradabad-hero h1 { font-size: clamp(36px, 9vw, 54px); }
   .moradabad-hero p { font-size: 15px; }
   .moradabad-page-layout { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto; }
@@ -331,14 +521,36 @@
   .moradabad-section, .moradabad-directory { padding-top: 42px; }
   .moradabad-service-grid { grid-template-columns: 1fr; }
   .moradabad-service-card { min-height: 0; }
+  .moradabad-industries-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .moradabad-industry-card { min-height: 0; padding: 15px 14px; border-radius: 14px; }
+  .moradabad-industry-icon { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px; }
+  .moradabad-industry-icon svg { width: 17px; height: 17px; }
+  .moradabad-industry-card .moradabad-service-number { font-size: 10px; opacity: .82; }
+  .moradabad-industry-card h3 { margin: 12px 0 6px; font-size: 15px; line-height: 1.2; letter-spacing: -.01em; }
+  .moradabad-industry-desc-desktop { display: none; }
+  .moradabad-industry-desc-mobile {
+    display: block;
+    margin: 0;
+    color: rgb(var(--text-description));
+    font: 400 11.5px/1.45 Lato, Arial, sans-serif;
+  }
+  .moradabad-why-layout { grid-template-columns: 1fr; gap: 28px; }
+  .moradabad-why-intro h2 { font-size: clamp(28px, 7.5vw, 34px); }
+  .moradabad-why-item { grid-template-columns: 28px minmax(0, 1fr) 16px; gap: 10px; padding: 17px 0; }
+  .moradabad-why-content h3 { font-size: 17px; }
+  .moradabad-why-content p { font-size: 13px; }
   .moradabad-category-trigger { gap: 8px; padding: 15px 14px; font-size: 14px; }
   .moradabad-category-content { padding: 0 15px 17px; }
   .moradabad-final-cta { align-items: flex-start; flex-direction: column; margin-top: 40px; padding: 24px; }
 }
 
 @media (max-width: 430px) {
-  .moradabad-hero-actions, .moradabad-actions { align-items: stretch; flex-direction: column; width: 100%; }
-  .moradabad-hero-actions .moradabad-button, .moradabad-actions .moradabad-button { width: 100%; }
+  .moradabad-hero-actions, .moradabad-actions { align-items: flex-start; flex-direction: column; width: 100%; }
+  .moradabad-hero-actions .moradabad-button, .moradabad-actions .moradabad-button { width: 100%; justify-content: flex-start; }
+  .moradabad-industries-grid { gap: 9px; }
+  .moradabad-industry-card { min-height: 0; padding: 13px 12px; }
+  .moradabad-industry-card h3 { font-size: 14px; }
+  .moradabad-industry-desc-mobile { font-size: 11px; line-height: 1.4; }
   .moradabad-stats { gap: 8px; }
   .moradabad-stats strong { font-size: 20px; }
   .moradabad-category-count { font-size: 10px; }

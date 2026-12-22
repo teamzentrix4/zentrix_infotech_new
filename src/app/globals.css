@@ -238,9 +238,9 @@ input:focus, textarea:focus, select:focus {
 
 .consultation-popup {
   position: relative;
-  width: min(540px, 100%);
+  width: min(500px, 100%);
   margin: auto;
-  padding: 26px;
+  padding: 22px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .1);
   border-radius: 30px 30px 54px 30px;
@@ -268,7 +268,7 @@ input:focus, textarea:focus, select:focus {
   cursor: pointer;
 }
 .consultation-close:hover { color: #fff; border-color: rgba(0,214,255,.55); background: rgba(0,214,255,.1); }
-.consultation-topbar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; margin: 0 43px 24px 0; padding-bottom: 13px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.consultation-topbar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; margin: 0 43px 17px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
 .consultation-logo { display: block; width: 148px; height: 36px; object-fit: contain; object-position: left center; }
 .consultation-logo-light { display: none; }
 .light .consultation-popup { color: #203234; background: linear-gradient(135deg, #fafeff, #f0f9f9); border-color: rgba(55,121,124, .14); box-shadow: 0 30px 90px rgba(14,48,50, .28), 0 0 0 1px rgba(255,255,255,.8) inset; }
@@ -287,13 +287,13 @@ input:focus, textarea:focus, select:focus {
 .light .consultation-close { color: #5b797a; border-color: rgba(51,95,96,.12); background: rgba(51,95,96,.04); }
 .consultation-step { display: inline-flex; align-items: center; gap: 7px; color: #b3ced0; font: 700 10px/1 Lato, sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .consultation-step i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #15ddbb; box-shadow: 0 0 0 4px rgba(21,221,187,.12); }
-.consultation-heading { position: relative; z-index: 1; max-width: 450px; margin-bottom: 20px; }
+.consultation-heading { position: relative; z-index: 1; max-width: 450px; margin-bottom: 14px; }
 .consultation-kicker { display: block; margin-bottom: 11px; color: #45d8f0; font: 700 10px/1 Lato, sans-serif; letter-spacing: .16em; }
 .consultation-heading h2 {
   margin: 0;
   color: #fff;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  font-size: clamp(28px, 4vw, 35px);
+  font-size: clamp(26px, 3.5vw, 32px);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -301,7 +301,7 @@ input:focus, textarea:focus, select:focus {
 }
 .consultation-heading h2 em { color: #8becf2; font-style: normal; }
 .consultation-heading p { max-width: 430px; margin: 11px 0 0; color: #afc0c0; font-family: Lato, sans-serif; font-size: 14px; line-height: 1.5; }
-.consultation-form { position: relative; z-index: 1; display: grid; gap: 13px; padding: 18px; border: 1px solid rgba(255,255,255,.075); border-radius: 18px; background: rgba(255,255,255,.028); backdrop-filter: blur(8px); }
+.consultation-form { position: relative; z-index: 1; display: grid; gap: 10px; padding: 14px; border: 1px solid rgba(255,255,255,.075); border-radius: 18px; background: rgba(255,255,255,.028); backdrop-filter: blur(8px); }
 .consultation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
 .consultation-field { display: grid; gap: 6px; color: #e2f0f1; font: 700 12px/1.2 Lato, sans-serif; letter-spacing: .025em; }
 .consultation-field b { color: #e54755; }
@@ -311,7 +311,7 @@ input:focus, textarea:focus, select:focus {
   border: 1px solid rgba(184,222,224, .25);
   border-radius: 9px;
   outline: none;
-  padding: 10px 12px;
+  padding: 8px 11px;
   color: #f3fdfe;
   background: rgba(255,255,255,.065);
   font: 400 16px Lato, sans-serif;
@@ -333,7 +333,7 @@ input:focus, textarea:focus, select:focus {
 .consultation-select-menu { position: absolute; z-index: 10; top: calc(100% + 7px); right: 0; left: 0; max-height: 205px; overflow-y: auto; padding: 6px; border: 1px solid rgba(126,239,246,.45); border-radius: 11px; background: #1c2e30; box-shadow: 0 15px 30px rgba(0,0,0,.42); }
 .consultation-select-menu button { display: block; width: 100%; border: 0; border-radius: 7px; padding: 10px 11px; color: #f2fdfe; background: transparent; text-align: left; font: 600 14px Lato, sans-serif; cursor: pointer; }
 .consultation-select-menu button:hover, .consultation-select-menu button.is-selected { color: #fff; background: linear-gradient(90deg, rgba(86,230,239,.86), rgba(70,199,208,.7)); }
-.consultation-field textarea { min-height: 84px; }
+.consultation-field textarea { min-height: 68px; }
 .consultation-submit, .consultation-success button { position: relative; overflow: hidden; border: 1px solid rgba(0, 229, 255, .35); border-radius: 10px; padding: 13px 22px; color: #fff; background: linear-gradient(105deg, #00bfa4, #00e5ff 54%, #00a9d6); box-shadow: 0 10px 22px rgba(0,185,232,.34), 0 0 22px rgba(0,229,255,.16); font: 700 15px Lato, sans-serif; cursor: pointer; }
 .consultation-submit::after { content: '→'; position: absolute; margin-left: 10px; transition: transform .2s ease; }
 .consultation-submit:hover::after { transform: translateX(4px); }
@@ -358,24 +358,25 @@ input:focus, textarea:focus, select:focus {
 .light .consultation-select-menu button:hover, .light .consultation-select-menu button.is-selected { color: #fff; background: linear-gradient(90deg, #56e6ef, #44d4dd); }
 
 @media (max-width: 560px) {
-  .consultation-overlay { display: flex; align-items: center; justify-content: center; padding: 12px 8px; overflow-y: auto; }
-  .consultation-popup { width: min(500px, 100%); max-height: calc(100dvh - 24px); margin: 0 auto; padding: 16px 14px 13px; border-radius: 22px 22px 32px 22px; overflow-x: hidden; overflow-y: auto; }
+  .consultation-overlay { display: flex; align-items: center; justify-content: center; padding: 4px; overflow: hidden; }
+  .consultation-popup { width: min(460px, 100%); max-height: calc(100dvh - 8px); margin: 0 auto; padding: 12px 10px 9px; border-radius: 22px 22px 32px 22px; overflow: hidden; }
   .consultation-close { top: 13px; right: 14px; width: 29px; height: 29px; font-size: 25px; line-height: 25px; }
-  .consultation-topbar { margin: 0 38px 14px 0; padding-bottom: 10px; }
-  .consultation-logo { width: 114px; height: 28px; }
+  .consultation-topbar { margin: 0 38px 9px 0; padding-bottom: 7px; }
+  .consultation-logo { width: 105px; height: 25px; }
   .consultation-step { font-size: 9px; letter-spacing: .06em; }
-  .consultation-heading { margin-bottom: 12px; }
-  .consultation-kicker { margin-bottom: 7px; font-size: 9px; }
-  .consultation-heading h2 { font-size: clamp(25px, 7.6vw, 32px); line-height: 1.08; white-space: normal; }
-  .consultation-heading p { margin-top: 8px; font-size: 12px; line-height: 1.35; }
-  .consultation-form { gap: 8px; padding: 11px; border-radius: 15px; }
-  .consultation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .consultation-field { gap: 4px; font-size: 11px; }
-  .consultation-field input, .consultation-field select, .consultation-field textarea { padding: 8px 10px; border-radius: 8px; font-size: 14px; }
-  .consultation-select-trigger { min-height: 36px; padding: 8px 10px; border-radius: 8px; font-size: 14px; }
-  .consultation-field textarea { min-height: 54px; resize: none; }
-  .consultation-submit { min-height: 38px; padding: 9px 16px; font-size: 13px; }
-  .consultation-safe { margin-top: 8px; font-size: 10px; }
+  .consultation-heading { margin-bottom: 8px; }
+  .consultation-kicker { margin-bottom: 5px; font-size: 8px; }
+  .consultation-heading h2 { font-size: clamp(22px, 6.8vw, 28px); line-height: 1.05; white-space: normal; }
+  .consultation-heading p { margin-top: 5px; font-size: 11px; line-height: 1.25; }
+  .consultation-form { gap: 6px; padding: 9px; border-radius: 15px; }
+  .consultation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .consultation-field { gap: 3px; font-size: 10px; }
+  .consultation-field input, .consultation-field select, .consultation-field textarea { padding: 6px 8px; border-radius: 8px; font-size: 12px; }
+  .consultation-field input::placeholder, .consultation-field textarea::placeholder { font-size: 11px; }
+  .consultation-select-trigger { min-height: 32px; padding: 6px 8px; border-radius: 8px; font-size: 12px; }
+  .consultation-field textarea { min-height: 44px; resize: none; }
+  .consultation-submit { min-height: 34px; padding: 7px 14px; font-size: 12px; }
+  .consultation-safe { margin-top: 6px; font-size: 9px; }
 }
 
 /* Site-wide responsive foundation */
@@ -941,26 +942,36 @@ html:has(.intro-overlay) {
 }
 
 .animate-scroll-up {
-  animation: scrollUp 24s linear infinite;
+  animation: scrollUp 70s linear infinite;
 }
 
-.animate-scroll-up:hover {
+.animate-scroll-up:hover,
+.animate-scroll-up:focus-within,
+.group:hover > .animate-scroll-up,
+.animate-scroll-up[data-paused="true"] {
   animation-play-state: paused;
 }
 
 .animate-scroll-down {
-  animation: scrollDown 24s linear infinite;
+  animation: scrollDown 70s linear infinite;
 }
 
-.animate-scroll-down:hover {
+.animate-scroll-down:hover,
+.animate-scroll-down:focus-within,
+.group:hover > .animate-scroll-down,
+.animate-scroll-down[data-paused="true"] {
   animation-play-state: paused;
 }
 
 .animate-scroll-left {
-  animation: scrollLeft 25s linear infinite;
+  animation: scrollLeft 70s linear infinite;
 }
 
-.animate-scroll-left:hover {
+.animate-scroll-left:hover,
+.animate-scroll-left:focus-within,
+.animate-scroll-left:active,
+.group:hover > .animate-scroll-left,
+.animate-scroll-left[data-paused="true"] {
   animation-play-state: paused;
 }
 
@@ -1200,8 +1211,7 @@ pre, code { overflow-wrap: anywhere; }
   .consultation-popup {
     max-height: calc(100vh - 24px);
     max-height: calc(100dvh - 24px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    overflow: hidden;
   }
 }
 
@@ -1214,6 +1224,10 @@ pre, code { overflow-wrap: anywhere; }
   .mobile-marquee .animate-marquee-left:hover,
   .mobile-marquee:hover .animate-marquee-right,
   .mobile-marquee .animate-scroll-left:hover { animation-play-state: running; }
+  .mobile-marquee .animate-scroll-left:active,
+  .mobile-marquee .animate-scroll-left[data-paused="true"],
+  .animate-scroll-up[data-paused="true"],
+  .animate-scroll-down[data-paused="true"] { animation-play-state: paused; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { Children, Fragment, isValidElement, useMemo, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { servicesData } from '@/lib/servicesData';
 import PreviousWorkCarousel from './PreviousWorkCarousel';
@@ -15,6 +15,8 @@ import SeoBanner from './SeoBanner';
 import AdsManagementBanner from './AdsManagementBanner';
 import VideoBanner from './VideoBanner';
 import WebBanner from './WebBanner';
+import { ClientReviewCard } from '@/components/ClientReviewsSection';
+import { getClientReviewsForService } from '@/lib/clientReviews';
 
 const IMPACT_METRICS = {
   'web-development': [
@@ -91,6 +93,18 @@ const IMPACT_METRICS = {
   ],
 };
 
+// Rich service copy can include its own section anchors inside fragments.
+function getSectionIds(sections) {
+  const ids = new Set();
+  function visit(node) {
+    if (!isValidElement(node)) return;
+    if (node.props.id) ids.add(node.props.id);
+    if (node.type === Fragment) Children.forEach(node.props.children, visit);
+  }
+  [sections.intro, sections.theChallenge, sections.technology, sections.standards].forEach(visit);
+  return ids;
+}
+
 export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = true, showImpact = true, dashboard = null, marketingContent = null }) {
   const service = servicesData[serviceKey];
   const [activeSection, setActiveSection] = useState('overview');
@@ -106,33 +120,86 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
   const displayPreviousWork = showPreviousWork && !isAppDev && service?.hidePreviousWork !== true;
   const displayImpact = showImpact && !isAppDev && service?.hideImpact !== true;
   const impactMetrics = service?.metrics || IMPACT_METRICS[serviceKey] || IMPACT_METRICS[service?.slug] || IMPACT_METRICS.default;
+  const clientReviews = getClientReviewsForService(service?.slug);
+
+  const sectionIds = useMemo(() => getSectionIds(service?.sections || {}), [service]);
+  const toc = useMemo(() => (service?.toc || []).map((item) => {
+    const anchor = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+    return sectionIds.has(anchor) ? { ...item, id: anchor } : item;
+  }), [service, sectionIds]);
 
   useEffect(() => {
+    const targets = toc.flatMap(item => [item, ...(item.sub || [])])
+      .map(item => document.getElementById(item.id))
+      .filter(Boolean);
+    const offset = targets.length ? parseFloat(getComputedStyle(targets[0]).scrollMarginTop) : 0;
     const handleScroll = () => {
-      const allIds = [];
-      service?.toc?.forEach((item) => {
-        allIds.push(item.id);
-        if (item.sub) {
-          item.sub.forEach((subItem) => allIds.push(subItem.id));
-        }
-      });
-
-      const scrollPosition = window.scrollY + 200;
-      for (let i = allIds.length - 1; i >= 0; i--) {
-        const el = document.getElementById(allIds[i]);
-        if (el && el.offsetTop <= scrollPosition) {
-          setActiveSection(allIds[i]);
-          break;
+      let closest = -Infinity;
+      let active = '';
+      for (const el of targets) {
+        const top = el.getBoundingClientRect().top;
+        if (top <= offset + 1 && top > closest) {
+          closest = top;
+          active = el.id;
         }
       }
+      setActiveSection(active);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [service]);
+  }, [toc]);
 
   if (!service) return null;
+
+  const contents = (
+    <nav aria-label="Table of Contents" className="w-full">
+      <p className="font-headingfont text-xl sm:text-2xl font-bold text-textHeading mb-4 tracking-tight">
+        Table of Content
+      </p>
+      <ul className="space-y-1 spotlight-line border-l pl-0 list-none m-0 p-0 font-bodyfont text-sm">
+        {toc.map((item) => (
+          <li key={item.id} className="relative">
+            {activeSection === item.id && (
+              <span className="absolute -left-[1px] top-0 bottom-0 w-[2px] bg-navTextHover rounded-full"></span>
+            )}
+            <a
+              href={`#${item.id}`}
+              className={`block py-1.5 transition-colors duration-200 leading-snug pl-4 ${
+                activeSection === item.id
+                  ? 'text-navTextHover font-semibold'
+                  : 'text-textDescription hover:text-textHeading'
+              }`}
+            >
+              {item.title}
+            </a>
+            {item.sub && (
+              <ul className="space-y-1 pl-3 list-none m-0">
+                {item.sub.map((subItem) => (
+                  <li key={subItem.id} className="relative">
+                    {activeSection === subItem.id && (
+                      <span className="absolute -left-[13px] top-0 bottom-0 w-[2px] bg-navTextHover rounded-full"></span>
+                    )}
+                    <a
+                      href={`#${subItem.id}`}
+                      className={`block py-1 transition-colors duration-200 leading-snug pl-4 text-xs ${
+                        activeSection === subItem.id
+                          ? 'text-navTextHover font-semibold'
+                          : 'text-textDescription hover:text-textHeading'
+                      }`}
+                    >
+                      {subItem.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 
   return (
     <div className="service-detail-page flex flex-col items-center w-full font-headingfont bg-background text-textHeading relative transition-all duration-200">
@@ -282,7 +349,7 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
               </div>
             )}
             {displayImpact && (
-              <div id="impact-of-work" className="blueprint-row spotlight-line w-full flex justify-center relative border-b">
+              <div id="impact-of-work" className="scroll-mt-36 blueprint-row spotlight-line w-full flex justify-center relative border-b">
               <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x px-4 sm:px-8 py-8 sm:py-12">
                 <div className="w-full flex flex-col gap-8">
                   <div>
@@ -308,37 +375,16 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                     ))}
                   </div>
 
-                  {/* Client Testimonial Card */}
-                  <div className="border border-border bg-cardBg/70 rounded-2xl p-5 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#56e6ef]/10 rounded-full blur-3xl pointer-events-none"></div>
-                    <div className="flex flex-col gap-3 max-w-[50rem]">
-                      <div className="flex items-center gap-1 text-[#F5A623]">
-                        {[...Array(5)].map((_, i) => (
-                          <svg key={i} xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                          </svg>
-                        ))}
+                  {clientReviews.length > 0 && (
+                    <div className="flex flex-col gap-5">
+                      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+                        {clientReviews.slice(0, 3).map((review) => <ClientReviewCard key={review.id} review={review} />)}
                       </div>
-                      <p className="font-bodyfont text-sm sm:text-base italic text-textHeading leading-relaxed">
-                        &ldquo;Partnering with Zentrix Infotech completely redefined how our brand performs online. From technical architecture planning to launch, the delivery was spotless, and we saw a direct 3x spike in qualified customer inquiries within 30 days of release.&rdquo;
-                      </p>
-                      <div className="flex items-center gap-3 pt-1">
-                        <div className="w-10 h-10 rounded-full bg-[#56e6ef]/20 border border-[#56e6ef]/40 flex items-center justify-center text-navTextHover font-bold text-sm">
-                          TB
-                        </div>
-                        <div>
-                          <p className="text-sm font-bold text-textHeading font-headingfont">The Buyzaar Mart</p>
-                          <p className="text-xs text-textDescription font-bodyfont">Retail &amp; E-Commerce Enterprise</p>
-                        </div>
-                      </div>
+                      <Link href={service.ctaHref} className="CTA-Button inline-flex self-start whitespace-nowrap rounded-xl px-5 py-2.5 text-xs font-semibold text-white shadow-md sm:text-sm">
+                        Discuss Your Project <span aria-hidden="true" className="ml-2">?</span>
+                      </Link>
                     </div>
-                    <Link
-                      href={service.ctaHref}
-                      className="CTA-Button whitespace-nowrap text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md self-start sm:self-center shrink-0"
-                    >
-                      Work With Us →
-                    </Link>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -350,52 +396,8 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                 <div className="w-full flex flex-col lg:flex-row items-start gap-10 lg:gap-14 xl:gap-20">
                   
                   {/* Sticky Table of Contents (Desktop) */}
-                  <aside className="hidden lg:block w-60 xl:w-72 shrink-0 sticky top-32 self-start pr-4">
-                    <nav aria-label="Table of Contents" className="w-full">
-                      <p className="font-headingfont text-xl sm:text-2xl font-bold text-textHeading mb-4 tracking-tight">
-                        Table of Content
-                      </p>
-                      <ul className="space-y-1 spotlight-line border-l pl-0 list-none m-0 p-0 font-bodyfont text-sm">
-                        {service.toc.map((item) => (
-                          <li key={item.id} className="relative">
-                            {activeSection === item.id && (
-                              <span className="absolute -left-[1px] top-0 bottom-0 w-[2px] bg-navTextHover rounded-full"></span>
-                            )}
-                            <a
-                              href={`#${item.id}`}
-                              className={`block py-1.5 transition-colors duration-200 leading-snug pl-4 ${
-                                activeSection === item.id
-                                  ? 'text-navTextHover font-semibold'
-                                  : 'text-textDescription hover:text-textHeading'
-                              }`}
-                            >
-                              {item.title}
-                            </a>
-                            {item.sub && (
-                              <ul className="space-y-1 pl-3 list-none m-0">
-                                {item.sub.map((subItem) => (
-                                  <li key={subItem.id} className="relative">
-                                    {activeSection === subItem.id && (
-                                      <span className="absolute -left-[13px] top-0 bottom-0 w-[2px] bg-navTextHover rounded-full"></span>
-                                    )}
-                                    <a
-                                      href={`#${subItem.id}`}
-                                      className={`block py-1 transition-colors duration-200 leading-snug pl-4 text-xs ${
-                                        activeSection === subItem.id
-                                          ? 'text-navTextHover font-semibold'
-                                          : 'text-textDescription hover:text-textHeading'
-                                      }`}
-                                    >
-                                      {subItem.title}
-                                    </a>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    </nav>
+                  <aside className="hidden lg:block w-60 xl:w-72 shrink-0 sticky top-32 self-start pr-4 max-h-[calc(100dvh-9rem)] overflow-y-auto">
+                    {contents}
                   </aside>
 
                   {/* Main Content Area */}
@@ -403,42 +405,19 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                     
                     {/* Mobile Table of Contents */}
                     <div className="lg:hidden mb-8 p-4 rounded-xl border border-border bg-cardBg/50">
-                      <nav aria-label="Table of Contents" className="w-full">
-                        <p className="font-headingfont text-xl sm:text-2xl font-bold text-textHeading mb-4 tracking-tight">
-                          Table of Content
-                        </p>
-                        <ul className="space-y-1 spotlight-line border-l pl-0 list-none m-0 p-0 font-bodyfont text-sm">
-                          {service.toc.map((item) => (
-                            <li key={item.id} className="relative">
-                              {activeSection === item.id && (
-                                <span className="absolute -left-[1px] top-0 bottom-0 w-[2px] bg-navTextHover rounded-full"></span>
-                              )}
-                              <a
-                                href={`#${item.id}`}
-                                className={`block py-1.5 transition-colors duration-200 leading-snug pl-4 ${
-                                  activeSection === item.id
-                                    ? 'text-navTextHover font-semibold'
-                                    : 'text-textDescription hover:text-textHeading'
-                                }`}
-                              >
-                                {item.title}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </nav>
+                      {contents}
                     </div>
 
                     <article className="w-full font-bodyfont">
                       <div className="prose prose-lg dark:prose-invert max-w-none text-textHeading font-bodyfont">
                         
                         {/* Overview Section */}
-                        <div id="overview" className="scroll-mt-36">
+                        <div id={sectionIds.has("overview") ? undefined : "overview"} className="scroll-mt-36">
                           {service.sections.intro}
                         </div>
 
                         {dashboard && <section id="marketing-dashboard" className="mt-12 scroll-mt-36">{dashboard}</section>}
-                        {service.sections.marketingDashboard && (
+                        {!dashboard && service.sections.marketingDashboard && (
                           <section id="marketing-dashboard" className="mt-12 scroll-mt-36">
                             <h2 className="font-headingfont text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 text-textHeading tracking-tight">
                               Marketing Dashboard
@@ -478,14 +457,14 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                           id="what-we-deliver"
                           className="font-headingfont text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mt-12 mb-4 text-textHeading tracking-tight scroll-mt-36"
                         >
-                          What We Deliver
+                          {toc.find(item => item.id === "what-we-deliver")?.title || "What We Deliver"}
                         </h2>
                         <p className="font-bodyfont text-base sm:text-lg leading-relaxed text-textDescription mb-6">
                           Our end-to-end service package covers every critical phase of delivery:
                         </p>
 
                         {(service.sections.whatWeDeliver || service.sections.deliverables || []).map((deliv) => (
-                          <div key={deliv.id} className={['video-editing', 'video-shoot-editing'].includes(service.slug) ? 'border border-border bg-cardBg rounded-xl p-5 sm:p-6 mb-4' : undefined}>
+                          <div key={deliv.id}>
                             <h3
                               id={deliv.id}
                               className="font-headingfont text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mt-8 mb-3 text-textHeading tracking-tight scroll-mt-36"
@@ -512,7 +491,7 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
                           id="our-process"
                           className="font-headingfont text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mt-12 mb-4 text-textHeading tracking-tight scroll-mt-36"
                         >
-                          Our Process
+                          {toc.find(item => item.id === "our-process")?.title || "Our Process"}
                         </h2>
                         <ul className="font-bodyfont my-4 space-y-3 text-base sm:text-lg text-textDescription">
                           {service.sections.ourProcess.map((proc, idx) => (
@@ -530,7 +509,7 @@ export default function ServiceDetailTemplate({ serviceKey, showPreviousWork = t
 
                         {/* Standards & Support Section */}
                         <h2
-                          id="standards-support"
+                          id={sectionIds.has("standards-support") ? undefined : "standards-support"}
                           className="font-headingfont text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mt-12 mb-4 text-textHeading tracking-tight scroll-mt-36"
                         >
                           Standards &amp; Support

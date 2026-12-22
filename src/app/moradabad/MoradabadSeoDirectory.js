@@ -45,7 +45,7 @@ export default function MoradabadSeoDirectory({ categories }) {
                 onClick={() => toggleCategory(index)}
               >
                 <span>{group.category}</span>
-                <span className="moradabad-category-count">{group.slugs.length} pages</span>
+                <span className="moradabad-category-count">pages</span>
                 <span className="moradabad-category-icon" aria-hidden="true">{isOpen ? '−' : '+'}</span>
               </button>
             </h3>
