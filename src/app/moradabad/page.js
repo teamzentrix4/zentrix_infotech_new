@@ -6,7 +6,7 @@ import seoCategories from '@/lib/moradabadSeoLinks.json';
 import './moradabad.css';
 
 export const metadata = {
-  title: 'IT & Digital Marketing Company in Moradabad | Zentrix',
+  title: 'Zentrix Infotech | IT & Digital Marketing in Moradabad',
   description: 'Zentrix Infotech is an IT and digital marketing company in Moradabad offering SEO, website development, custom software, mobile apps and advertising services.',
   keywords: [
     'IT Company in Moradabad',
@@ -27,7 +27,7 @@ export const metadata = {
     canonical: 'https://www.zentrixinfotech.com/cities/moradabad',
   },
   openGraph: {
-    title: 'IT & Digital Marketing Company in Moradabad | Zentrix',
+    title: 'Zentrix Infotech | IT & Digital Marketing in Moradabad',
     description: 'Zentrix Infotech is an IT and digital marketing company in Moradabad offering SEO, website development, custom software, mobile apps and advertising services.',
     url: 'https://www.zentrixinfotech.com/cities/moradabad',
     type: 'website',
