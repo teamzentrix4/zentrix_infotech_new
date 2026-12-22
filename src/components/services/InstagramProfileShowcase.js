@@ -8,7 +8,7 @@ const INSTAGRAM_PROFILES = [
     handle: '@oracleeyehospital',
     name: 'Oracle Eye Hospital',
     niche: 'Optometrist · Moradabad',
-    initials: 'OEH',
+    logo: '/images/instagram/oracle-eye-hospital-logo.jpeg',
     accent: 'from-rose-500 via-pink-500 to-orange-400',
     growth: '+109%',
     growthLabel: 'Organic reach',
@@ -22,7 +22,7 @@ const INSTAGRAM_PROFILES = [
     handle: '@dr.priyanka.gynae',
     name: 'Dr. Priyanka Pachauri',
     niche: 'Senior Consultant · Gynaecology',
-    initials: 'PP',
+    logo: '/images/instagram/dr-priyanka-logo.png',
     accent: 'from-teal-500 via-teal-500 to-sky-400',
     growth: '+112%',
     growthLabel: 'Engagement rate',
@@ -36,7 +36,7 @@ const INSTAGRAM_PROFILES = [
     handle: '@jigyasa_hospital',
     name: 'Jigyasa Hospital',
     niche: 'Healthcare · Moradabad',
-    initials: 'JH',
+    logo: '/images/instagram/jigyasa-hospital-logo.png',
     accent: 'from-cyan-500 via-teal-500 to-emerald-400',
     growth: '+68%',
     growthLabel: 'Profile visits',
@@ -47,6 +47,14 @@ const INSTAGRAM_PROFILES = [
     topics: ['Care that matters', 'Health tips', 'Here for you'],
   },
 ];
+
+function ProfileAvatar({ profile, compact = false }) {
+  return (
+    <span className={`block shrink-0 rounded-full bg-gradient-to-br p-[2px] ${profile.accent} ${compact ? 'h-10 w-10' : 'h-11 w-11'}`}>
+      <img src={profile.logo} alt={`${profile.name} logo`} className="h-full w-full rounded-full bg-white object-contain p-[2px]" />
+    </span>
+  );
+}
 
 function InstagramIcon({ className = 'w-4 h-4' }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" /></svg>;
@@ -91,7 +99,7 @@ export default function InstagramProfileShowcase() {
           <div className="flex min-w-0 flex-col gap-2 rounded-2xl border border-border bg-cardBg p-2 sm:p-3">
             {INSTAGRAM_PROFILES.map((profile, index) => (
               <a key={profile.handle} href={profile.href} target="_blank" rel="noreferrer" onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} className={`group flex items-center gap-3 rounded-xl p-3 text-left transition-all duration-300 ${active === index ? 'bg-background shadow-sm ring-1 ring-[#56e6ef]/50' : 'hover:bg-background/70'}`} aria-label={`Open ${profile.name} on Instagram`}>
-                <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br ${profile.accent} p-[2px]`}><span className="grid h-full w-full place-items-center rounded-full bg-cardBg text-xs font-black text-textHeading">{profile.initials}</span></span>
+                <ProfileAvatar profile={profile} />
                 <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold text-textHeading font-headingfont">{profile.name}</span><span className="block truncate text-xs text-textDescription font-bodyfont">{profile.handle} · {profile.niche}</span></span>
                 <InstagramIcon className={`h-4 w-4 shrink-0 transition-colors ${active === index ? 'text-navTextHover' : 'text-textDescription group-hover:text-navTextHover'}`} />
               </a>
@@ -108,7 +116,7 @@ export default function InstagramProfileShowcase() {
                 return (
                   <a key={profile.handle} href={profile.href} target="_blank" rel="noreferrer" aria-label={`Open ${profile.name} on Instagram`} tabIndex={isActive ? 0 : -1} className={`col-start-1 row-start-1 min-w-0 w-full cursor-pointer rounded-[1.8rem] border border-white/15 bg-[#131d1e]/95 p-3 text-white shadow-2xl transition-all duration-700 hover:border-white/40 ${isActive ? 'translate-x-0 scale-100 opacity-100 z-20' : index < active ? '-translate-x-8 scale-95 opacity-0 z-0 pointer-events-none' : 'translate-x-8 scale-95 opacity-0 z-0 pointer-events-none'}`}>
                     <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                      <div className="flex items-center gap-2.5"><span className={`grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br ${profile.accent} p-[2px]`}><span className="grid h-full w-full place-items-center rounded-full bg-[#131d1e] text-[10px] font-black">{profile.initials}</span></span><div><p className="text-sm font-bold">{profile.name}</p><p className="text-[11px] text-white/55">{profile.handle}</p></div></div>
+                      <div className="flex items-center gap-2.5"><ProfileAvatar profile={profile} compact /><div><p className="text-sm font-bold">{profile.name}</p><p className="text-[11px] text-white/55">{profile.handle}</p></div></div>
                       <InstagramIcon className="h-5 w-5 text-white/80" />
                     </div>
                     <div className="grid grid-cols-3 gap-2 py-3 text-center"><div><p className="text-sm font-bold">{profile.postCount}</p><p className="text-[10px] text-white/50">posts</p></div><div><p className="text-sm font-bold">{profile.followers}</p><p className="text-[10px] text-white/50">followers</p></div><div><p className="text-sm font-bold text-[#a6f4f9]">{profile.growth}</p><p className="text-[10px] text-white/50">growth</p></div></div>
