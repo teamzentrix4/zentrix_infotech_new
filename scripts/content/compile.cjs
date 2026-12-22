@@ -63,7 +63,7 @@ function compile(source, file) {
       for (const arg of n.arguments) walk(arg,n,group,true);
       return;
     }
-    if (n.type === 'ObjectProperty' && moduleName === 'servicesData' && ['tags','toc','whatWeDeliver','ourProcess','previousWork'].includes(key) && n.value.type==='ArrayExpression') {
+    if (n.type === 'ObjectProperty' && moduleName === 'servicesData' && ['tags','toc','whatWeDeliver','ourProcess','previousWork','metrics'].includes(key) && n.value.type==='ArrayExpression') {
       try { field(n.value,group,key,literal(n.value),false); return; } catch {}
     }
     if (n.type === 'JSXText') {
