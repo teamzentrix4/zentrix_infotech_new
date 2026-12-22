@@ -1,7 +1,7 @@
 ﻿'use client';
 import { useEffect, useState } from 'react';
 
-const label = s => s.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ');
+const label = s => ({title:'Name / title',metaTitle:'Meta title',metaDescription:'Meta description',metaKeywords:'Meta keywords'}[s] || s.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]/g,' '));
 const groupName = s => {
   if(s.startsWith('lib/servicesData/')) return 'Service · '+label(s.slice('lib/servicesData/'.length));
   if(s.startsWith('components/blog/')) return 'Blog · '+label(s.slice('components/blog/'.length));
@@ -97,7 +97,7 @@ export default function ManageSiteContent({ initialCategory = 'Home and shared s
       <label>Website section<select value={category} onChange={e=>{const next=e.target.value;setCategory(next);setGroup(groups.find(g=>categoryFor(g)===next) || '');setSearch('');}}>{categories.map(g=><option key={g}>{g}</option>)}</select></label>
       {categoryGroups.length>1 && <label>Choose a page or section<select value={group} onChange={e=>{setGroup(e.target.value);setSearch('');}}>{categoryGroups.map(g=><option key={g} value={g}>{groupName(g)}</option>)}</select></label>}
       <label>Search this section<input type="search" placeholder={'Search '+category.toLowerCase()} value={search} onChange={e=>setSearch(e.target.value)}/></label>
-      <div className="cms-table-wrap"><table className="cms-table"><thead><tr><th>Section</th><th>Content preview</th><th>Action</th></tr></thead><tbody>{filtered.slice(0,150).map(r=><tr key={r.section+r.id}><td>{groupName(r.group)} · {label(r.label)}</td><td>{String(display(r.current) || (Array.isArray(r.current)?r.current.length+' items':r.label)).slice(0,180)}</td><td><button type="button" onClick={()=>edit(r)}>Open / Edit</button></td></tr>)}</tbody></table></div>
+      <div className="cms-table-wrap"><table className="cms-table"><thead><tr><th>Section</th><th>Content preview</th><th>Action</th></tr></thead><tbody>{filtered.slice(0,150).map(r=><tr key={r.section+r.id}><td>{groupName(r.group)} · {label(r.displayLabel || r.label)}</td><td>{String(display(r.current) || (Array.isArray(r.current)?r.current.length+' items':r.label)).slice(0,180)}</td><td><button type="button" onClick={()=>edit(r)}>Open / Edit</button></td></tr>)}</tbody></table></div>
       {!filtered.length && <p>No matching content.</p>}{filtered.length>150 && <p>Showing 150 matches. Narrow your search to find more.</p>}
     </>}
   </section>;

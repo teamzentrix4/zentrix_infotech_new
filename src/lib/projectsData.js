@@ -251,6 +251,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": true
+  ,
+    metaTitle: "MTBoss Construction | Zentrix Infotech",
+    metaDescription: "A comprehensive digital ecosystem catering to builders, property owners, and renovators, seamlessly bridging physical construction supplies and 29+ professional",
+    metaKeywords: "MTBoss Construction, Construction & Home Services, MTBoss Construction, Zentrix Infotech",
   },
   {
     "slug": "buyzaar",
@@ -576,6 +580,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": true
+  ,
+    metaTitle: "The Buyzaar Mart | Zentrix Infotech",
+    metaDescription: "A scalable retail and supermarket franchise platform engineered to bridge offline grocery store operations with an effortless digital shopping experience and tr",
+    metaKeywords: "The Buyzaar Mart, Retail & Supermarket, The Buyzaar Mart, Zentrix Infotech",
   },
   {
     "slug": "ps-decor",
@@ -806,6 +814,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": true
+  ,
+    metaTitle: "PS Decor | Zentrix Infotech",
+    metaDescription: "Translating the visual grandeur of bespoke luxury wedding planning, royal mandaps, and curated celebrations into an elegant, high-conversion online platform.",
+    metaKeywords: "PS Decor, Luxury Events & Wedding Decor, PS Decor, Zentrix Infotech",
   },
   {
     "slug": "vasterior",
@@ -999,6 +1011,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": true
+  ,
+    metaTitle: "Vasterior | Zentrix Infotech",
+    metaDescription: "Translating Vasterior's philosophy of aesthetics, functionality, and spatial harmony into a considered, balanced, and refined digital experience.",
+    metaKeywords: "Vasterior, Interior Design & MahaVastu, Vasterior, Zentrix Infotech",
   },
   {
     "slug": "jyoti-hydraulic",
@@ -1141,6 +1157,10 @@ const projectRecords = [
       "SEO Architecture"
     ],
     "listed": true
+  ,
+    metaTitle: "Jyoti Hydraulic | Zentrix Infotech",
+    metaDescription: "A high-performance industrial product platform for a hydraulic equipment manufacturer, built to make complex product categories easy to explore and convert into",
+    metaKeywords: "Jyoti Hydraulic, Industrial Manufacturing, Jyoti Hydraulic, Zentrix Infotech",
   },
   {
     "slug": "oracle-hospital",
@@ -1368,6 +1388,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": true
+  ,
+    metaTitle: "Oracle Eye Hospital | Zentrix Infotech",
+    metaDescription: "A structured, professional healthcare experience helping patients discover specialist ophthalmology treatments, review medical credentials, and schedule consult",
+    metaKeywords: "Oracle Eye Hospital, Healthcare & Ophthalmology, Oracle Eye Hospital, Zentrix Infotech",
   },
   {
     "slug": "balprada-ashram",
@@ -1602,6 +1626,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": true
+  ,
+    metaTitle: "Balprada Ashram | Zentrix Infotech",
+    metaDescription: "Organizing an interconnected healing ecosystem of classical Ayurvedic treatments, Panchakarma therapies, herbal wellness products, and community seva initiative",
+    metaKeywords: "Balprada Ashram, Healthcare & Wellness, Balprada Ashram, Zentrix Infotech",
   },
   {
     "slug": "jigyasa-hospital",
@@ -1793,6 +1821,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": true
+  ,
+    metaTitle: "Jigyasa Hospital | Zentrix Infotech",
+    metaDescription: "An organized, patient-first healthcare portal connecting families to multispeciality doctors, 24/7 emergency departments, diagnostic testing, and frictionless a",
+    metaKeywords: "Jigyasa Hospital, Multispeciality Healthcare, Jigyasa Hospital, Zentrix Infotech",
   },
   {
     "slug": "ima-mbd",
@@ -1970,6 +2002,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": true
+  ,
+    metaTitle: "IMA Moradabad | Zentrix Infotech",
+    metaDescription: "A central destination for the Indian Medical Association (IMA) Moradabad Branch connecting registered doctors, accredited medical education events, and public h",
+    metaKeywords: "IMA Moradabad, Medical Association & Healthcare Portal, IMA Moradabad, Zentrix Infotech",
   },
   {
     "slug": "alluring-glimpses",
@@ -2151,6 +2187,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": true
+  ,
+    metaTitle: "Alluring Glimpses | Zentrix Infotech",
+    metaDescription: "Bringing residential interior concepts, luxury architectural finishes, and bespoke home decor collections together into an inspiring digital portfolio.",
+    metaKeywords: "Alluring Glimpses, Interior & Architectural Design, Alluring Glimpses, Zentrix Infotech",
   },
   {
     "slug": "pratha-healthcare",
@@ -2305,6 +2345,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": true
+  ,
+    metaTitle: "Pratha Healthcare | Zentrix Infotech",
+    metaDescription: "A modern diagnostic platform offering pathology investigations, preventative wellness profiles, home sample collections, and secure digital lab report delivery.",
+    metaKeywords: "Pratha Healthcare, Healthcare & Diagnostics, Pratha Healthcare, Zentrix Infotech",
   },
   {
     "slug": "kdgoi",
@@ -2533,6 +2577,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": true
+  ,
+    metaTitle: "KDGOI - Kamla Devi Group of Institutions | Zentrix Infotech",
+    metaDescription: "Presenting comprehensive academic degree programs, modern campus laboratories, student resources, and streamlined digital admission pathways for a leading highe",
+    metaKeywords: "KDGOI - Kamla Devi Group of Institutions, Higher Education & Institutional Campus, KDGOI - Kamla Devi Group of Institutions, Zentrix Infotech",
   },
   {
     "slug": "herbsfox",
@@ -2728,6 +2776,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": false
+  ,
+    metaTitle: "Herbsfox | Zentrix Infotech",
+    metaDescription: "An organic wellness e-commerce platform featuring dynamic weight and price variation selectors, curated herbal supplements, and seamless direct-to-consumer chec",
+    metaKeywords: "Herbsfox, E-Commerce & Herbal Wellness, Herbsfox, Zentrix Infotech",
   },
   {
     "slug": "pritha-healthcare",
@@ -2882,6 +2934,10 @@ const projectRecords = [
       "SEO Engineered"
     ],
     "listed": false
+  ,
+    metaTitle: "Pratha Healthcare | Zentrix Infotech",
+    metaDescription: "A modern diagnostic platform offering pathology investigations, preventative wellness profiles, home sample collections, and secure digital lab report delivery.",
+    metaKeywords: "Pratha Healthcare, Healthcare & Diagnostics, Pratha Healthcare, Zentrix Infotech",
   },
   {
     "slug": "space-build",
@@ -3003,6 +3059,10 @@ const projectRecords = [
       "Tailwind CSS"
     ],
     "listed": false
+  ,
+    metaTitle: "Space Build | Zentrix Infotech",
+    metaDescription: "A premier architectural design and turnkey interior execution portal engineered with high-performance responsive architecture, modern visual storytelling, and s",
+    metaKeywords: "Space Build, Architecture & Interior Design, Space Build, Zentrix Infotech",
   },
   {
     "slug": "a-square-marketing",
@@ -3123,6 +3183,10 @@ const projectRecords = [
       "Web Platform"
     ],
     "listed": false
+  ,
+    metaTitle: "A Square Marketing | Zentrix Infotech",
+    metaDescription: "An authoritative, high-conversion agency platform that showcases data-driven case studies, performance advertising, and transparent client growth funnels.",
+    metaKeywords: "A Square Marketing, Digital Marketing & Growth Agency, A Square Marketing, Zentrix Infotech",
   },
   {
     "slug": "kairvi-fort-resort",
@@ -3244,6 +3308,10 @@ const projectRecords = [
       "Responsive Design"
     ],
     "listed": false
+  ,
+    metaTitle: "Kairvi Fort Resort | Zentrix Infotech",
+    metaDescription: "An opulent heritage hospitality destination website renowned for regal weddings, luxury stays, and private royal celebrations.",
+    metaKeywords: "Kairvi Fort Resort, Hospitality & Luxury Resort, Kairvi Fort Resort, Zentrix Infotech",
   },
   {
     "slug": "select-handicrafts",
@@ -3364,6 +3432,10 @@ const projectRecords = [
       "Tailwind CSS"
     ],
     "listed": false
+  ,
+    metaTitle: "Select Handicrafts | Zentrix Infotech",
+    metaDescription: "A distinguished manufacturer and global exporter of authentic brassware, metal crafts, home decor, and handcrafted artifacts.",
+    metaKeywords: "Select Handicrafts, Handicrafts & Global Export, Select Handicrafts, Zentrix Infotech",
   },
   {
     "slug": "deal360",
@@ -3485,6 +3557,10 @@ const projectRecords = [
       "Fast Performance"
     ],
     "listed": false
+  ,
+    metaTitle: "Deal360 | Zentrix Infotech",
+    metaDescription: "An omnichannel consumer electronics and smart home appliance retailer platform offering competitive pricing, authentic brand warranties, and fast delivery.",
+    metaKeywords: "Deal360, E-Commerce & Consumer Electronics, Deal360, Zentrix Infotech",
   },
   {
     "slug": "pssic",
@@ -3605,6 +3681,10 @@ const projectRecords = [
       "Responsive Design"
     ],
     "listed": false
+  ,
+    metaTitle: "PSSIC | Zentrix Infotech",
+    metaDescription: "A vibrant, accessible digital campus portal connecting students, faculty, and parents with curriculum details, digital notices, and online admission pathways.",
+    metaKeywords: "PSSIC, Education & Institutional Academy, PSSIC, Zentrix Infotech",
   }
 ];
 

@@ -23,8 +23,8 @@ function literal(n) {
 }
 
 function eligible(file) {
-  return /^(components\/(?!admin\/|cms\/)|lib\/(?:projectsData|servicesData)\.js$|app\/(?!admin\/|api\/)(?:.*\/page|not-found)\.js$)/.test(file)
-    && !/^(app\/(?:blog\/\[slug\]|\[\.\.\.slug\]|moradabad|cities\/moradabad)\/page|components\/SiteChrome)\.js$/.test(file);
+  return /^(components\/(?!admin\/|cms\/|ConsultationSelect\.js$)|lib\/(?:projectsData|servicesData)\.js$|app\/(?!admin\/|api\/)(?:.*\/page|not-found)\.js$)/.test(file)
+    && !/^(app\/(?:blog\/\[slug\]|products\/\[slug\]|\[\.\.\.slug\]|moradabad|cities\/moradabad)\/page|components\/SiteChrome)\.js$/.test(file);
 }
 
 function compile(source, file) {
@@ -33,12 +33,12 @@ function compile(source, file) {
   const scope = file.replace(/\.js$/, '');
   const moduleName = path.basename(scope);
   const dataExports = shared[moduleName] || [];
-  function field(n, group, label, value, jsx) {
+  function field(n, group, label, value, jsx, displayLabel = label) {
     let id = createHash('sha256').update(JSON.stringify([group,label,typeof value === 'object' ? null : value])).digest('hex').slice(0,16);
     if (fields[id] && JSON.stringify(fields[id].value) !== JSON.stringify(value)) {
       id = createHash('sha256').update(id+JSON.stringify(value)).digest('hex').slice(0,16);
     }
-    fields[id] = {group, label, value};
+    fields[id] = {group, label, displayLabel, value};
     const fallback = jsx || typeof value === 'string' ? JSON.stringify(value) : source.slice(n.start,n.end);
     const expr = `(__fields[${JSON.stringify(id)}] ?? ${fallback})`;
     edits.push([n.start,n.end,jsx ? '{'+expr+'}' : expr]);
@@ -50,6 +50,12 @@ function compile(source, file) {
       field(n.right,group,n.left.name,n.right.value,false); return;
     }
     if (n.type === 'ObjectProperty' && group === scope && ['servicesData','projectsData'].includes(moduleName)) group += '/' + key;
+    if (n.type === 'ObjectProperty' && moduleName === 'servicesData' && group.startsWith(scope + '/') && key === 'title' && n.value.type === 'StringLiteral') {
+      field(n.value, group, 'Text', n.value.value, false, 'Name / title'); return;
+    }
+    if (n.type === 'ObjectProperty' && ['metaTitle','metaDescription','metaKeywords'].includes(key) && n.value.type === 'StringLiteral') {
+      field(n.value, group, key, n.value.value, false); return;
+    }
     if (n.type === 'VariableDeclarator' && collections.has(n.id.name) && ['ArrayExpression','ObjectExpression'].includes(n.init?.type)) {
       try { const value = literal(n.init); if (Object.keys(value).length) { field(n.init, group, n.id.name, value, false); return; } } catch {}
     }
