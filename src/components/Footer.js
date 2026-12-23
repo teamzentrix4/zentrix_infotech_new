@@ -78,7 +78,7 @@ export default function Footer() {
           <section className="justify-self-end lg:justify-self-auto">
             <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-teal-800 dark:text-[#a8f4f9]">Discover</p>
             <h2 className="mt-2 font-headingfont text-xl font-bold">Company</h2>
-            <nav aria-label="Company links" className="mt-5 flex flex-col gap-3"><Link className={linkClass} href="/about">About us</Link><Link className={linkClass} href="/projects">Our work</Link><Link className={linkClass} href="/products">Products</Link><Link className={linkClass} href="/blog">Blog</Link><Link className={linkClass} href="/contact">Contact us</Link></nav>
+            <nav aria-label="Company links" className="mt-5 flex flex-col gap-3"><Link className={linkClass} href="/about">About us</Link><Link className={linkClass} href="/projects">Our work</Link><Link className={linkClass} href="/products">Products</Link><Link className={linkClass} href="/blog">Blog</Link><Link className={linkClass} href="/cities">Cities</Link><Link className={linkClass} href="/contact">Contact us</Link></nav>
           </section>
           <section>
             <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-teal-800 dark:text-[#a8f4f9]">Stay connected</p>

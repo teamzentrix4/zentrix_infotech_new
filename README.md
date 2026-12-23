@@ -18,6 +18,14 @@ Single-folder Next.js 14 (App Router) + Tailwind + PostgreSQL (`pg`).
 ## Production
 `npm run build && npm start`
 
+## City directory
+
+For an existing database run `npm run db:setup-cities` once. Fresh installations include this step in `npm run db:setup`. Repeating setup keeps your changes.
+
+Open **Manage Cities** at `/admin/cities` to add a card, upload a landscape image, edit the URL slug and description, or hide or remove a card. Employees need the **Manage cities** permission. The public directory at `/cities` displays two lines of each description.
+
+Cards link to `/cities/<slug>`. A dedicated route or published SEO page at that address takes precedence. Otherwise a visible card provides a simple detail page. Hiding or deleting the card leaves any separate page intact.
+
 ## Import legacy website data
 
 Use a terminal in `zentrix_infotech_new`. Check for a shell override of `DATABASE_URL` before running imports. An existing shell value takes precedence over `.env`. Run `npm run db:setup` once for a fresh database. It includes sample website data.

@@ -1,4 +1,5 @@
 import { pool } from '@/lib/db';
+import { citySitemapLinks } from '@/lib/cities';
 import { normalizeSeoPage } from '@/lib/seoNormalize';
 import catalog from '@/lib/siteContentCatalog';
 import { managedCollection } from '@/lib/managedContent';
@@ -10,6 +11,7 @@ export default async function sitemap(){
  const servicePaths=Object.keys(catalog).filter(section=>section.startsWith('lib/servicesData/')).map(section=>'/services/'+section.slice('lib/servicesData/'.length));
  const productPaths=products.filter(product=>product.id).map(product=>'/products/'+product.id);
  const projectPaths=projects.filter(project=>project.listed&&project.slug).map(project=>'/projects/'+project.slug);
+ const cityLinks = await citySitemapLinks(rows);
  const uniqueFixed=[...new Set([...fixed,...servicePaths,...productPaths,...projectPaths])];
- return [...uniqueFixed.map(path=>({url:'https://www.zentrixinfotech.com'+path})),...blogs.map(p=>({url:'https://www.zentrixinfotech.com/blog/'+p.slug,lastModified:new Date(p.updated_at)})),...rows.map(normalizeSeoPage).filter(p=>p.metadata.includeInSitemap).map(p=>({url:'https://www.zentrixinfotech.com/'+p.slug,lastModified:p.updatedAt?new Date(p.updatedAt):undefined,priority:Number(p.metadata.sitemapPriority)}))];
+ return [...uniqueFixed.map(path=>({url:'https://www.zentrixinfotech.com'+path})),...cityLinks.map(page=>({url:'https://www.zentrixinfotech.com'+page.url,lastModified:page.lastModified})),...blogs.map(p=>({url:'https://www.zentrixinfotech.com/blog/'+p.slug,lastModified:new Date(p.updated_at)})),...rows.map(normalizeSeoPage).filter(p=>p.metadata.includeInSitemap).map(p=>({url:'https://www.zentrixinfotech.com/'+p.slug,lastModified:p.updatedAt?new Date(p.updatedAt):undefined,priority:Number(p.metadata.sitemapPriority)}))];
 }

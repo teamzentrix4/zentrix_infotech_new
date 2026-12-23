@@ -1,0 +1,35 @@
+.city-manager {color:#233450; min-width:0}
+.city-manager .admin-intro {flex-wrap:wrap; gap:16px}
+.city-manager a {color:#087f78; text-decoration:underline; text-underline-offset:3px}
+.city-panel {margin-top:22px; padding:clamp(16px,2vw,30px); border:1px solid #dde5ee; border-radius:12px; background:white}
+.city-panel h2,.city-panel h3 {font-size:18px; font-weight:700; margin:0}
+.city-tools,.city-actions {display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+.city-actions {justify-content:flex-end}
+.city-manager button,.city-panel input:not([type=checkbox]),.city-panel textarea {
+  border:1px solid #cfd9e9; border-radius:7px; background:white; color:#243553;
+  padding:10px 14px; font:inherit; box-sizing:border-box; max-width:100%; min-width:0
+}
+.city-manager button {cursor:pointer; font-weight:600}
+.city-manager button:hover {background:#f3f8fb}
+.city-manager .city-primary {border-color:#0d9789; color:white; background:#0d9789}
+.city-manager .city-primary:hover {background:#08756a}
+.city-manager .city-remove {color:#b42318}
+.city-manager button:disabled {cursor:default; opacity:.55}
+.city-row {display:grid; grid-template-columns:140px minmax(0,1fr) auto; gap:20px; align-items:center; padding:20px 0; border-top:1px solid #e3e8f1; overflow-wrap:anywhere}
+.city-row:last-child {padding-bottom:0}
+.city-row img,.city-preview {width:100%; aspect-ratio:2/1; object-fit:cover; border-radius:9px}
+.city-row p,.city-manager small {font-weight:400; color:#64748b; margin:5px 0 0; font-size:14px}
+.city-tools {margin-bottom:18px}
+.city-editor {display:grid; grid-template-columns:1.2fr 1fr; gap:28px; margin:20px 0; border:none; padding:0; min-width:0}
+.city-fields,.city-fields label {display:flex; flex-direction:column; gap:8px; font-weight:600; min-width:0}
+.city-fields {gap:18px}
+.city-fields .city-check,.city-slug {display:flex; align-items:center; flex-direction:row; gap:8px}
+.city-fields input:not([type=checkbox]),.city-fields textarea {width:100%; font-weight:400}
+.city-check input {accent-color:#0d9789; width:17px; height:17px}
+.city-preview {background:#eff4fa; color:#617389; display:grid; place-items:center}
+.city-notice {margin-top:12px; color:#08756a}
+@media(max-width:1000px){
+  .city-editor {grid-template-columns:minmax(0,1fr)}
+  .city-row {grid-template-columns:100px minmax(0,1fr); gap:12px}
+  .city-row .city-actions {grid-column:1/-1}
+}
