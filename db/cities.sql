@@ -17,3 +17,6 @@ BEGIN
       ('Noida', 'noida', 'Custom software, websites and mobile apps for growing teams in Noida.', '/images/cities/noida.webp');
   END IF;
 END $$;
+
+-- Optional destination for the city card's Explore link; retain existing routes by default.
+ALTER TABLE city_cards ADD COLUMN IF NOT EXISTS explore_slug VARCHAR(500) NOT NULL DEFAULT '';

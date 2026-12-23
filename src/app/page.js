@@ -2,7 +2,6 @@ import HeroSection from '@/components/HeroSection';
 import TopProjectsSlider from '@/components/TopProjectsSlider';
 import ClientLogosMarquee from '@/components/ClientLogosMarquee';
 import ServicesSection from '@/components/ServicesSection';
-import MarketsShowcase from '@/components/MarketsShowcase';
 import ProductsSection from '@/components/ProductsSection';
 import ProcessSection from '@/components/ProcessSection';
 import PortfolioSection from '@/components/PortfolioSection';
@@ -39,9 +38,6 @@ export default function Home() {
 
       {/* 4. Services Section */}
       <ServicesSection />
-
-      {/* 5. National and international market coverage */}
-      <MarketsShowcase />
 
       {/* 6. Built By Us / Products Section */}
       <ProductsSection />

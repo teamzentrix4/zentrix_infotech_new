@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { readApiResponse } from '@/lib/readApiResponse';
+import { cityExploreHref } from '@/lib/cityLinks';
 import './manage-cities.css';
 
-const blank = { name: '', slug: '', description: '', image_url: '', visible: true };
+const blank = { name: '', slug: '', explore_slug: '', description: '', image_url: '', visible: true };
 const slugify = name => name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -108,6 +109,10 @@ export default function ManageCities() {
                   setForm({ ...form, slug: event.target.value.toLowerCase() });
                 }} /></span>
               </label>
+              <label>Explore page slug (optional)
+                <input maxLength={502} placeholder="web-development-in-moradabad" value={form.explore_slug || ''} onChange={event => setForm({ ...form, explore_slug: event.target.value })} />
+                <small>Enter the published page slug or path, e.g. /services/web-development. Leave blank to use /cities/{form.slug || 'city-name'}.</small>
+              </label>
               <label>Short description
                 <textarea required rows={4} maxLength={300} value={form.description} onChange={event => setForm({ ...form, description: event.target.value })} />
                 <small>Cards show up to two lines. {form.description.length}/300</small>
@@ -140,6 +145,7 @@ export default function ManageCities() {
               <div><h3>{city.name}</h3>
                 {city.visible ? <a href={'/cities/' + city.slug} target="_blank" rel="noreferrer">/cities/{city.slug} ↗</a> : <small>Hidden · /cities/{city.slug}</small>}
                 <p>{city.description}</p>
+                <small>Explore destination: <a href={cityExploreHref(city)} target="_blank" rel="noreferrer">{cityExploreHref(city)}</a></small>
               </div>
               <div className="city-actions">
                 <button disabled={!!busy} onClick={() => edit(city)}>Edit</button>

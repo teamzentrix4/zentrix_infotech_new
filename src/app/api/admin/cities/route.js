@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache';
 import { currentAdminUser, hasPermission, recordAdminActivity, sameOrigin } from '@/lib/adminAuth';
 import { listCities } from '@/lib/cities';
 import { pool } from '@/lib/db';
+import { normalizeCityExploreSlug } from '@/lib/cityLinks';
 
 export const dynamic = 'force-dynamic';
 const fail = (error, status = 400) => NextResponse.json({ error }, { status });
@@ -42,10 +43,14 @@ async function handle(request) {
       if (!description || description.length > 300) return fail('Enter a description of up to 300 characters.');
       if (!validImage(image) || image.length > 2048) return fail('Upload a city image.');
       if (typeof visible !== 'boolean') return fail('Choose whether to show this card.');
-      const values = [name, slug, description, image, visible];
+      let exploreSlug = null;
+      try {
+        if (body.explore_slug !== undefined) exploreSlug = normalizeCityExploreSlug(body.explore_slug);
+      } catch (error) { return fail(error.message); }
+      const values = [name, slug, description, image, visible, exploreSlug];
       result = create
-        ? await pool.query('INSERT INTO city_cards(name,slug,description,image_url,visible) VALUES($1,$2,$3,$4,$5) RETURNING *', values)
-        : await pool.query('UPDATE city_cards SET name=$1,slug=$2,description=$3,image_url=$4,visible=$5,updated_at=now() WHERE id=$6 RETURNING *', [...values, id]);
+        ? await pool.query("INSERT INTO city_cards(name,slug,description,image_url,visible,explore_slug) VALUES($1,$2,$3,$4,$5,COALESCE($6,'')) RETURNING *", values)
+        : await pool.query('UPDATE city_cards SET name=$1,slug=$2,description=$3,image_url=$4,visible=$5,explore_slug=COALESCE($6,explore_slug),updated_at=now() WHERE id=$7 RETURNING *', [...values, id]);
     }
     const city = result.rows[0];
     if (!city) return fail('City no longer exists.', 404);

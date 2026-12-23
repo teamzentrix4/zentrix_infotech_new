@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { cityExploreHref } from '@/lib/cityLinks';
 
 const row = 'blueprint-row spotlight-line w-full flex justify-center relative border-b';
 const inner = 'spotlight-line w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x';
@@ -11,7 +12,7 @@ function CityCard({ city, index }) {
   return (
     <article className="PostCard spotlight-line group relative bg-background overflow-hidden outline outline-1 outline-border">
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-[#56e6ef]/25 via-[#6cedf4]/10 to-transparent" />
-      <Link href={'/cities/' + city.slug} className="relative flex flex-col h-full gap-4 p-3 sm:p-5 lg:p-6 text-textHeading focus-visible:outline-offset-[-3px]">
+      <Link href={cityExploreHref(city)} className="relative flex flex-col h-full gap-4 p-3 sm:p-5 lg:p-6 text-textHeading focus-visible:outline-offset-[-3px]">
         <div className="border border-border bg-cardBg aspect-[2/1] rounded-2xl p-1.5 transition-shadow group-hover:shadow-[0_0_20px_rgba(86,230,239,0.18)]">
           <div className="relative h-full overflow-hidden rounded-xl">
             <img src={city.image_url} loading={index < 3 ? 'eager' : 'lazy'} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />

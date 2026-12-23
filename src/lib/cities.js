@@ -3,7 +3,7 @@ import { pool } from './db';
 
 export async function listCities({ includeHidden = false } = {}) {
   const { rows } = await pool.query(`
-    SELECT id, name, slug, description, image_url, visible, updated_at
+    SELECT id, name, slug, description, image_url, visible, explore_slug, updated_at
     FROM city_cards WHERE visible OR $1 ORDER BY id
   `, [includeHidden]);
   return rows;
