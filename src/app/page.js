@@ -39,21 +39,21 @@ export default function Home() {
       {/* 4. Services Section */}
       <ServicesSection />
 
-      {/* 5. Built By Us / Products Section */}
+      {/* 6. Built By Us / Products Section */}
       <ProductsSection />
 
-      {/* 6. How We Build It / 6-Step Process */}
+      {/* 7. How We Build It / 6-Step Process */}
       <ProcessSection />
 
-      {/* 7. Selected Work / Portfolio Section */}
+      {/* 8. Selected Work / Portfolio Section */}
       <PortfolioSection />
 
-      {/* 8. Call To Action Banner */}
+      {/* 9. Call To Action Banner */}
 
-      {/* 9. Testimonials 3-Column Wall */}
+      {/* 10. Testimonials 3-Column Wall */}
       <TestimonialsSection />
 
-      {/* 10. Frequently Asked Questions Accordion */}
+      {/* 11. Frequently Asked Questions Accordion */}
       <FAQSection />
     </div>
   );

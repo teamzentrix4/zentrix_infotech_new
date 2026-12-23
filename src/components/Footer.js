@@ -63,7 +63,7 @@ export default function Footer() {
             <h2 className="mt-3 font-headingfont text-3xl font-bold tracking-tight sm:text-4xl">Zentrix Infotech</h2> */}
             <p className="mt-3 font-bodyfont text-base leading-7 text-[#525252] dark:text-[#adadad] lg:text-textDescription">Transforming ideas into useful digital products, memorable experiences, and sustainable growth.</p>
             <div className="mt-7 space-y-4 font-bodyfont text-sm leading-6 text-[#525252] dark:text-[#adadad] lg:text-textDescription">
-              <ContactLink type="map" external href="https://www.google.com/maps/search/?api=1&query=28.8366414%2C78.7241805">12/11, Buddhi Vihar Phase 2, Moradabad, Uttar Pradesh 244001</ContactLink>
+              <ContactLink type="map" external href="https://www.google.com/maps/search/?api=1&query=28.8366414%2C78.7241805">12/11, Buddhi Vihar Phase 2, Moradabad, Uttar Pradesh 244103</ContactLink>
               <span className="hidden"><ContactLink href="tel:+917248800839">+91 72488 00839</ContactLink></span>
               <span className="hidden"><ContactLink href="tel:+916397036898">+91 63970 36898</ContactLink></span>
               <span className="hidden md:contents"><ContactLink type="email" href="mailto:info@zentrixinfotech.com">info@zentrixinfotech.com</ContactLink></span>
@@ -78,7 +78,7 @@ export default function Footer() {
           <section className="justify-self-end lg:justify-self-auto">
             <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-teal-800 dark:text-[#a8f4f9]">Discover</p>
             <h2 className="mt-2 font-headingfont text-xl font-bold">Company</h2>
-            <nav aria-label="Company links" className="mt-5 flex flex-col gap-3"><Link className={linkClass} href="/about">About us</Link><Link className={linkClass} href="/projects">Our work</Link><Link className={linkClass} href="/products">Products</Link><Link className={linkClass} href="/blog">Blog</Link><Link className={linkClass} href="/contact">Contact us</Link></nav>
+            <nav aria-label="Company links" className="mt-5 flex flex-col gap-3"><Link className={linkClass} href="/about">About us</Link><Link className={linkClass} href="/projects">Our work</Link><Link className={linkClass} href="/products">Products</Link><Link className={linkClass} href="/blog">Blog</Link><Link className={linkClass} href="/cities">Cities</Link><Link className={linkClass} href="/contact">Contact us</Link></nav>
           </section>
           <section>
             <p className="font-bodyfont text-xs font-bold uppercase tracking-[0.2em] text-teal-800 dark:text-[#a8f4f9]">Stay connected</p>

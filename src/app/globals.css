@@ -238,10 +238,14 @@ input:focus, textarea:focus, select:focus {
 
 .consultation-popup {
   position: relative;
-  width: min(500px, 100%);
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 40px);
   margin: auto;
-  padding: 22px;
-  overflow: hidden;
+  padding: 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   border: 1px solid rgba(255, 255, 255, .1);
   border-radius: 30px 30px 54px 30px;
   color: #eafcfe;
@@ -250,15 +254,15 @@ input:focus, textarea:focus, select:focus {
   animation: consultationRise .42s cubic-bezier(.21,.47,.32,.98) both;
 }
 .consultation-popup::before { content: ''; position: absolute; width: 360px; height: 360px; top: -245px; left: -138px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 218, 255, .22), rgba(86,230,239, .06) 52%, transparent 70%); pointer-events: none; }
-.consultation-popup::after { content: ''; position: absolute; width: 190px; height: 190px; right: -110px; bottom: -100px; border: 1px solid rgba(0, 229, 255, .45); border-radius: 50%; box-shadow: 0 0 0 34px rgba(0, 229, 255, .045), 0 0 0 68px rgba(0, 212, 255, .025); pointer-events: none; }
+.consultation-popup::after { content: none; }
 
 .consultation-close {
   position: absolute;
   top: 18px;
   right: 20px;
   z-index: 1;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(255,255,255,.1);
   border-radius: 50%;
   padding: 0;
@@ -268,7 +272,7 @@ input:focus, textarea:focus, select:focus {
   cursor: pointer;
 }
 .consultation-close:hover { color: #fff; border-color: rgba(0,214,255,.55); background: rgba(0,214,255,.1); }
-.consultation-topbar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; margin: 0 43px 17px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.consultation-topbar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 48px 16px 0; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
 .consultation-logo { display: block; width: 148px; height: 36px; object-fit: contain; object-position: left center; }
 .consultation-logo-light { display: none; }
 .light .consultation-popup { color: #203234; background: linear-gradient(135deg, #fafeff, #f0f9f9); border-color: rgba(55,121,124, .14); box-shadow: 0 30px 90px rgba(14,48,50, .28), 0 0 0 1px rgba(255,255,255,.8) inset; }
@@ -287,7 +291,7 @@ input:focus, textarea:focus, select:focus {
 .light .consultation-close { color: #5b797a; border-color: rgba(51,95,96,.12); background: rgba(51,95,96,.04); }
 .consultation-step { display: inline-flex; align-items: center; gap: 7px; color: #b3ced0; font: 700 10px/1 Lato, sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .consultation-step i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #15ddbb; box-shadow: 0 0 0 4px rgba(21,221,187,.12); }
-.consultation-heading { position: relative; z-index: 1; max-width: 450px; margin-bottom: 14px; }
+.consultation-heading { position: relative; z-index: 1; max-width: 100%; margin-bottom: 16px; }
 .consultation-kicker { display: block; margin-bottom: 11px; color: #45d8f0; font: 700 10px/1 Lato, sans-serif; letter-spacing: .16em; }
 .consultation-heading h2 {
   margin: 0;
@@ -297,7 +301,7 @@ input:focus, textarea:focus, select:focus {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  white-space: nowrap;
+  white-space: normal;
 }
 .consultation-heading h2 em { color: #8becf2; font-style: normal; }
 .consultation-heading p { max-width: 430px; margin: 11px 0 0; color: #afc0c0; font-family: Lato, sans-serif; font-size: 14px; line-height: 1.5; }
@@ -357,26 +361,42 @@ input:focus, textarea:focus, select:focus {
 .light .consultation-select-menu button { color: #294647; }
 .light .consultation-select-menu button:hover, .light .consultation-select-menu button.is-selected { color: #fff; background: linear-gradient(90deg, #56e6ef, #44d4dd); }
 
+@media (min-width: 561px) {
+  .consultation-popup { padding: 18px; }
+  .consultation-popup .consultation-heading h2 { font-size: 28px; }
+  .consultation-popup .consultation-heading { margin-bottom: 12px; }
+  .consultation-popup .consultation-topbar { margin-bottom: 12px; }
+}
+
+/* Keep the popup comfortable without shrinking its controls to fit the screen. */
+.consultation-popup .consultation-form { gap: 10px; padding: 14px; }
+.consultation-popup .consultation-grid { gap: 12px; }
+.consultation-popup .consultation-field { min-width: 0; gap: 6px; font-size: 13px; line-height: 1.4; }
+.consultation-popup .consultation-field input,
+.consultation-popup .consultation-field textarea,
+.consultation-popup .consultation-select-trigger { min-height: 44px; padding: 9px 12px; font-size: 16px; line-height: 1.4; }
+.consultation-popup .consultation-field textarea { height: 76px; min-height: 76px; }
+.consultation-popup .consultation-submit { min-height: 46px; padding: 11px 22px; font-size: 15px; }
+.consultation-popup .consultation-safe { margin-top: 12px; text-align: center; line-height: 1.5; }
+.consultation-popup .consultation-select-trigger span { min-width: 0; overflow-wrap: anywhere; }
+.consultation-popup .consultation-select-trigger i { flex-shrink: 0; margin-left: 12px; }
+
 @media (max-width: 560px) {
-  .consultation-overlay { display: flex; align-items: center; justify-content: center; padding: 4px; overflow: hidden; }
-  .consultation-popup { width: min(460px, 100%); max-height: calc(100dvh - 8px); margin: 0 auto; padding: 12px 10px 9px; border-radius: 22px 22px 32px 22px; overflow: hidden; }
-  .consultation-close { top: 13px; right: 14px; width: 29px; height: 29px; font-size: 25px; line-height: 25px; }
-  .consultation-topbar { margin: 0 38px 9px 0; padding-bottom: 7px; }
-  .consultation-logo { width: 105px; height: 25px; }
-  .consultation-step { font-size: 9px; letter-spacing: .06em; }
-  .consultation-heading { margin-bottom: 8px; }
-  .consultation-kicker { margin-bottom: 5px; font-size: 8px; }
-  .consultation-heading h2 { font-size: clamp(22px, 6.8vw, 28px); line-height: 1.05; white-space: normal; }
-  .consultation-heading p { margin-top: 5px; font-size: 11px; line-height: 1.25; }
-  .consultation-form { gap: 6px; padding: 9px; border-radius: 15px; }
-  .consultation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .consultation-field { gap: 3px; font-size: 10px; }
-  .consultation-field input, .consultation-field select, .consultation-field textarea { padding: 6px 8px; border-radius: 8px; font-size: 12px; }
-  .consultation-field input::placeholder, .consultation-field textarea::placeholder { font-size: 11px; }
-  .consultation-select-trigger { min-height: 32px; padding: 6px 8px; border-radius: 8px; font-size: 12px; }
-  .consultation-field textarea { min-height: 44px; resize: none; }
-  .consultation-submit { min-height: 34px; padding: 7px 14px; font-size: 12px; }
-  .consultation-safe { margin-top: 6px; font-size: 9px; }
+  .consultation-overlay { padding: 12px; }
+  .consultation-popup { width: 100%; max-height: calc(100dvh - 24px); padding: 12px 14px; border-radius: 20px; }
+  .consultation-close { top: 12px; right: 12px; }
+  .consultation-topbar { flex-direction: column; align-items: flex-start; gap: 6px; margin: 0 48px 10px 0; padding-bottom: 8px; }
+  .consultation-logo { width: 120px; height: 29px; }
+  .consultation-step { font-size: 10px; letter-spacing: .06em; }
+  .consultation-heading { margin-bottom: 10px; }
+  .consultation-kicker { margin-bottom: 6px; font-size: 10px; line-height: 1.4; }
+  .consultation-heading h2 { font-size: clamp(24px, 6vw, 28px); line-height: 1.2; }
+  .consultation-heading p { margin-top: 6px; font-size: 13px; line-height: 1.4; }
+  .consultation-popup .consultation-form { gap: 8px; padding: 0; border: 0; background: transparent; backdrop-filter: none; }
+  .consultation-popup .consultation-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .consultation-popup .consultation-field textarea { height: 60px; min-height: 60px; }
+  .consultation-popup .consultation-field { gap: 4px; }
+  .consultation-popup .consultation-safe { margin-top: 8px; }
 }
 
 /* Site-wide responsive foundation */
@@ -912,6 +932,35 @@ html:has(.intro-overlay) {
   animation-play-state: paused;
 }
 
+@keyframes markets-network-drift {
+  0%, 100% { transform: translate3d(-2%, 0, 0) scale(1); opacity: .5; }
+  50% { transform: translate3d(2%, -4%, 0) scale(1.04); opacity: 1; }
+}
+
+@keyframes markets-network-pulse {
+  0%, 100% { transform: scale(.8); opacity: .35; box-shadow: 0 0 0 0 rgba(86, 230, 239, .25); }
+  50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 0 10px rgba(86, 230, 239, 0); }
+}
+
+.markets-network { background: radial-gradient(circle at 50% 50%, rgba(0, 229, 255, .11), transparent 45%), #0b171b; }
+.markets-network-grid { background-image: linear-gradient(rgba(86, 230, 239, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(86, 230, 239, .08) 1px, transparent 1px); background-size: 34px 34px; animation: markets-network-drift 9s ease-in-out infinite; }
+.markets-world-map { color: rgba(120, 212, 223, .2); opacity: .95; animation: markets-network-drift 12s ease-in-out infinite; }
+.markets-map-land { color: rgba(93, 187, 202, .2); }
+.markets-map-routes { color: rgba(168, 244, 249, .75); }
+.markets-map-points { color: #56e6ef; filter: drop-shadow(0 0 8px rgba(86, 230, 239, .95)); }
+.markets-network-line { position: absolute; height: 1px; width: 70%; background: linear-gradient(90deg, transparent, rgba(168, 244, 249, .7), transparent); transform-origin: center; animation: markets-network-drift 7s ease-in-out infinite; }
+.markets-network-line-one { left: 5%; top: 42%; transform: rotate(9deg); }
+.markets-network-line-two { right: 5%; top: 62%; transform: rotate(-10deg); animation-delay: -3s; }
+.markets-network-node { position: absolute; z-index: 1; height: 8px; width: 8px; border-radius: 999px; background: #56e6ef; animation: markets-network-pulse 3s ease-in-out infinite; }
+.markets-network-node-one { left: 19%; top: 28%; }
+.markets-network-node-two { right: 24%; top: 54%; animation-delay: -1s; }
+.markets-network-node-three { left: 68%; bottom: 18%; animation-delay: -2s; }
+.markets-chip { animation: markets-network-pulse 4s ease-in-out infinite; animation-fill-mode: both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .markets-network-grid, .markets-network-line, .markets-network-node, .markets-chip { animation: none; }
+}
+
 .animate-scroll-up {
   animation: scrollUp 70s linear infinite;
 }
@@ -1182,12 +1231,13 @@ pre, code { overflow-wrap: anywhere; }
   .consultation-popup {
     max-height: calc(100vh - 24px);
     max-height: calc(100dvh - 24px);
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 }
 
-@media (max-width: 380px) {
-  .consultation-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 360px) {
+  .consultation-popup .consultation-grid { grid-template-columns: minmax(0, 1fr); }
   .consultation-topbar { flex-wrap: wrap; }
 }
 

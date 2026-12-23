@@ -1,0 +1,63 @@
+.cities-directory { --cities-accent: #46dfd0; width: 100%; background: rgb(var(--background)); color: rgb(var(--text-heading)); padding: 40px 0 80px; font-family: Lato, system-ui, sans-serif; }
+.cities-container { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+.cities-hero { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 380px; overflow: hidden; border: 1px solid #2a454d; border-radius: 30px; background: #11242b; color: #eef8f9; }
+.cities-hero-copy { position: relative; z-index: 1; padding: 48px 32px; }
+.cities-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; color: var(--cities-accent); font-size: 13px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+.cities-eyebrow::before { content: ''; width: 28px; height: 3px; background: currentColor; flex-shrink: 0; }
+.cities-hero h1 { margin: 0 0 18px; font-family: 'Darker Grotesque', system-ui, sans-serif; font-size: clamp(42px, 5.3vw, 64px); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; }
+.cities-hero h1 span { color: var(--cities-accent); }
+.cities-hero-description { max-width: 470px; margin: 0; color: #bdd0dc; font-size: 19px; line-height: 1.65; }
+.cities-hero-art { position: relative; min-width: 0; }
+.cities-skyline { position: absolute; width: 100%; height: 100%; max-width: none; }
+.cities-hero-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #11242b, transparent 28%); pointer-events: none; }
+.cities-network { position: absolute; right: 24px; bottom: 22px; z-index: 1; padding: 9px 16px; border: 1px solid #405d63; border-radius: 30px; background: #10252c; color: #d2e7ed; font-size: 12px; }
+.cities-results { margin-top: 44px; }
+.cities-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+.cities-toolbar h2 { margin: 0; font-family: 'Darker Grotesque', system-ui, sans-serif; font-size: 36px; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
+.cities-toolbar p { margin: 8px 0 0; color: rgb(var(--text-description)); font-size: 17px; }
+.cities-search { position: relative; width: min(360px, 100%); flex-shrink: 0; }
+.cities-search > svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; color: rgb(var(--text-description)); pointer-events: none; }
+.cities-search input { width: 100%; min-height: 56px; border: 1px solid rgb(var(--border)); border-radius: 16px; padding: 12px 16px 12px 52px; color: rgb(var(--text-heading)); background: rgb(var(--card-bg)); font: inherit; font-size: 16px; }
+.cities-search input:focus-visible { outline: 2px solid var(--cities-accent); outline-offset: 3px; }
+.cities-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.cities-card { min-width: 0; overflow: hidden; border: 1px solid rgb(var(--border)); border-radius: 22px; background: rgb(var(--card-bg)); }
+.cities-card-link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+.cities-card-link:focus-visible { outline: 3px solid var(--cities-accent); outline-offset: -4px; border-radius: 22px; }
+.cities-card-image { aspect-ratio: 1.9; background: #234752; overflow: hidden; }
+.cities-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cities-card-body { display: flex; flex: 1; flex-direction: column; padding: 26px; }
+.cities-region { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--cities-accent); font-size: 13px; font-weight: 800; letter-spacing: .025em; }
+.cities-region svg { width: 17px; height: 17px; flex-shrink: 0; }
+.cities-card h3 { margin: 0 0 10px; font-family: 'Darker Grotesque', system-ui, sans-serif; font-size: 36px; font-weight: 800; line-height: 1.1; }
+.cities-description { margin: 0 0 22px; color: rgb(var(--text-description)); font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
+.cities-card-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 22px; border-top: 1px solid rgb(var(--border)); }
+.cities-explore { display: inline-flex; align-items: center; gap: 10px; color: var(--cities-accent); font-size: 16px; font-weight: 800; }
+.cities-explore svg { width: 18px; height: 18px; }
+.cities-card-link:hover .cities-explore { text-decoration: underline; text-underline-offset: 4px; }
+.cities-empty { padding: 48px 24px; text-align: center; border: 1px solid rgb(var(--border)); border-radius: 22px; background: rgb(var(--card-bg)); }
+.cities-empty h3 { font-size: 24px; font-weight: 700; }
+.cities-empty p { margin: 10px 0; color: rgb(var(--text-description)); }
+.cities-empty button { min-height: 44px; margin-top: 12px; padding: 10px 20px; border-radius: 10px; background: var(--cities-accent); color: #10242b; font-weight: 700; }
+.light .cities-directory { --cities-accent: #087f7a; }
+.light .cities-hero { --cities-accent: #46dfd0; }
+@media (max-width: 767px) {
+  .cities-directory { padding: 24px 0 48px; }
+  .cities-container { width: calc(100% - 32px); }
+  .cities-hero { grid-template-columns: 1fr; border-radius: 24px; }
+  .cities-hero-copy { padding: 30px 24px 22px; }
+  .cities-eyebrow { font-size: 11px; gap: 9px; margin-bottom: 18px; }
+  .cities-hero h1 { font-size: 46px; }
+  .cities-hero-description { font-size: 16px; }
+  .cities-hero-art { min-height: 220px; }
+  .cities-hero-art::after { background: linear-gradient(180deg, #11242b, transparent 35%); }
+  .cities-network { right: 16px; bottom: 16px; }
+  .cities-results { margin-top: 32px; }
+  .cities-toolbar { align-items: stretch; flex-direction: column; gap: 18px; margin-bottom: 20px; }
+  .cities-search { width: 100%; }
+  .cities-toolbar h2 { font-size: 32px; }
+  .cities-toolbar p { font-size: 15px; }
+  .cities-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cities-card-body { padding: 22px; }
+  .cities-card h3 { font-size: 32px; }
+  .cities-description { font-size: 15px; }
+}

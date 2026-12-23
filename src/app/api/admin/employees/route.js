@@ -4,7 +4,7 @@ import { pool } from '@/lib/db';
 import { currentAdminUser, hashPassword, hasPermission, sameOrigin } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
-const permissions = ['seo', 'blog', 'leads', 'sitemap'];
+const permissions = ['seo', 'blog', 'cities', 'leads', 'sitemap'];
 const cleanPermissions = value => [...new Set((Array.isArray(value) ? value : []).filter(item => permissions.includes(item)))];
 const authorised = async () => {
   const user = await currentAdminUser();

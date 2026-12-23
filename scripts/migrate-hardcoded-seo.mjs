@@ -1,15 +1,18 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 
-const sourceRepo = path.resolve(process.argv[2] || '');
+const args = process.argv.slice(2).filter(arg => arg !== '--dry-run');
+const sourceRepo = args.length ? path.resolve(args[0]) : fileURLToPath(new URL('../../kmjnhbgvzen/', import.meta.url));
 const dryRun = process.argv.includes('--dry-run');
 const appRoot = path.join(sourceRepo, 'src', 'app');
 const seoGroups = ['(citypages)', '(software_keywords)', '(Industriespages)'];
 
-if (!sourceRepo || !fs.existsSync(appRoot)) {
-  console.error('Usage: node scripts/migrate-hardcoded-seo.mjs <source-repo> [--dry-run]');
+if (args.length > 1 || !seoGroups.some(group => fs.existsSync(path.join(appRoot, group)))) {
+  console.error('No legacy SEO route groups found in', appRoot);
+  console.error('Usage: node scripts/migrate-hardcoded-seo.mjs [source-repo] [--dry-run]');
   process.exit(1);
 }
 
@@ -72,7 +75,7 @@ function metadataFrom(page) {
     metaDescription: field(metadata, 'description'),
     keywords,
     canonical: alternates >= 0 ? field(metadata, 'canonical', alternates) : '',
-    ogImage: openGraph >= 0 ? field(metadata, 'url', openGraph) : ''
+    ogImage: openGraph >= 0 ? field(metadata.slice(openGraph).match(/\bimages\s*:\s*\[([\s\S]*?)\]/)?.[1] || '', 'url') : ''
   };
 }
 
@@ -82,7 +85,7 @@ function heroFrom(banner) {
   const h1Index = banner.search(/<h1\b/i);
   const subtitle = paragraphs.find(item => item.index > h1Index)?.text || '';
   const background = banner.match(/backgroundImage\s*:\s*["'\x60]url\(["']?([^"')]+)["']?\)/i)?.[1] || '';
-  const image = banner.match(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i)?.[1] || '';
+  const image = banner.match(/<(?:img|Image)\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i)?.[1] || '';
   return { title: h1, subtitle, heroImage: background || image };
 }
 
@@ -167,7 +170,7 @@ function routePath(groupRoot, directory) {
 
 function collectPages() {
   const records = [];
-  const usedPaths = new Map();
+  const usedPaths = new Set();
   for (const group of seoGroups) {
     const groupRoot = path.join(appRoot, group);
     if (!fs.existsSync(groupRoot)) continue;
@@ -179,9 +182,6 @@ function collectPages() {
       if (!fs.existsSync(pageFile)) continue;
       let slug = routePath(groupRoot, directory);
       if (!slug) continue;
-      const seen = usedPaths.get(slug) || 0;
-      usedPaths.set(slug, seen + 1);
-      if (seen) slug += `-legacy-${seen + 1}`;
 
       const page = fs.readFileSync(pageFile, 'utf8');
       const bannerFile = path.join(directory, 'Banner.jsx');
@@ -189,6 +189,13 @@ function collectPages() {
       const banner = fs.existsSync(bannerFile) ? fs.readFileSync(bannerFile, 'utf8') : '';
       const content = fs.existsSync(contentFile) ? fs.readFileSync(contentFile, 'utf8') : page;
       const metadata = metadataFrom(page);
+      // Legacy folders containing spaces can normalize to another page's exact path.
+      if (path.basename(directory).includes(' ') && metadata.canonical) {
+        const alternative = new URL(metadata.canonical).pathname.slice(1).replace(/\/$/, '');
+        if (/^[a-z0-9]+(?:[-/][a-z0-9]+)*$/.test(alternative)) slug = alternative;
+      }
+      if (usedPaths.has(slug)) throw new Error('Duplicate legacy SEO path: ' + slug);
+      usedPaths.add(slug);
       const hero = heroFrom(banner || page);
       const faqs = faqFrom(content);
       const title = hero.title || metadata.metaTitle.split('|')[0].trim() || slug.split('/').at(-1).split('-').map(word => word[0]?.toUpperCase() + word.slice(1)).join(' ');
@@ -208,6 +215,7 @@ function collectPages() {
 }
 
 const records = collectPages();
+if (!records.length) throw new Error('No SEO pages found in ' + appRoot);
 const groupCounts = Object.fromEntries(seoGroups.map(group => [group, records.filter(record => record.sourceGroup === group).length]));
 console.log(`Found ${records.length} SEO pages`, groupCounts);
 
@@ -216,30 +224,34 @@ if (dryRun) {
   process.exit(0);
 }
 
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required.');
+const client = new pg.Client({ connectionString: process.env.DATABASE_URL.replace(/([?&]sslmode=)require(?=&|$)/, '$1verify-full') });
 await client.connect();
 try {
   await client.query('BEGIN');
   await client.query(`CREATE TABLE IF NOT EXISTS seo_pages (
     id SERIAL PRIMARY KEY,
-    slug TEXT NOT NULL UNIQUE,
+    slug TEXT NOT NULL UNIQUE CHECK (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*$'),
     title TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','published')),
     data JSONB NOT NULL DEFAULT '{}',
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
   )`);
-  await client.query('ALTER TABLE seo_pages DROP CONSTRAINT IF EXISTS seo_pages_slug_check');
-  await client.query("ALTER TABLE seo_pages ADD CONSTRAINT seo_pages_slug_check CHECK (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*(\\/[a-z0-9]+(-[a-z0-9]+)*)*$')");
-  const payload = records.map(({ slug, title, status, data }) => ({ slug, title, status, data }));
-  await client.query(`INSERT INTO seo_pages(slug,title,status,data)
-    SELECT slug,title,status,data
-    FROM jsonb_to_recordset($1::jsonb) AS imported(slug text,title text,status text,data jsonb)
-    ON CONFLICT(slug) DO UPDATE SET title=EXCLUDED.title,status=EXCLUDED.status,data=EXCLUDED.data,updated_at=now()`,
-    [JSON.stringify(payload)]);
+  await client.query('ALTER TABLE seo_pages ADD COLUMN IF NOT EXISTS published_at TIMESTAMPTZ');
+  let inserted = 0;
+  for (let start = 0; start < records.length; start += 100) {
+    const batch = records.slice(start, start + 100);
+    const result = await client.query(`INSERT INTO seo_pages(slug,title,status,data,published_at)
+      SELECT slug,title,status,data,now()
+      FROM jsonb_to_recordset($1::jsonb) AS imported(slug text,title text,status text,data jsonb)
+      ON CONFLICT(slug) DO NOTHING`, [JSON.stringify(batch)]);
+    inserted += result.rowCount;
+  }
+  const { rows } = await client.query('SELECT count(*)::int AS count FROM seo_pages WHERE slug=ANY($1::text[])', [records.map(r => r.slug)]);
+  if (rows[0].count !== records.length) throw new Error('Missing SEO pages after import.');
   await client.query('COMMIT');
-  const { rows } = await client.query("SELECT count(*)::int AS count FROM seo_pages WHERE data->>'status'='published'");
-  console.log(`Migration complete. SEO table contains ${rows[0].count} published page records.`);
+  console.log('SEO migration complete:', inserted, 'inserted,', rows[0].count, 'paths verified.');
 } catch (error) {
   await client.query('ROLLBACK');
   throw error;

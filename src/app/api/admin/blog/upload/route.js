@@ -8,7 +8,7 @@ import { pool } from '@/lib/db';
 export const runtime = 'nodejs';
 
 export async function POST(request) {
-  const user = await currentAdminUser(); if (!user) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 }); if (!hasPermission(user, 'blog') && !hasPermission(user, 'seo')) return NextResponse.json({ error: 'Permission denied.' }, { status: 403 });
+  const user = await currentAdminUser(); if (!user) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 }); if (!hasPermission(user, 'blog') && !hasPermission(user, 'seo') && !hasPermission(user, 'cities')) return NextResponse.json({ error: 'Permission denied.' }, { status: 403 });
   if (!sameOrigin(request)) return NextResponse.json({ error: 'Invalid request.' }, { status: 403 });
   const length = Number(request.headers.get('content-length') || 0);
   if (length > 25 * 1024 * 1024 + 65536) return NextResponse.json({ error: 'Image must be 25 MB or smaller.' }, { status: 413 });

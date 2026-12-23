@@ -80,8 +80,9 @@ export default function Header() {
     { name: 'Home', href: '/' },
     { name: 'Services', href: '/services' },
     { name: 'Products', href: '/products' },
-    { name: 'Projects', href: '/projects' },
+    { name: 'Portfolio', href: '/projects' },
     { name: 'Blog', href: '/blog' },
+    { name: 'Cities', href: '/cities' },
     { name: 'About Us', href: '/about' },
   ];
 
@@ -164,7 +165,7 @@ export default function Header() {
             return (
               <Link
                 key={item.href}
-                className={`flex justify-center items-center whitespace-nowrap px-3 py-2 rounded-lg transition-all duration-200 hover:cursor-pointer xl:px-5 2xl:px-6 ${
+                className={`flex justify-center items-center whitespace-nowrap px-2 py-2 rounded-lg transition-all duration-200 hover:cursor-pointer xl:px-3 2xl:px-5 ${
                   active
                     ? 'font-bold text-navTextHover bg-navBtnsBG shadow-sm'
                     : 'font-semibold text-textHeading hover:text-navTextHover'

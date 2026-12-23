@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-// Replace these demo values with the three client Instagram profiles when available.
+// Featured Instagram profiles for the social media optimization showcase.
 const INSTAGRAM_PROFILES = [
   {
     handle: '@oracleeyehospital',
@@ -46,12 +46,57 @@ const INSTAGRAM_PROFILES = [
     href: 'https://www.instagram.com/jigyasa_hospital?knvt=MzVrN3htcGFqOGto',
     topics: ['Care that matters', 'Health tips', 'Here for you'],
   },
+  {
+    handle: '@psdecorindia',
+    name: 'PS Decor India',
+    niche: 'Interior design · India',
+    initials: 'PS',
+    logo: '/images/instagram/ps-decor-india-logo.png',
+    accent: 'from-amber-400 via-orange-500 to-rose-500',
+    growth: '—',
+    growthLabel: 'Profile growth',
+    followers: '—',
+    postCount: '—',
+    reach: '—',
+    href: 'https://www.instagram.com/psdecorindia?evlk=aHVocmZxb2MxZGt3',
+    topics: ['Interior design', 'Spaces that inspire', 'Design details'],
+  },
+  {
+    handle: '@jeevanjyoti_hospital_',
+    name: 'Jeevan Jyoti Hospital',
+    niche: 'Healthcare · Moradabad',
+    initials: 'JJ',
+    logo: '/images/instagram/jeevan-jyoti-hospital-logo.webp',
+    accent: 'from-emerald-400 via-teal-500 to-cyan-400',
+    growth: '—',
+    growthLabel: 'Profile growth',
+    followers: '—',
+    postCount: '—',
+    reach: '—',
+    href: 'https://www.instagram.com/jeevanjyoti_hospital_?cnvx=MW5sbGRzODVva282Mg==',
+    topics: ['Compassionate care', 'Health services', 'Family wellness'],
+  },
+  {
+    handle: '@alluringglimpsesstudio',
+    name: 'Alluring Glimpses Studio',
+    niche: 'Creative studio · Moradabad',
+    initials: 'AG',
+    logo: '/images/instagram/alluring-glimpses-logo.jpg',
+    accent: 'from-violet-500 via-fuchsia-500 to-pink-400',
+    growth: '—',
+    growthLabel: 'Profile growth',
+    followers: '—',
+    postCount: '—',
+    reach: '—',
+    href: 'https://www.instagram.com/alluringglimpsesstudio?bqrl=emlqNHNnY2pzbzkw',
+    topics: ['Creative direction', 'Visual stories', 'Brand moments'],
+  },
 ];
 
 function ProfileAvatar({ profile, compact = false }) {
   return (
     <span className={`block shrink-0 rounded-full bg-gradient-to-br p-[2px] ${profile.accent} ${compact ? 'h-10 w-10' : 'h-11 w-11'}`}>
-      <img src={profile.logo} alt={`${profile.name} logo`} className="h-full w-full rounded-full bg-white object-contain p-[2px]" />
+      {profile.logo ? <img src={profile.logo} alt={`${profile.name} logo`} className="h-full w-full rounded-full bg-white object-contain p-[2px]" /> : <span className="grid h-full w-full place-items-center rounded-full bg-cardBg text-[10px] font-black text-textHeading">{profile.initials}</span>}
     </span>
   );
 }
@@ -110,17 +155,17 @@ export default function InstagramProfileShowcase() {
           <div className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-[#0b1313] p-4 pb-10 sm:p-6 sm:pb-10">
             <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#56e6ef]/30 blur-3xl" />
             <div className="absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-pink-500/20 blur-3xl" />
-            <div className="relative mx-auto grid w-full max-w-[340px]">
+            <div className="relative mx-auto grid w-full max-w-[520px]">
               {INSTAGRAM_PROFILES.map((profile, index) => {
                 const isActive = active === index;
                 return (
-                  <a key={profile.handle} href={profile.href} target="_blank" rel="noreferrer" aria-label={`Open ${profile.name} on Instagram`} tabIndex={isActive ? 0 : -1} className={`col-start-1 row-start-1 min-w-0 w-full cursor-pointer rounded-[1.8rem] border border-white/15 bg-[#131d1e]/95 p-3 text-white shadow-2xl transition-all duration-700 hover:border-white/40 ${isActive ? 'translate-x-0 scale-100 opacity-100 z-20' : index < active ? '-translate-x-8 scale-95 opacity-0 z-0 pointer-events-none' : 'translate-x-8 scale-95 opacity-0 z-0 pointer-events-none'}`}>
+                  <a key={profile.handle} href={profile.href} target="_blank" rel="noreferrer" aria-label={`Open ${profile.name} on Instagram`} tabIndex={isActive ? 0 : -1} className={`col-start-1 row-start-1 min-w-0 w-full cursor-pointer rounded-[1.8rem] border border-white/15 bg-[#131d1e]/95 p-4 text-white shadow-2xl transition-all duration-700 hover:border-white/40 sm:p-5 ${isActive ? 'translate-x-0 scale-100 opacity-100 z-20' : index < active ? '-translate-x-8 scale-95 opacity-0 z-0 pointer-events-none' : 'translate-x-8 scale-95 opacity-0 z-0 pointer-events-none'}`}>
                     <div className="flex items-center justify-between border-b border-white/10 pb-3">
                       <div className="flex items-center gap-2.5"><ProfileAvatar profile={profile} compact /><div><p className="text-sm font-bold">{profile.name}</p><p className="text-[11px] text-white/55">{profile.handle}</p></div></div>
                       <InstagramIcon className="h-5 w-5 text-white/80" />
                     </div>
                     <div className="grid grid-cols-3 gap-2 py-3 text-center"><div><p className="text-sm font-bold">{profile.postCount}</p><p className="text-[10px] text-white/50">posts</p></div><div><p className="text-sm font-bold">{profile.followers}</p><p className="text-[10px] text-white/50">followers</p></div><div><p className="text-sm font-bold text-[#a6f4f9]">{profile.growth}</p><p className="text-[10px] text-white/50">growth</p></div></div>
-                    <div aria-hidden="true" className="relative flex h-40 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0d191a] sm:h-44">
+                    <div aria-hidden="true" className="relative flex h-48 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0d191a] sm:h-56">
                       <div className={`absolute h-32 w-32 rounded-full bg-gradient-to-br ${profile.accent} opacity-30 blur-3xl animate-pulse`} />
                       <div className="absolute h-32 w-32 rounded-full border border-white/10" />
                       <div className="absolute h-24 w-24 rounded-full border border-white/15" />

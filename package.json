@@ -7,8 +7,10 @@
     "build": "next build",
     "start": "next start",
     "db:setup": "node scripts/setup-db.mjs",
+    "db:setup-cities": "node scripts/setup-db.mjs --cities-only",
     "db:migrate-seo": "node scripts/migrate-hardcoded-seo.mjs",
     "db:migrate-blogs": "node scripts/migrate-legacy-blogs.mjs",
+    "db:migrate-leads": "node scripts/migrate-formsubmit-leads.mjs",
     "db:migrate-images": "node scripts/migrate-images-to-cloudinary.mjs",
     "admin:credentials": "node scripts/admin-credentials.mjs",
     "admin:setup": "node scripts/setup-admin.mjs"
