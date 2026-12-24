@@ -1307,3 +1307,56 @@ a.blog-contact-cta:focus-visible,
 a.blog-contact-cta svg {
   color: #000 !important;
 }
+
+/* Stack advertising budget rows into readable cards on small screens. */
+@media (max-width: 639px) {
+  #advertising-budget-planning table { display: block; width: 100%; overflow: visible; }
+  #advertising-budget-planning thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #advertising-budget-planning tbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #advertising-budget-planning tbody tr { display: block; padding: 18px; border: 1px solid rgb(var(--border)); border-radius: 16px; background: rgb(var(--card-bg)); }
+  #advertising-budget-planning td { display: block; width: 100%; padding: 0; border: 0; font-size: 14px; line-height: 1.6; overflow-wrap: normal; }
+  #advertising-budget-planning td:first-child { color: rgb(var(--text-heading)); font-size: 17px; font-weight: 700; line-height: 1.4; }
+  #advertising-budget-planning td:nth-child(2) { margin: 14px 0; padding: 12px 0; border-top: 1px solid rgb(var(--border)); border-bottom: 1px solid rgb(var(--border)); color: rgb(var(--text-heading)); font-size: 18px; font-weight: 700; white-space: nowrap; }
+  #advertising-budget-planning td:nth-child(2)::before { content: 'Indicative monthly ad spend'; display: block; margin-bottom: 4px; color: rgb(var(--text-description)); font-size: 12px; font-weight: 400; white-space: normal; }
+  #advertising-budget-planning td:nth-child(3)::before { content: 'Suitable for'; display: block; margin-bottom: 4px; color: rgb(var(--text-heading)); font-size: 12px; font-weight: 700; }
+}
+
+/* Two video service, editing and content strategy cards per row on mobile. */
+@media (max-width: 639px) {
+  #creative-partner > .grid,
+  #video-marketing > .grid,
+  #production-technology > .grid,
+  #video-formats > .grid,
+  #color-grading > .grid,
+  #production-quality > .grid,
+  #editing-capabilities > .grid,
+  #video-service-cards > .grid,
+  #content-strategy > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #creative-partner > .grid > article,
+  #video-marketing > .grid > article,
+  #production-technology > .grid > article,
+  #video-formats > .grid > article,
+  #color-grading > .grid > article,
+  #production-quality > .grid > article,
+  #editing-capabilities > .grid > article,
+  #video-service-cards > .grid > article,
+  #content-strategy > .grid > article { min-width: 0; padding: 14px 12px; }
+  #creative-partner > .grid > article h4,
+  #video-marketing > .grid > article h4,
+  #production-technology > .grid > article h4,
+  #video-formats > .grid > article h4,
+  #color-grading > .grid > article h4,
+  #production-quality > .grid > article h4,
+  #editing-capabilities > .grid > article h4,
+  #video-service-cards > .grid > article h4,
+  #content-strategy > .grid > article h4 { margin-bottom: 10px; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+  #creative-partner > .grid > article p,
+  #video-marketing > .grid > article p,
+  #production-technology > .grid > article p,
+  #video-formats > .grid > article p,
+  #color-grading > .grid > article p,
+  #production-quality > .grid > article p,
+  #editing-capabilities > .grid > article p,
+  #video-service-cards > .grid > article p,
+  #content-strategy > .grid > article p { margin-bottom: 0; font-size: 13px; line-height: 1.6; }
+}
