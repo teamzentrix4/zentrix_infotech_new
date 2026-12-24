@@ -2,8 +2,8 @@ import { ListQueryError, queryList, dateFilter, endDateFilter } from './listQuer
 const dates = { dateFrom: dateFilter('created_at'), dateTo: endDateFilter('created_at') };
 const status = { allowed: ['draft','published','unpublished','other'], sql: p => `CASE ${p} WHEN 'unpublished' THEN status <> 'published' WHEN 'other' THEN status NOT IN ('draft','published') ELSE status = ${p} END` };
 const equal = column => ({ sql: p => `lower(COALESCE(${column},'')) = lower(${p})` });
-const citySource = `SELECT id,name,slug,description,image_url,visible,explore_slug,updated_at,
- CASE lower(name) WHEN 'moradabad' THEN 'Uttar Pradesh' WHEN 'noida' THEN 'Uttar Pradesh' WHEN 'bareilly' THEN 'Uttar Pradesh' WHEN 'delhi' THEN 'National Capital Territory' ELSE 'Service location' END AS region FROM city_cards`;
+const citySource = `SELECT c.id,c.name,c.slug,c.description,c.image_url,c.visible,c.explore_slug,c.updated_at,(h.status='published') AS hub_published,
+ CASE lower(c.name) WHEN 'moradabad' THEN 'Uttar Pradesh' WHEN 'noida' THEN 'Uttar Pradesh' WHEN 'bareilly' THEN 'Uttar Pradesh' WHEN 'delhi' THEN 'National Capital Territory' ELSE 'Service location' END AS region FROM city_cards c LEFT JOIN city_hub_pages h ON h.city_slug=c.slug`;
 export function citiesList(params, admin = false, executor) {
  return queryList(params, { source: citySource + (admin ? '' : ' WHERE visible'), search: "name || ' ' || slug || ' ' || description || ' ' || region", defaultSort:'id', defaultOrder:'asc', limit:admin?20:12,
   sorts:{id:'id',name:'lower(name)',created_at:'id',updated_at:'updated_at'},

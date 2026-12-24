@@ -13,15 +13,19 @@ export default function WebDevelopmentProjectsCarousel() {
   const autoplay = useRef(
     Autoplay({ breakpoints: { '(prefers-reduced-motion: reduce)': { active: false } }, delay: 3600, stopOnInteraction: false, stopOnMouseEnter: false })
   );
-  const [emblaRef] = useEmblaCarousel(
+  const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: 'start', dragFree: true, skipSnaps: false },
     [autoplay.current]
   );
 
   const pauseAutoplay = useCallback(() => autoplay.current.stop(), []);
   const resumeAutoplay = useCallback(() => {
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) autoplay.current.play();
-  }, []);
+    // Autoplay's `play()` reads the first snap internally. While data is loading
+    // (or when there is only one project) Embla has no usable snap to play.
+    if (emblaApi?.scrollSnapList().length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      autoplay.current.play();
+    }
+  }, [emblaApi]);
   const handleBlur = useCallback((event) => {
     if (!event.currentTarget.contains(event.relatedTarget)) resumeAutoplay();
   }, [resumeAutoplay]);

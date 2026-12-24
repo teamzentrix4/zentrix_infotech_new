@@ -13,7 +13,7 @@ export async function GET(request){
   const staticXml=await staticPages();
   const source=`WITH entries AS (
     SELECT url,title,type,"lastModified",changefreq,priority,0 AS rank FROM jsonb_to_recordset($1::jsonb) AS x(url text,title text,type text,"lastModified" text,changefreq text,priority text)
-    UNION ALL SELECT '/cities/'||slug,name,'City',updated_at::text,'weekly','0.7',1 FROM city_cards WHERE visible
+    UNION ALL SELECT '/cities/'||c.slug,c.name,'City',c.updated_at::text,'weekly','0.7',1 FROM city_cards c LEFT JOIN city_hub_pages h ON h.city_slug=c.slug WHERE c.visible AND (c.slug='moradabad' OR h.status='published')
     UNION ALL SELECT '/cities','Cities We Serve','City directory',NULL,'weekly','0.7',1
     UNION ALL SELECT '/blog/'||slug,title,'Blog post',updated_at::text,'weekly','0.7',2 FROM blog_posts WHERE status='published' AND published_at<=now()
     UNION ALL SELECT '/'||slug,title,'Admin SEO page',updated_at::text,'weekly',COALESCE(data#>>'{metadata,sitemapPriority}','0.7'),3 FROM seo_pages WHERE status='published' AND COALESCE(data#>>'{metadata,includeInSitemap}','true')<>'false'

@@ -9,5 +9,6 @@ export function normalizeCityExploreSlug(value) {
 }
 
 export function cityExploreHref(city) {
+  if (city.hub_published) return '/cities/' + city.slug;
   return city.explore_slug ? '/' + city.explore_slug : '/cities/' + city.slug;
 }

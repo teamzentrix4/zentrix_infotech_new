@@ -1,6 +1,9 @@
 import MoradabadPage from '../../moradabad/page';
+import CityHubPage from '../CityHubPage';
+import PreviewClient from '../../city-hub-preview/[slug]/PreviewClient';
+import { cityHubMetadata, getCityHubBySlug } from '@/lib/cityHubPages';
 
-export const metadata = {
+const legacyMetadata = {
   title: 'Zentrix Infotech | IT & Digital Marketing in Moradabad',
   description: 'Zentrix Infotech is an IT and digital marketing company in Moradabad offering SEO, website development, custom software, mobile apps and advertising services.',
   keywords: [
@@ -29,6 +32,13 @@ export const metadata = {
   },
 };
 
-export default function MoradabadCityPage() {
-  return <MoradabadPage />;
+export async function generateMetadata() {
+  const page = await getCityHubBySlug('moradabad');
+  return page ? cityHubMetadata(page, 'moradabad') : legacyMetadata;
+}
+
+export default async function MoradabadCityPage({ searchParams }) {
+  if (searchParams?.preview === '1') return <PreviewClient slug="moradabad" />;
+  const page = await getCityHubBySlug('moradabad');
+  return page ? <CityHubPage page={page} /> : <MoradabadPage />;
 }

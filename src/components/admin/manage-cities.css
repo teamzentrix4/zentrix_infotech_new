@@ -33,3 +33,4 @@
   .city-row {grid-template-columns:100px minmax(0,1fr); gap:12px}
   .city-row .city-actions {grid-column:1/-1}
 }
+.city-header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.city-header-actions>label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700}.city-header-actions select{padding:9px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#344054}.city-template-download,.city-hub-link{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #d0d5dd;border-radius:7px;background:#fff;color:#344054;font-size:13px;font-weight:650;text-decoration:none}.city-template-download{background:#eefbf8;border-color:#a8e2d8;color:#087d73}.city-hub-link{color:#087d73}

@@ -37,17 +37,9 @@ export default async function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                try {
-                  var theme = localStorage.getItem('theme');
-                  var el = document.documentElement;
-                  if (theme === 'light') {
-                    el.classList.remove('dark');
-                    el.classList.add('light');
-                  } else {
-                    el.classList.add('dark');
-                    el.classList.remove('light');
-                  }
-                } catch (error) {}
+                var el = document.documentElement;
+                el.classList.add('dark');
+                el.classList.remove('light');
               })();
             `,
           }}

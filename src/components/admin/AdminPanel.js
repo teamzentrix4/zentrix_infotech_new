@@ -6,6 +6,7 @@ import AdminSection from './AdminSection';
 import AuroraLogin from './AuroraLogin';
 import ManageBlog from './ManageBlog';
 import ManageCities from './ManageCities';
+import ManageCityHubs from './ManageCityHubs';
 import ManageSeo from './ManageSeo';
 import ManageEmployees from './ManageEmployees';
 import AuditDashboard from './AuditDashboard';
@@ -98,13 +99,14 @@ export default function AdminPanel({ initiallyAuthenticated, initialSection = 'O
   if (!authenticated) return <AuroraLogin initialError={error} />;
 
   const can = permission => user?.role === 'owner' || user?.permissions?.includes(permission);
-  const menu = ['Overview', ...(can('seo') ? ['SEO'] : []), ...(can('blog') ? ['Manage Blog'] : []), ...(can('cities') ? ['Manage Cities'] : []), ...(can('sitemap') ? ['Sitemap'] : []), ...(can('leads') ? ['Leads', 'Contacts'] : []), ...(user?.role === 'owner' ? ['Website', 'Employees', 'Audit'] : [])];
-  const icons = { 'Manage Cities':'◎', Overview:'⌂', SEO:'◉', 'Manage Blog':'▤', Sitemap:'◇', Leads:'↗', Contacts:'✉', Employees:'♙', Audit:'◷', Website:'⌘' };
+  const menu = ['Overview', ...(can('seo') ? ['SEO'] : []), ...(can('blog') ? ['Manage Blog'] : []), ...(can('cities') ? ['Manage Cities', 'City Hubs'] : []), ...(can('sitemap') ? ['Sitemap'] : []), ...(can('leads') ? ['Leads', 'Contacts'] : []), ...(user?.role === 'owner' ? ['Website', 'Employees', 'Audit'] : [])];
+  const icons = { 'Manage Cities':'◎', 'City Hubs':'▣', Overview:'⌂', SEO:'◉', 'Manage Blog':'▤', Sitemap:'◇', Leads:'↗', Contacts:'✉', Employees:'♙', Audit:'◷', Website:'⌘' };
   const navigate = item => {
     if (item === 'Manage Cities') return window.location.assign('/admin/cities');
+    if (item === 'City Hubs') return window.location.assign('/admin/city-hubs');
     if (item === 'Manage Blog') return window.location.assign('/admin/blog');
     if (item === 'SEO') return window.location.assign('/admin/seo-pages');
-    if (window.location.pathname.startsWith('/admin/seo-pages') || ['/admin/blog', '/admin/cities'].includes(window.location.pathname)) return window.location.assign('/admin/dashboard?section=' + encodeURIComponent(item));
+    if (window.location.pathname.startsWith('/admin/seo-pages') || ['/admin/blog', '/admin/cities', '/admin/city-hubs'].includes(window.location.pathname)) return window.location.assign('/admin/dashboard?section=' + encodeURIComponent(item));
     if (item === 'Leads') return openLeads('all');
     if (item === 'Contacts') leadList.setQuery({status:'',search:''});
     setSection(item);
@@ -138,5 +140,5 @@ export default function AdminPanel({ initiallyAuthenticated, initialSection = 'O
         <button onClick={logout} disabled={busy} className="admin-logout"><span className="admin-nav-icon" aria-hidden="true">↪</span>Log out</button>
       </div>
     </nav>
-    <main className="admin-main">{section === 'Overview' ? dashboard : section === 'Leads' ? leadSection : section === 'Sitemap' ? <ManageSitemap /> : section === 'SEO' ? <ManageSeo startNew={seoNew} /> : section === 'Manage Blog' ? <ManageBlog /> : section === 'Manage Cities' ? <ManageCities /> : section.startsWith('Website · ') && user?.role === 'owner' ? <ManageSiteContent key={websiteCategory} initialCategory={websiteCategory} /> : section === 'Employees' && user?.role === 'owner' ? <ManageEmployees /> : section === 'Audit' && user?.role === 'owner' ? <AuditDashboard /> : <AdminSection section={section} leads={leads} loading={leadList.loading} error={leadList.error||error} pagination={leadList.pagination} onPageChange={leadList.setQuery} />}</main></div></div>;
+    <main className="admin-main">{section === 'Overview' ? dashboard : section === 'Leads' ? leadSection : section === 'Sitemap' ? <ManageSitemap /> : section === 'SEO' ? <ManageSeo startNew={seoNew} /> : section === 'Manage Blog' ? <ManageBlog /> : section === 'Manage Cities' ? <ManageCities /> : section === 'City Hubs' ? <ManageCityHubs /> : section.startsWith('Website · ') && user?.role === 'owner' ? <ManageSiteContent key={websiteCategory} initialCategory={websiteCategory} /> : section === 'Employees' && user?.role === 'owner' ? <ManageEmployees /> : section === 'Audit' && user?.role === 'owner' ? <AuditDashboard /> : <AdminSection section={section} leads={leads} loading={leadList.loading} error={leadList.error||error} pagination={leadList.pagination} onPageChange={leadList.setQuery} />}</main></div></div>;
 }

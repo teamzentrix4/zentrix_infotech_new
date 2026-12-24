@@ -28,6 +28,8 @@ export default function ManageCities() {
   const [busy, setBusy] = useState('');
   const [mutationError, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [templateType, setTemplateType] = useState('city-hub');
+  const [templateFormat, setTemplateFormat] = useState('docx');
 
   const error=mutationError||list.error;
 
@@ -82,7 +84,7 @@ export default function ManageCities() {
           <h1>Manage Cities</h1>
           <p>Choose which cards appear on the <a href="/cities" target="_blank" rel="noreferrer">Cities page ↗</a>.</p>
         </div>
-        {!form && <button className="city-primary" disabled={!!busy || loading} onClick={() => edit(blank)}>+ Add City</button>}
+        {!form && <div className="city-header-actions"><label>Template<select value={templateType} onChange={event => setTemplateType(event.target.value)}><option value="city-hub">City Hub</option><option value="seo">SEO Page</option></select></label><select aria-label="Template file format" value={templateFormat} onChange={event => setTemplateFormat(event.target.value)}><option value="docx">Word (.docx)</option><option value="txt">Text (.txt)</option></select><a className="city-template-download" href={`/api/admin/seo-pages/template?type=${templateType}${templateFormat === 'txt' ? '&format=txt' : ''}`}>Download template ↓</a><button className="city-primary" disabled={!!busy || loading} onClick={() => edit(blank)}>+ Add City</button></div>}
       </div>
       {error && <p className="admin-error" role="alert">{error}</p>}
       {notice && <p role="status" className="city-notice">{notice}</p>}
@@ -142,6 +144,7 @@ export default function ManageCities() {
                 <small>Explore destination: <a href={cityExploreHref(city)} target="_blank" rel="noreferrer">{cityExploreHref(city)}</a></small>
               </div>
               <div className="city-actions">
+                <a className="city-hub-link" href={'/admin/city-hubs?city=' + encodeURIComponent(city.slug)}>Edit Hub</a>
                 <button disabled={!!busy} onClick={() => edit(city)}>Edit</button>
                 <button className="city-remove" disabled={!!busy} onClick={() => save(city, true)}>Delete</button>
               </div>

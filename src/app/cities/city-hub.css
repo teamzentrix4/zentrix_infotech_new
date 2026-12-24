@@ -1,0 +1,79 @@
+/* City hubs follow the Moradabad page's dark palette even if the global theme is light. */
+.city-hub-page {
+  --background: 7, 12, 16;
+  --logo-bg: 250, 250, 250;
+  --nav-bg: 10, 19, 24;
+  --nav-border: 31, 55, 61;
+  --nav-text: 255, 255, 255;
+  --nav-text-hover: 0, 229, 255;
+  --nav-btn-text: 255, 255, 255;
+  --nav-btns-bg: 7, 17, 21;
+  --text-heading: 244, 252, 253;
+  --text-description: 175, 199, 202;
+  --border: 31, 55, 61;
+  --badge-bg: 11, 27, 32;
+  --badge-text: 250, 250, 250;
+  --service-btn-bg: 14, 29, 34;
+  --card-bg: 12, 23, 28;
+  --work-icon-bg: 18, 39, 44;
+  --work-icon-text: 255, 255, 255;
+  --footer-icon-text: 193, 193, 193;
+  --box-shadow: none;
+  --cursor-bg: 0, 229, 255;
+  --cursor-text: 255, 255, 255;
+  --badge-border: 0, 210, 255;
+  color: #f4fcfd !important;
+  background: #070c10 !important;
+  color-scheme: dark;
+}
+
+/* Keep every City Hub section on the same dark canvas as Moradabad, including
+   areas whose shared components otherwise inherit the site's light theme. */
+.city-hub-page,
+.city-hub-page .moradabad-trusted-strip,
+.city-hub-page .moradabad-reviews-strip,
+.city-hub-page .moradabad-main,
+.city-hub-page .moradabad-section,
+.city-hub-page .moradabad-directory,
+.city-hub-page .moradabad-faq,
+.city-hub-page .moradabad-page-layout {
+  background-color: #070c10 !important;
+}
+.city-hub-page .moradabad-form-card,
+.city-hub-page .moradabad-service-card,
+.city-hub-page .moradabad-category {
+  color: #f4fcfd !important;
+  background-color: #0c171c !important;
+  border-color: #1f373d !important;
+}
+.city-hub-page h1,
+.city-hub-page h2,
+.city-hub-page h3,
+.city-hub-page .moradabad-form-card h2,
+.city-hub-page .moradabad-service-card h3 {
+  color: #f4fcfd !important;
+}
+.city-hub-page p,
+.city-hub-page .moradabad-form-card label {
+  color: #afc7ca;
+}
+.city-hub-page .moradabad-form-card input,
+.city-hub-page .moradabad-form-card select,
+.city-hub-page .moradabad-form-card textarea {
+  color: #f4fcfd !important;
+  background-color: #071215 !important;
+  border-color: #29464c !important;
+}
+.city-hub-page .moradabad-form-card input::placeholder,
+.city-hub-page .moradabad-form-card textarea::placeholder {
+  color: #8fa7aa !important;
+}
+.city-hub-preview-message {
+  min-height: 70vh;
+  display: grid;
+  place-content: center;
+  padding: 32px;
+  color: #f4fcfd;
+  background: #070c10;
+  text-align: center;
+}
