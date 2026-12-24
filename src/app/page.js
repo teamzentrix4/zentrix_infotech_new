@@ -1,5 +1,4 @@
 import HeroSection from '@/components/HeroSection';
-import TopProjectsSlider from '@/components/TopProjectsSlider';
 import ClientLogosMarquee from '@/components/ClientLogosMarquee';
 import ServicesSection from '@/components/ServicesSection';
 import ProductsSection from '@/components/ProductsSection';
@@ -30,10 +29,7 @@ export default function Home() {
       {/* 1. Hero Section */}
       <HeroSection />
 
-      {/* 2. Top Projects Infinite Marquee */}
-      <TopProjectsSlider />
-
-      {/* 3. Client Logos Continuous Reverse Marquee */}
+      {/* 2. Client Logos Continuous Reverse Marquee */}
       <ClientLogosMarquee />
 
       {/* 4. Services Section */}

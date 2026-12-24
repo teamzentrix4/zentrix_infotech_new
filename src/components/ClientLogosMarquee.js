@@ -24,7 +24,7 @@ const clientLogos = [
 
 export default function ClientLogosMarquee() {
   return (
-    <div className="trustedSlider-5 w-full flex justify-center items-center my-6 sm:my-8 md:my-10 overflow-x-hidden">
+    <div className="trustedSlider-5 w-full flex justify-center items-center mt-16 sm:mt-18 md:mt-20 mb-6 sm:mb-8 md:mb-10 overflow-x-hidden">
       <div className="flex flex-col items-center justify-center gap-6 sm:gap-8 w-11/12 sm:w-9/12 md:w-8/12 lg:w-7/12 xl:max-w-[860px] px-2 select-none">
         {/* Header with ornamental flourish SVGs */}
         <div className="flex items-center justify-center gap-3 sm:gap-4 text-textDescription/70 dark:text-textDescription/60">

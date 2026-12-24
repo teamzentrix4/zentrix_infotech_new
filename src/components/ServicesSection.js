@@ -45,15 +45,15 @@ export default function ServicesSection() {
       <div className="scroll-reveal w-full flex flex-col items-center">
         <div className="w-full max-w-[780px] flex flex-col justify-between items-start text-left sm:items-center sm:text-center gap-3.5 sm:gap-4 xxxs:w-11/12 xs:w-10/12 sm:w-9/12 md:w-8/12 lg:w-7/12">
           {/* Badge */}
-          <div className="sl-headBlock-1-head-badge badge-glow self-start sm:self-auto flex flex-row justify-center gap-1.5 items-center py-1.5 px-3.5 sm:py-2 sm:px-4 bg-badgeBG rounded-full text-badgeText border border-badgeBorder text-xs sm:text-sm lg:text-[12px] xl:text-sm 2xl:text-[16px]">
-            <div className="flex justify-center items-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-layers w-3.5 h-3.5 sm:w-3 sm:h-3 2xl:w-4 2xl:h-4 text-badgeText flex-shrink-0">
+          <div className="sl-headBlock-1-head-badge badge-glow self-start sm:self-auto flex flex-row justify-center gap-2 items-center py-2 px-4 sm:py-2.5 sm:px-5 rounded-full text-badgeText border border-[#56e6ef]/45 bg-[linear-gradient(135deg,rgba(12,31,36,.92),rgba(8,17,22,.92))] shadow-[0_8px_28px_rgba(0,229,255,.12)] backdrop-blur-md text-[11px] sm:text-xs tracking-[0.12em]">
+            <div className="flex h-6 w-6 justify-center items-center rounded-full border border-[#56e6ef]/35 bg-[#56e6ef]/10 text-[#56e6ef]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-layers w-3.5 h-3.5 flex-shrink-0">
                 <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path>
                 <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path>
                 <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path>
               </svg>
             </div>
-            <p className="font-bold tracking-wide">OUR SERVICES</p>
+            <p className="font-bold tracking-[0.12em]">OUR SERVICES</p>
           </div>
 
           <h2
