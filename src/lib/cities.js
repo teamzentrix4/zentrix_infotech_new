@@ -16,7 +16,7 @@ export async function findCity(slug) {
 
 export async function citySitemapLinks(seoPages) {
   const existing = new Set(seoPages.map(page => page.slug));
-  const { rows: cards } = await pool.query(`SELECT c.name,c.slug,c.updated_at FROM city_cards c
+  const { rows: cards } = await pool.query(`SELECT c.name,c.slug,COALESCE(h.updated_at,c.updated_at) AS updated_at FROM city_cards c
     LEFT JOIN city_hub_pages h ON h.city_slug=c.slug
     WHERE c.visible AND (c.slug='moradabad' OR h.status='published') ORDER BY c.id`);
   const links = cards.map(city => ({ url: '/cities/' + city.slug, title: city.name, type: 'City', lastModified: city.updated_at }));
