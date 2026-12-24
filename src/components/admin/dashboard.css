@@ -55,7 +55,7 @@
   .admin-page .admin-workspace .admin-nav .admin-logout {margin:0;border:0;padding:8px 12px}
   .admin-page .admin-workspace .admin-nav .admin-nav-scroll button {width:auto;flex:none;white-space:nowrap}
 }
-.admin-page .admin-workspace .admin-main {box-sizing:border-box;width:calc(100% - clamp(230px,17vw,300px));margin-left:clamp(230px,17vw,300px);padding:clamp(20px,2.5vw,42px);overflow-x:hidden}
+.admin-page .admin-workspace .admin-main {box-sizing:border-box;width:calc(100% - clamp(230px,17vw,300px));margin-left:clamp(230px,17vw,300px);padding:clamp(20px,2.5vw,42px);overflow-x:clip}
 .admin-page .admin-section.site-content-editor {max-width:none;width:100%;min-width:0}
 .admin-page .site-content-editor>h1 {margin:0;padding:24px 28px;background:#fff;border:1px solid #e1e5ee;border-radius:10px}
 .admin-page .site-content-editor>p:not([role=status]) {margin:14px 0 24px;font-size:15px;line-height:1.55}
