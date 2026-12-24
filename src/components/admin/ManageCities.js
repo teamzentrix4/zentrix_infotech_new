@@ -1,6 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import useServerList from '@/hooks/useServerList';
+import ListPagination, { ListSkeleton } from '@/components/data/ListPagination';
+
 import { readApiResponse } from '@/lib/readApiResponse';
 import { cityExploreHref } from '@/lib/cityLinks';
 import './manage-cities.css';
@@ -17,23 +20,16 @@ async function request(options = {}, url = '/api/admin/cities') {
 }
 
 export default function ManageCities() {
-  const [cities, setCities] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const list=useServerList('/api/admin/cities',{initial:{sortBy:'id',sortOrder:'asc',status:''},syncUrl:true});
+  const cities=list.data?.cities||[], loading=list.loading;
+  const search=list.query.search, setSearch=search=>list.setQuery({search});
   const [form, setForm] = useState(null);
   const [manualSlug, setManualSlug] = useState(false);
-  const [search, setSearch] = useState('');
   const [busy, setBusy] = useState('');
-  const [error, setError] = useState('');
+  const [mutationError, setError] = useState('');
   const [notice, setNotice] = useState('');
 
-  useEffect(() => {
-    const controller = new AbortController();
-    request({ signal: controller.signal })
-      .then(data => setCities(data.cities))
-      .catch(err => { if (!controller.signal.aborted) setError(err.message); })
-      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
-  }, []);
+  const error=mutationError||list.error;
 
   function edit(city) {
     setError('');
@@ -71,16 +67,14 @@ export default function ManageCities() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(remove ? { id: city.id } : city)
       });
-      setCities(items => remove ? items.filter(item => item.id !== city.id)
-        : city.id ? items.map(item => item.id === city.id ? result.city : item) : [...items, result.city]);
+      list.reload();
       setForm(null);
-      setSearch('');
       setNotice(result.city.name + (remove ? ' removed.' : ' saved.'));
     } catch (err) { setError(err.message); }
     finally { setBusy(''); }
   }
 
-  const matching = cities.filter(city => (city.name + ' ' + city.slug).toLowerCase().includes(search.trim().toLowerCase()));
+  const matching = cities;
   return (
     <section className="admin-section city-manager">
       <div className="admin-intro">
@@ -135,11 +129,11 @@ export default function ManageCities() {
       ) : (
         <div className="city-panel">
           <div className="city-tools">
-            <h2>City cards ({cities.length})</h2>
+            <h2>City cards ({list.pagination.totalRecords})</h2>
             <input type="search" aria-label="Search cities" placeholder="Search cities" value={search} onChange={event => setSearch(event.target.value)} />
           </div>
-          {loading ? <p>Loading cities…</p> : !matching.length && !error && <p>{cities.length ? 'No matching cities.' : 'Add your first city to get started.'}</p>}
-          {matching.map(city => (
+          {loading ? <ListSkeleton /> : !matching.length && !error && <p>{list.pagination.totalRecords ? 'No matching cities.' : 'Add your first city to get started.'}</p>}
+          {!loading && !list.error && matching.map(city => (
             <article className="city-row" key={city.id}>
               <img src={city.image_url} alt="" loading="lazy" />
               <div><h3>{city.name}</h3>
@@ -153,6 +147,7 @@ export default function ManageCities() {
               </div>
             </article>
           ))}
+          <ListPagination pagination={list.pagination} onChange={list.setQuery} loading={loading} />
         </div>
       )}
     </section>

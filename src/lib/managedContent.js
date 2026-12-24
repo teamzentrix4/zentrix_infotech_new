@@ -1,17 +1,15 @@
 import catalog from '@/lib/siteContentCatalog';
-import { loadSiteContent } from '@/lib/siteContentStore';
-
-async function overrides() {
-  try { return await loadSiteContent(); } catch { return {}; }
-}
+import { pool } from './db';
 
 export async function managedField(section, label) {
   const fields = catalog[section] || {};
   const entry = Object.entries(fields).find(([, field]) => field.label === label);
   if (!entry) return undefined;
   const [id, field] = entry;
-  const current = await overrides();
-  return current[section]?.[id] ?? field.value;
+  try {
+    const { rows } = await pool.query('SELECT value FROM site_content WHERE section=$1 AND field=$2',[section,id]);
+    return rows[0]?.value ?? field.value;
+  } catch { return field.value; }
 }
 
 export async function managedCollection(section, label) {

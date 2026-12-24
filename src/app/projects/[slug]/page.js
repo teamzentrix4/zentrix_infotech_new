@@ -1,6 +1,5 @@
-'use client';
-import { notFound, useParams } from 'next/navigation';
-import { projectsData } from '@/lib/projectsData';
+import { notFound } from 'next/navigation';
+import { findProject, projectList } from '@/lib/projectLists';
 import ProjectDetailTemplate from '@/components/projects/ProjectDetailTemplate';
 
 const aliasMap = {
@@ -31,16 +30,10 @@ const aliasMap = {
   'alluring-glimpses': 'alluring-glimpses',
 };
 
-export default function ProjectDetail({ params }) {
-  const routeParams = useParams();
-  const slug = routeParams?.slug || params?.slug;
-  const canonicalSlug = aliasMap[slug] || slug;
-  const project = projectsData[canonicalSlug] || projectsData[slug];
-
-  if (!project) {
-    notFound();
-  }
-
-  return <ProjectDetailTemplate project={project} />;
+export default async function ProjectDetail({ params }) {
+  const slug = params.slug;
+  const project = await findProject(Object.hasOwn(aliasMap,slug) ? aliasMap[slug] : slug, slug);
+  if (!project) notFound();
+  const {items} = await projectList(new URLSearchParams({exclude:project.slug,limit:'3'}));
+  return <ProjectDetailTemplate project={project} otherProjects={items} />;
 }
-

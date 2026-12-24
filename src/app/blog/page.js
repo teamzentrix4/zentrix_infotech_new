@@ -1,48 +1,24 @@
 'use client';
-import { useState, useMemo, useEffect } from 'react';
+import useServerList from '@/hooks/useServerList';
+import ListPagination, { ListSkeleton } from '@/components/data/ListPagination';
+
 import Link from 'next/link';
 
 const CATEGORIES = ['All', 'Business & Growth', 'Digital Marketing', 'Web & Tech'];
 const POSTS_PER_PAGE = 12;
 
 export default function BlogPage() {
-  const [dynamicPosts, setDynamicPosts] = useState([]);
-  const [postsLoading, setPostsLoading] = useState(true);
-  const [postsError, setPostsError] = useState(false);
-  const allPosts = dynamicPosts;
-  useEffect(() => { fetch('/api/blog').then(r => { if (!r.ok) throw new Error('Unable to load posts'); return r.json(); }).then(data => setDynamicPosts(data.posts || [])).catch(() => setPostsError(true)).finally(() => setPostsLoading(false)); }, []);
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
-
-  // Filter posts based on category and search query
-  const filteredPosts = useMemo(() => {
-    return allPosts.filter(post => {
-      const matchesCategory = selectedCategory === 'All' || post.category.toLowerCase() === selectedCategory.toLowerCase();
-      const matchesSearch = searchQuery.trim() === '' || 
-        post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.category.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchesCategory && matchesSearch;
-    });
-  }, [allPosts, selectedCategory, searchQuery]);
-
-  // Reset to page 1 whenever search query or category changes
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [selectedCategory, searchQuery]);
-
-  // Total pages
-  const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE) || 1;
-
-  // Slice posts for current page
-  const currentPosts = useMemo(() => {
-    const start = (currentPage - 1) * POSTS_PER_PAGE;
-    return filteredPosts.slice(start, start + POSTS_PER_PAGE);
-  }, [filteredPosts, currentPage]);
+  const list=useServerList('/api/blog',{initial:{limit:POSTS_PER_PAGE,category:'',sortBy:'published_at',sortOrder:'desc'},syncUrl:true});
+  const allPosts=list.data?.posts||[], currentPosts=allPosts;
+  const postsLoading=list.loading, postsError=list.error;
+  const selectedCategory=list.query.category||'All', searchQuery=list.query.search;
+  const currentPage=list.pagination.page, totalPages=list.pagination.totalPages;
+  const setSelectedCategory=value=>list.setQuery({category:value==='All'?'':value});
+  const setSearchQuery=search=>list.setQuery({search});
+  const setCurrentPage=page=>list.setQuery({page});
 
   // Featured post is shown only on page 1 when no search query is active
-  const showFeatured = allPosts.length > 0 && currentPage === 1 && searchQuery.trim() === '' && selectedCategory === 'All';
+  const showFeatured = !postsLoading && !postsError && allPosts.length > 0 && currentPage === 1 && searchQuery.trim() === '' && selectedCategory === 'All';
   const featuredPost = allPosts[0];
 
   const handlePageChange = (pageNum) => {
@@ -206,17 +182,17 @@ export default function BlogPage() {
                     })}
                   </div>
                   <span className="text-xs text-textDescription font-medium whitespace-nowrap hidden sm:inline-block">
-                    Showing {filteredPosts.length} Articles
+                    Showing {list.pagination.filteredRecords} Articles
                   </span>
                 </div>
               </div>
             </div>
 
             {/* Grid of Articles */}
-            {currentPosts.length === 0 ? (
+            {postsLoading || postsError || currentPosts.length === 0 ? (
               <div className="blueprint-row spotlight-line w-full flex justify-center relative border-b py-16">
                 <div className="spotlight-line w-10/12 text-center text-textDescription py-8 font-bodyfont">
-                    {postsLoading ? 'Loading articles…' : postsError ? 'Unable to load articles. Please try again later.' : `No blog articles found matching "${searchQuery || selectedCategory}".`}
+                    {postsLoading ? <ListSkeleton /> : postsError ? 'Unable to load articles. Please try again later.' : `No blog articles found matching "${searchQuery || selectedCategory}".`}
                 </div>
               </div>
             ) : (
@@ -326,7 +302,7 @@ export default function BlogPage() {
             )}
 
             {/* Pagination Controls (1, 2, 3...) */}
-            {totalPages > 1 && (
+            {!postsLoading && !postsError && totalPages > 1 && (
               <div className="blueprint-row spotlight-line w-full flex justify-center relative border-b py-8 sm:py-12">
                 <div className="spotlight-line w-10/12 xxxs:w-11/12 xxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 2xl:max-w-[1440px] shrink-0 sm:border-x px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-bodyfont">
                   
@@ -344,7 +320,7 @@ export default function BlogPage() {
 
                   {/* Number Buttons: 1, 2, 3... */}
                   <div className="flex items-center gap-2">
-                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => {
+                    {Array.from({ length: Math.min(totalPages,7) }, (_, i) => Math.max(1,Math.min(currentPage-3,totalPages-6))+i).map((num) => {
                       const isActive = currentPage === num;
                       return (
                         <button

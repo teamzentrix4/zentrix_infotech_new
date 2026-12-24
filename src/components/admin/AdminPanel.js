@@ -1,5 +1,7 @@
 ﻿'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import useServerList from '@/hooks/useServerList';
+import ListPagination, {ListSkeleton} from '@/components/data/ListPagination';
 import AdminSection from './AdminSection';
 import AuroraLogin from './AuroraLogin';
 import ManageBlog from './ManageBlog';
@@ -16,17 +18,19 @@ const emptyCounts = { seoPages: 0, blogs: 0, leads: 0, closedLeads: 0 };
 
 export default function AdminPanel({ initiallyAuthenticated, initialSection = 'Overview', seoNew = false }) {
   const [authenticated, setAuthenticated] = useState(initiallyAuthenticated);
-  const [leads, setLeads] = useState([]);
   const [counts, setCounts] = useState(emptyCounts);
   const [section, setSection] = useState(initialSection);
   const [loading, setLoading] = useState(initiallyAuthenticated);
   const [error, setError] = useState('');
-  const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState('all');
   const [selected, setSelected] = useState(null);
   const [busy, setBusy] = useState(false);
   const [user, setUser] = useState(null);
   const [websiteOpen, setWebsiteOpen] = useState(false);
+  const leadList=useServerList('/api/admin/leads',{initial:{status:'',sortBy:'created_at',sortOrder:'desc',service:'',source:'',dateFrom:'',dateTo:''},params:{mode:section==='Contacts'?'contacts':''},enabled:authenticated&&(section==='Leads'||section==='Contacts')});
+  const leads=leadList.data?.leads||[],visible=leads;
+  const search=leadList.query.search,filter=leadList.query.status||'all';
+  const setSearch=search=>leadList.setQuery({search}),setFilter=status=>leadList.setQuery({status:status==='all'?'':status});
+
 
   useEffect(() => {
     if (!authenticated) return;
@@ -45,22 +49,14 @@ export default function AdminPanel({ initiallyAuthenticated, initialSection = 'O
         if (!response.ok) throw new Error(result.error);
         setCounts({ ...emptyCounts, ...(result.counts || {}) });
       } else if (section === 'Leads' || section === 'Contacts') {
-        const response = await fetch('/api/admin/leads', { cache: 'no-store' });
-        if (response.status === 401) { setAuthenticated(false); throw new Error('Session expired. Please sign in again.'); }
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error);
-        setLeads(result.leads || []);
+        leadList.reload();
       }
     } catch (e) { setError(e.message || 'Unable to load admin data.'); }
     finally { setLoading(false); }
   }, [section]);
 
-  useEffect(() => { if (authenticated) load(); }, [authenticated, load]);
+  useEffect(() => { if (authenticated && section==='Overview') load(); }, [authenticated, section, load]);
 
-  const visible = useMemo(() => leads.filter(lead =>
-    (filter === 'all' || lead.status === filter) &&
-    [lead.name, lead.email, lead.phone, lead.service, lead.message].some(value => String(value || '').toLowerCase().includes(search.toLowerCase()))
-  ), [leads, search, filter]);
   const current = leads.find(lead => lead.id === selected);
 
   useEffect(() => {
@@ -81,7 +77,7 @@ export default function AdminPanel({ initiallyAuthenticated, initialSection = 'O
     try {
       const response = await fetch('/api/admin/session', { method: 'DELETE' });
       if (!response.ok) throw new Error('Could not sign out.');
-      setAuthenticated(false); setLeads([]); setSelected(null);
+      setAuthenticated(false); setSelected(null);
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }
   }
@@ -93,10 +89,8 @@ export default function AdminPanel({ initiallyAuthenticated, initialSection = 'O
       const data = await response.json();
       if (response.status === 401) setAuthenticated(false);
       if (!response.ok) throw new Error(data.error);
-      const previousStatus = leads.find(item => item.id === id)?.status;
-      const nextLeads = leads.map(item => item.id === id ? { ...item, status } : item);
-      setLeads(nextLeads);
-      setCounts(value => ({ ...value, closedLeads: Math.max(0, value.closedLeads + (previousStatus !== 'closed' && status === 'closed' ? 1 : previousStatus === 'closed' && status !== 'closed' ? -1 : 0)) }));
+      if (filter!=='all' && filter!==status) setSelected(null);
+      leadList.reload();
     } catch (e) { setError(e.message || 'Could not update status.'); }
     finally { setBusy(false); }
   }
@@ -112,6 +106,7 @@ export default function AdminPanel({ initiallyAuthenticated, initialSection = 'O
     if (item === 'SEO') return window.location.assign('/admin/seo-pages');
     if (window.location.pathname.startsWith('/admin/seo-pages') || ['/admin/blog', '/admin/cities'].includes(window.location.pathname)) return window.location.assign('/admin/dashboard?section=' + encodeURIComponent(item));
     if (item === 'Leads') return openLeads('all');
+    if (item === 'Contacts') leadList.setQuery({status:'',search:''});
     setSection(item);
   };
   const navItems = menu.map(item => item === 'Website' ? <div key="Website" className="admin-website-menu"><button className={websiteOpen ? 'active' : ''} onClick={() => setWebsiteOpen(value => !value)}><span className="admin-nav-icon">⌘</span>Website <span className="ml-auto">{websiteOpen ? '⌃' : '⌄'}</span></button>{websiteOpen && <div className="admin-website-submenu">{['Home','Services','Products','Projects','Blog','About Us','Testimonials','FAQ','Contact'].map(name => <button key={name} className={section === 'Website · ' + name ? 'active' : ''} onClick={() => setSection('Website · ' + name)}>{name}</button>)}</div>}</div> : <button key={item} className={section === item ? 'active' : ''} aria-current={section === item ? 'page' : undefined} onClick={() => navigate(item)}><span className="admin-nav-icon" aria-hidden="true">{icons[item]}</span>{item === 'Overview' ? 'Dashboard' : item === 'SEO' ? 'Manage SEO Pages' : item}</button>);
@@ -129,7 +124,7 @@ export default function AdminPanel({ initiallyAuthenticated, initialSection = 'O
 
   const leadSection = <>
     <div className="admin-intro"><div><p className="admin-kicker">LEADS</p><h1>{filter === 'closed' ? 'Closed leads' : 'Leads'}</h1><p>Manage messages received through your website.</p></div><button className="admin-secondary" onClick={load} disabled={loading}>↻ Refresh</button></div>
-    <section className="admin-content admin-leads-content"><div className="admin-toolbar"><div><h2>{filter === 'closed' ? 'Closed enquiries' : 'All enquiries'}</h2><p>Showing {visible.length} of {leads.length} loaded enquiries</p></div><div className="admin-filters"><input aria-label="Search enquiries" placeholder="Search enquiries…" value={search} onChange={e => setSearch(e.target.value)} /><select aria-label="Filter by status" value={filter} onChange={e => setFilter(e.target.value)}><option value="all">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select></div></div>{error && <p className="admin-error" role="alert">{error}</p>}{loading ? <p className="admin-empty">Loading enquiries…</p> : !visible.length ? <p className="admin-empty">No enquiries found.</p> : <div className="admin-list">{visible.map(lead => <button key={lead.id} onClick={() => setSelected(lead.id)} className={`admin-lead ${selected === lead.id ? 'is-active' : ''}`}><span className="admin-avatar">{lead.name.charAt(0).toUpperCase()}</span><span className="admin-lead-info"><strong>{lead.name}</strong><small>{lead.email} · {lead.service || 'General enquiry'}</small></span><span className={`admin-status is-${lead.status}`}>{lead.status}</span><time>{new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }).format(new Date(lead.created_at))}</time><span aria-hidden="true">↗</span></button>)}</div>}</section>
+    <section className="admin-content admin-leads-content"><div className="admin-toolbar"><div><h2>{filter === 'closed' ? 'Closed enquiries' : 'All enquiries'}</h2><p>Showing {visible.length} of {leadList.pagination.filteredRecords} matching enquiries</p></div><div className="admin-filters"><input aria-label="Search enquiries" placeholder="Search enquiries…" value={search} onChange={e => setSearch(e.target.value)} /><select aria-label="Filter by status" value={filter} onChange={e => setFilter(e.target.value)}><option value="all">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select></div></div>{error && <p className="admin-error" role="alert">{error}</p>}{leadList.error ? <p role="alert">{leadList.error}</p> : leadList.loading ? <ListSkeleton /> : !visible.length ? <p className="admin-empty">No enquiries found.</p> : <div className="admin-list">{visible.map(lead => <button key={lead.id} onClick={() => setSelected(lead.id)} className={`admin-lead ${selected === lead.id ? 'is-active' : ''}`}><span className="admin-avatar">{lead.name.charAt(0).toUpperCase()}</span><span className="admin-lead-info"><strong>{lead.name}</strong><small>{lead.email} · {lead.service || 'General enquiry'}</small></span><span className={`admin-status is-${lead.status}`}>{lead.status}</span><time>{new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }).format(new Date(lead.created_at))}</time><span aria-hidden="true">↗</span></button>)}</div>}<ListPagination pagination={leadList.pagination} onChange={leadList.setQuery} loading={leadList.loading}/></section>
     {current && <div className="admin-detail-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelected(null); }}><section className="admin-detail admin-detail-modal" role="dialog" aria-modal="true" aria-labelledby="admin-enquiry-title"><div className="admin-detail-top"><div><p className="admin-kicker">ENQUIRY DETAILS</p><h2 id="admin-enquiry-title">{current.name}</h2></div><button onClick={() => setSelected(null)} className="admin-secondary admin-modal-close" aria-label="Close enquiry details">✕</button></div><div className="admin-detail-grid"><div><small>Email</small><a href={`mailto:${current.email}`}>{current.email}</a></div><div><small>Phone</small><span>{current.phone || 'Not provided'}</span></div><div><small>Service</small><span>{current.service || 'Not specified'}</span></div><div><small>Source</small><span>{current.source || 'Website'}</span></div></div>{current.seo_page_slug && <div className="admin-message"><small>SEO page</small><p>{current.seo_page_title} (/{current.seo_page_slug})</p></div>}<div className="admin-message"><small>Message</small><p>{current.message}</p></div><label className="admin-status-control">Status <select value={current.status} disabled={busy} onChange={e => updateStatus(current.id, e.target.value)}><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select></label></section></div>}
   </>;
 
@@ -143,5 +138,5 @@ export default function AdminPanel({ initiallyAuthenticated, initialSection = 'O
         <button onClick={logout} disabled={busy} className="admin-logout"><span className="admin-nav-icon" aria-hidden="true">↪</span>Log out</button>
       </div>
     </nav>
-    <main className="admin-main">{section === 'Overview' ? dashboard : section === 'Leads' ? leadSection : section === 'Sitemap' ? <ManageSitemap /> : section === 'SEO' ? <ManageSeo startNew={seoNew} /> : section === 'Manage Blog' ? <ManageBlog /> : section === 'Manage Cities' ? <ManageCities /> : section.startsWith('Website · ') && user?.role === 'owner' ? <ManageSiteContent key={websiteCategory} initialCategory={websiteCategory} /> : section === 'Employees' && user?.role === 'owner' ? <ManageEmployees /> : section === 'Audit' && user?.role === 'owner' ? <AuditDashboard /> : <AdminSection section={section} leads={leads} loading={loading} error={error} />}</main></div></div>;
+    <main className="admin-main">{section === 'Overview' ? dashboard : section === 'Leads' ? leadSection : section === 'Sitemap' ? <ManageSitemap /> : section === 'SEO' ? <ManageSeo startNew={seoNew} /> : section === 'Manage Blog' ? <ManageBlog /> : section === 'Manage Cities' ? <ManageCities /> : section.startsWith('Website · ') && user?.role === 'owner' ? <ManageSiteContent key={websiteCategory} initialCategory={websiteCategory} /> : section === 'Employees' && user?.role === 'owner' ? <ManageEmployees /> : section === 'Audit' && user?.role === 'owner' ? <AuditDashboard /> : <AdminSection section={section} leads={leads} loading={leadList.loading} error={leadList.error||error} pagination={leadList.pagination} onPageChange={leadList.setQuery} />}</main></div></div>;
 }

@@ -1,7 +1,8 @@
 'use client';
 import { useState, useMemo } from 'react';
 import SubpageFAQ from '@/components/SubpageFAQ';
-import { ALL_PROJECTS } from '@/lib/projectsData';
+import useServerList from '@/hooks/useServerList';
+import ListPagination, { ListSkeleton } from '@/components/data/ListPagination';
 import ProjectCard from '@/components/projects/ProjectCard';
 
 const projectsFaqs = [
@@ -32,23 +33,8 @@ const projectsFaqs = [
 ];
 
 export default function ProjectsPage() {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-
-  const categories = useMemo(() => {
-    const cats = ['All'];
-    ALL_PROJECTS.forEach(p => {
-      if (p.category && !cats.includes(p.category)) {
-        cats.push(p.category);
-      }
-    });
-    return cats;
-  }, []);
-
-  const filteredProjects = useMemo(() => {
-    if (selectedCategory === 'All') return ALL_PROJECTS;
-    return ALL_PROJECTS.filter(p => p.category === selectedCategory);
-  }, [selectedCategory]);
-
+  const list = useServerList('/api/projects',{initial:{limit:12,category:'',sortBy:'position',sortOrder:'asc'},syncUrl:true});
+  const filteredProjects=list.data?.projects||[];
   return (
     <div className="flex flex-col items-center w-full font-headingfont bg-background text-textHeading relative transition-all duration-200">
       {/* Background Layer 1 matching Home */}
@@ -114,10 +100,11 @@ export default function ProjectsPage() {
         {/* Projects Grid Section with Scroll Animation */}
         <section aria-label="Our Projects" className="w-full flex flex-col items-center gap-5 xl:gap-6 2xl:gap-8 z-10 mb-28 xxxs:mb-16 sm:mb-20 lg:mb-24 xl:mb-28">
           <div className="w-10/12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 xxxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 xl:max-w-[1280px] 2xl:max-w-[1440px]">
-            {filteredProjects.map((project) => (
+            {list.loading?<ListSkeleton />:list.error?<p role="alert">{list.error}</p>:!filteredProjects.length?<p>No matching projects.</p>:filteredProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
+          <ListPagination pagination={list.pagination} loading={list.loading} onChange={list.setQuery}/>
         </section>
 
         {/* Interactive FAQ Section */}

@@ -2,17 +2,14 @@ import { NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 import { currentAdminUser, hasPermission, recordAdminActivity, sameOrigin } from '@/lib/adminAuth';
 
+import { leadsList } from '@/lib/listModules';
+import { listHeaders } from '@/lib/listQuery';
 export const dynamic = 'force-dynamic';
 const statuses = ['new', 'contacted', 'closed'];
-export async function GET() {
+export async function GET(request) {
   const user = await currentAdminUser(); if (!user) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 }); if (!hasPermission(user, 'leads')) return NextResponse.json({ error: 'Permission denied.' }, { status: 403 });
-  try {
-    const { rows } = await pool.query("SELECT l.id, l.name, l.email, l.phone, l.service, l.message, l.source, l.seo_page_id, l.seo_page_title, l.seo_page_slug, l.seo_page_url, l.created_at, COALESCE(s.status, 'new') AS status FROM leads l LEFT JOIN lead_status s ON s.lead_id = l.id ORDER BY l.created_at DESC LIMIT 500");
-    return NextResponse.json({ leads: rows }, { headers: { 'Cache-Control': 'no-store' } });
-  } catch (error) {
-    console.error('Admin leads error:', error.message);
-    return NextResponse.json({ error: 'Could not load enquiries. Check the database setup.' }, { status: 503 });
-  }
+  try { const {items,pagination}=await leadsList(new URL(request.url).searchParams); return NextResponse.json({leads:items,pagination},{headers:listHeaders}); }
+  catch(e){return NextResponse.json({error:e.status===400?e.message:'Could not load enquiries.'},{status:e.status||503});}
 }
 export async function PATCH(request) {
   const user = await currentAdminUser(); if (!user) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 }); if (!hasPermission(user, 'leads')) return NextResponse.json({ error: 'Permission denied.' }, { status: 403 });

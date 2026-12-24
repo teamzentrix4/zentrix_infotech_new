@@ -1,10 +1,10 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ALL_PROJECTS } from '@/lib/projectsData';
+
 import ProjectCard from '@/components/projects/ProjectCard';
 
-export default function ProjectDetailTemplate({ project }) {
+export default function ProjectDetailTemplate({ project, otherProjects = [] }) {
   const [activeSection, setActiveSection] = useState(
     project?.toc?.[0]?.id || 'overview'
   );
@@ -28,7 +28,7 @@ export default function ProjectDetailTemplate({ project }) {
 
   if (!project) return null;
 
-  const otherProjects = ALL_PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 3);
+
 
   return (
     <div className="flex flex-col items-center w-full font-headingfont bg-background text-textHeading relative transition-all duration-200">

@@ -1,12 +1,13 @@
 import { NextResponse } from 'next/server';
-import { publicPosts } from '@/lib/blogStore';
+import { blogsList } from '@/lib/listModules';
 export const dynamic = 'force-dynamic';
 const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-export async function GET() {
+export async function GET(request) {
   try {
-    const posts = await publicPosts();
+    const {items:posts,pagination} = await blogsList(new URL(request.url).searchParams);
     return NextResponse.json(
       {
+        pagination,
         posts: posts.map((p) => ({
           slug: p.slug,
           title: p.title,
@@ -17,7 +18,7 @@ export async function GET() {
           readTime: 'Read more',
         })),
       },
-      { headers: { 'Cache-Control': 'public, max-age=15, s-maxage=60, stale-while-revalidate=300' } }
+      { headers: { 'Cache-Control': 'no-store' } }
     );
-  } catch { return NextResponse.json({ error: 'Unable to load blog posts.' }, { status:503 }); }
+  } catch(e) { return NextResponse.json({error:e.status===400?e.message:'Unable to load blog posts.'},{status:e.status||503}); }
 }

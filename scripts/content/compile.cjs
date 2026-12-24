@@ -24,7 +24,7 @@ function literal(n) {
 
 function eligible(file) {
   return /^(components\/(?!admin\/|cms\/|ConsultationSelect\.js$)|lib\/(?:projectsData|servicesData)\.js$|app\/(?!admin\/|api\/)(?:.*\/page|not-found)\.js$)/.test(file)
-    && !/^(app\/(?:blog\/\[slug\]|products\/\[slug\]|\[\.\.\.slug\]|moradabad|cities\/moradabad|bareilly|bareilly\/\[slug\])\/page|components\/SiteChrome)\.js$/.test(file);
+    && !/^(app\/(?:projects\/\[slug\]|blog\/\[slug\]|products\/\[slug\]|\[\.\.\.slug\]|moradabad|cities\/moradabad|bareilly|bareilly\/\[slug\])\/page|components\/SiteChrome)\.js$/.test(file);
 }
 
 function compile(source, file) {

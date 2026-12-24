@@ -1,17 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import useServerList from '@/hooks/useServerList';
+import ListPagination, { ListSkeleton } from '@/components/data/ListPagination';
+
 import { cityExploreHref } from '@/lib/cityLinks';
 import './cities.css';
-
-const cityDetails = {
-  moradabad: { region: 'Uttar Pradesh' },
-  delhi: { region: 'National Capital Territory' },
-  noida: { region: 'Uttar Pradesh' },
-  bareilly: { region: 'Uttar Pradesh' },
-};
-const detailsFor = city => cityDetails[city.name.trim().toLowerCase()] || { region: 'Service location' };
 
 function LocationIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>;
@@ -40,13 +34,12 @@ function CitySkyline() {
 }
 
 function CityCard({ city, index }) {
-  const details = detailsFor(city);
   return (
     <article className="cities-card">
       <Link href={cityExploreHref(city)} className="cities-card-link" aria-label={'Explore ' + city.name}>
         <div className="cities-card-image"><img src={city.image_url} loading={index < 2 ? 'eager' : 'lazy'} alt="" width="800" height="420" /></div>
         <div className="cities-card-body">
-          <p className="cities-region"><LocationIcon />{details.region}</p>
+          <p className="cities-region"><LocationIcon />{city.region}</p>
           <h3>{city.name}</h3>
           <p className="cities-description">{city.description}</p>
           <div className="cities-card-footer">
@@ -58,10 +51,10 @@ function CityCard({ city, index }) {
   );
 }
 
-export default function CityDirectory({ cities }) {
-  const [query, setQuery] = useState('');
-  const term = query.trim().toLowerCase();
-  const matches = cities.filter(city => (city.name + ' ' + detailsFor(city).region).toLowerCase().includes(term));
+export default function CityDirectory({ seed }) {
+  const list=useServerList('/api/cities',{initial:{limit:12,sortBy:'id',sortOrder:'asc',city:'',state:''},seed,syncUrl:true});
+  const query=list.query.search, term=query.trim(), matches=list.data?.cities||[];
+  const setQuery=search=>list.setQuery({search});
   return (
     <div className="cities-directory">
       <div className="cities-container">
@@ -75,13 +68,14 @@ export default function CityDirectory({ cities }) {
         </section>
         <section className="cities-results" aria-labelledby="cities-explore-title">
           <div className="cities-toolbar">
-            <div><h2 id="cities-explore-title">Explore cities</h2><p role="status">{term ? `${matches.length} of ${cities.length}` : cities.length} service {cities.length === 1 ? 'location' : 'locations'}</p></div>
+            <div><h2 id="cities-explore-title">Explore cities</h2><p role="status">{term ? `${list.pagination.filteredRecords} of ${list.pagination.totalRecords}` : list.pagination.totalRecords} service {list.pagination.totalRecords === 1 ? 'location' : 'locations'}</p></div>
             <div className="cities-search">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
               <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search cities or states" aria-label="Search cities or states" />
             </div>
           </div>
-          {matches.length ? <div className="cities-grid">{matches.map((city, index) => <CityCard key={city.id} city={city} index={index} />)}</div> : <div className="cities-empty"><h3>{cities.length ? 'No cities found' : 'More cities are coming soon'}</h3><p>{cities.length ? 'Try another city or state name.' : 'Check back for new service locations.'}</p>{term && <button type="button" onClick={() => setQuery('')}>Clear search</button>}</div>}
+          {list.loading ? <ListSkeleton /> : list.error ? <div role="alert" className="cities-empty">{list.error}<button onClick={list.reload}>Retry</button></div> : matches.length ? <div className="cities-grid">{matches.map((city, index) => <CityCard key={city.id} city={city} index={index} />)}</div> : <div className="cities-empty"><h3>{list.pagination.totalRecords ? 'No cities found' : 'More cities are coming soon'}</h3><p>{list.pagination.totalRecords ? 'Try another city or state name.' : 'Check back for new service locations.'}</p>{term && <button type="button" onClick={() => setQuery('')}>Clear search</button>}</div>}
+          <ListPagination pagination={list.pagination} onChange={list.setQuery} loading={list.loading} sizes={[12,20,50,100]} />
         </section>
       </div>
     </div>

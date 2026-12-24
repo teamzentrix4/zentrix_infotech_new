@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server';
 import { isDeepStrictEqual } from 'node:util';
 import catalog from '@/lib/siteContentCatalog';
 import { pool } from '@/lib/db';
-import { loadSiteContent } from '@/lib/siteContentStore';
-import { sameOrigin, sessionValid } from '@/lib/adminAuth';
+import { queryList, listHeaders } from '@/lib/listQuery';
+import { categoryFor, groupName } from '@/lib/siteContentLabels';
+import { sameOrigin, currentAdminUser } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 const fail = (error, status) => NextResponse.json({ error }, { status });
@@ -38,17 +39,37 @@ function valid(value, original, label) {
   return typeof value === typeof original;
 }
 
-export async function GET() {
-  if (!sessionValid()) return fail('Please sign in.',401);
-  try { return NextResponse.json({catalog, overrides: await loadSiteContent(), storageAvailable:true}, {headers:{'Cache-Control':'no-store'}}); }
-  catch (error) {
-    console.error('Admin website content load failed:',error.message);
-    return NextResponse.json({catalog,overrides:{},storageAvailable:false,warning:'Showing the website defaults. Saving changes requires a database connection.'},{headers:{'Cache-Control':'no-store'}});
-  }
+export async function GET(request) {
+  const user=await currentAdminUser();
+  if (!user) return fail('Please sign in.',401);
+  if (user.role !== 'owner') return fail('Permission denied.',403);
+  try {
+    const params=new URL(request.url).searchParams;
+    if(params.has('section')||params.has('field')){
+      const section=params.get('section'),id=params.get('field');
+      const definition=Object.hasOwn(catalog,section)&&Object.hasOwn(catalog[section],id)&&catalog[section][id];if(!definition)return fail('Unknown website field.',400);
+      const {rows}=await pool.query('SELECT value FROM site_content WHERE section=$1 AND field=$2',[section,id]);
+      return NextResponse.json({row:{...definition,section,id,current:rows[0]?.value??definition.value}},{headers:listHeaders});
+    }
+    const definitions=Object.entries(catalog).flatMap(([section,fields])=>Object.entries(fields).map(([id,f])=>({...f,id,section,category:categoryFor(f.group),groupTitle:groupName(f.group)})));
+    const groups=[...new Set(definitions.map(r=>r.group))].sort((a,b)=>groupName(a).localeCompare(groupName(b)));
+    const categories=[...new Set(definitions.map(r=>r.category))];
+    const selectedGroup=params.get('group');
+    const candidates=selectedGroup?definitions.filter(r=>r.group===selectedGroup):definitions;
+    const source=`SELECT d.id,d.section,d."group",d.label,d."displayLabel",d.category,d."groupTitle",COALESCE(s.value,d.value) AS current
+      FROM jsonb_to_recordset($1::jsonb) AS d(id text,section text,"group" text,label text,"displayLabel" text,category text,"groupTitle" text,value jsonb)
+      LEFT JOIN site_content s ON s.section=d.section AND s.field=d.id`;
+    const {items,pagination}=await queryList(params,{source,values:[JSON.stringify(candidates)],search:`"groupTitle" || ' ' || label || ' ' || current::text`,defaultSort:'name',defaultOrder:'asc',tie:'section,id',
+      sorts:{name:'"groupTitle",label',section:'section'},filters:{category:{sql:p=>`category=${p}`},group:{sql:p=>`"group"=${p}`}},
+      select:`id,section,"group",label,"displayLabel",left(CASE WHEN jsonb_typeof(current)='string' THEN current#>>'{}' WHEN jsonb_typeof(current)='array' THEN jsonb_array_length(current)::text || ' items' ELSE COALESCE(current->>'title',current->>'name',current->>'q',label) END,180) AS preview, CASE WHEN jsonb_typeof(current)='array' THEN jsonb_array_length(current)>0 AND jsonb_typeof(current->0)='object' ELSE false END AS "canAdd"`});
+    return NextResponse.json({rows:items,pagination,groups,categories,storageAvailable:true},{headers:listHeaders});
+  }catch(error){console.error('Content list error:',error.code||error.message);return fail(error.status===400?error.message:'Could not load website content. Please retry.',error.status||503);}
 }
 
 export async function PATCH(request) {
-  if (!sessionValid()) return fail('Please sign in.',401);
+  const user=await currentAdminUser();
+  if (!user) return fail('Please sign in.',401);
+  if (user.role !== 'owner') return fail('Permission denied.',403);
   if (!sameOrigin(request)) return fail('Invalid request.',403);
   const body = await request.json().catch(()=>null);
   if (!body || !Object.hasOwn(catalog,body.section) || !Object.hasOwn(catalog[body.section],body.field)) return fail('Unknown website field.',400);

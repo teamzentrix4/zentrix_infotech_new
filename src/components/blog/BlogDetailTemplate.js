@@ -8,7 +8,7 @@ export default function BlogDetailTemplate({ post, relatedPosts = [] }) {
   const [copied, setCopied] = useState(false);
 
   // Other articles for "More Articles" bottom section
-  const otherPosts = relatedPosts.filter((p) => p.slug !== post.slug).slice(0, 4);
+  const otherPosts = relatedPosts;
 
   const copyUrl = () => {
     if (typeof window !== 'undefined') {

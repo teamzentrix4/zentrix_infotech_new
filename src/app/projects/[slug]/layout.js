@@ -1,4 +1,5 @@
-import { managedCollection, metadataFromRecord } from '@/lib/managedContent';
+import { findProject } from '@/lib/projectLists';
+import { metadataFromRecord } from '@/lib/managedContent';
 
 const projectAliases = {
   balprada: 'balprada-ashram', 'balprada-furnishing': 'balprada-ashram', 'balprada-ashram': 'balprada-ashram',
@@ -11,9 +12,9 @@ const projectAliases = {
 };
 
 export async function generateMetadata({ params }) {
-  const projects = await managedCollection('lib/projectsData', 'projectRecords');
+
   const slug = projectAliases[params?.slug] || params?.slug;
-  const project = projects.find(item => item.slug === slug);
+  const project = await findProject(slug, params.slug);
   return project ? metadataFromRecord(project, 'Zentrix Infotech Projects') : {};
 }
 

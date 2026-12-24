@@ -3,6 +3,8 @@ import { randomUUID } from 'crypto';
 import { pool } from '@/lib/db';
 import { currentAdminUser, hashPassword, hasPermission, sameOrigin } from '@/lib/adminAuth';
 
+import { employeesList } from '@/lib/listModules';
+import { listHeaders } from '@/lib/listQuery';
 export const dynamic = 'force-dynamic';
 const permissions = ['seo', 'blog', 'cities', 'leads', 'sitemap'];
 const cleanPermissions = value => [...new Set((Array.isArray(value) ? value : []).filter(item => permissions.includes(item)))];
@@ -11,12 +13,10 @@ const authorised = async () => {
   return hasPermission(user, 'employees') ? user : null;
 };
 
-export async function GET() {
+export async function GET(request) {
   if (!await authorised()) return NextResponse.json({ error: 'You do not have permission to manage employees.' }, { status: 403 });
-  try {
-    const { rows } = await pool.query('SELECT id, name, email, phone, designation, department, permissions, is_active, created_at, updated_at FROM admin_users ORDER BY created_at DESC');
-    return NextResponse.json({ employees: rows, availablePermissions: permissions });
-  } catch { return NextResponse.json({ error: 'Could not load employees. Run the database setup migration.' }, { status: 503 }); }
+  try { const {items,pagination}=await employeesList(new URL(request.url).searchParams); return NextResponse.json({employees:items,pagination,availablePermissions:permissions},{headers:listHeaders}); }
+  catch(e){return NextResponse.json({error:e.status===400?e.message:'Could not load employees.'},{status:e.status||503});}
 }
 
 export async function POST(request) {

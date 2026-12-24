@@ -1,0 +1,15 @@
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX IF NOT EXISTS seo_list_search_idx ON seo_pages USING gin ((title || ' ' || slug) gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS seo_list_updated_idx ON seo_pages (updated_at DESC, id);
+CREATE INDEX IF NOT EXISTS seo_list_title_idx ON seo_pages (lower(title), id);
+CREATE INDEX IF NOT EXISTS blog_list_search_idx ON blog_posts USING gin ((title || ' ' || slug || ' ' || excerpt || ' ' || COALESCE(NULLIF(category,''),'Business & Growth') || ' ' || status) gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS blog_list_updated_idx ON blog_posts (updated_at DESC, id);
+CREATE INDEX IF NOT EXISTS blog_list_category_idx ON blog_posts (lower(COALESCE(NULLIF(category,''),'Business & Growth')), published_at DESC, id) WHERE status='published';
+CREATE INDEX IF NOT EXISTS lead_list_search_idx ON leads USING gin ((name || ' ' || email || ' ' || coalesce(phone,'') || ' ' || coalesce(service,'') || ' ' || message) gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS lead_list_created_idx ON leads (created_at DESC, id);
+CREATE INDEX IF NOT EXISTS contact_email_idx ON leads (lower(email), created_at DESC, id DESC);
+CREATE INDEX IF NOT EXISTS lead_list_status_idx ON lead_status (status, lead_id);
+CREATE INDEX IF NOT EXISTS city_list_name_idx ON city_cards (lower(name), id);
+CREATE INDEX IF NOT EXISTS city_list_visible_idx ON city_cards (id) WHERE visible;
+CREATE INDEX IF NOT EXISTS employee_list_created_idx ON admin_users (created_at DESC, id);
+CREATE INDEX IF NOT EXISTS audit_month_idx ON admin_activity (occurred_at, employee_id);

@@ -1,11 +1,13 @@
 'use client';
 import Link from 'next/link';
-import { ALL_PROJECTS } from '@/lib/projectsData';
+import useServerList from '@/hooks/useServerList';
+import ListPagination, { ListSkeleton } from '@/components/data/ListPagination';
 import ProjectCard from '@/components/projects/ProjectCard';
 
 export default function PortfolioSection() {
   // Show top 6 featured projects on the home page
-  const featuredProjects = ALL_PROJECTS.slice(0, 6);
+  const list = useServerList('/api/projects',{initial:{limit:6,category:'',sortBy:'position',sortOrder:'asc'}});
+  const featuredProjects=list.data?.projects||[];
 
   return (
     <section
@@ -46,7 +48,7 @@ export default function PortfolioSection() {
       {/* Projects Grid with Hover Scroll Animation */}
       <div className="w-full flex flex-col items-center gap-6 xl:gap-8">
         <div className="w-10/12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 xxxs:w-11/12 xs:w-10/12 sm:w-11/12 md:w-10/12 xl:max-w-[1280px] 2xl:max-w-[1440px]">
-          {featuredProjects.map((project) => (
+          {list.loading?<ListSkeleton />:list.error?<p role="alert">{list.error}</p>:featuredProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>

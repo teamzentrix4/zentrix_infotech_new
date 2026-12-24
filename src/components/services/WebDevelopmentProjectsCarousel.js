@@ -4,10 +4,12 @@ import { useCallback, useRef } from 'react';
 import Link from 'next/link';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import { ALL_PROJECTS } from '@/lib/projectsData';
+import useServerList from '@/hooks/useServerList';
+import ListPagination, { ListSkeleton } from '@/components/data/ListPagination';
 import ProjectCard from '@/components/projects/ProjectCard';
 
 export default function WebDevelopmentProjectsCarousel() {
+  const list = useServerList('/api/projects',{initial:{limit:100,category:'',sortBy:'position',sortOrder:'asc'}});
   const autoplay = useRef(
     Autoplay({ breakpoints: { '(prefers-reduced-motion: reduce)': { active: false } }, delay: 3600, stopOnInteraction: false, stopOnMouseEnter: false })
   );
@@ -48,7 +50,7 @@ export default function WebDevelopmentProjectsCarousel() {
         aria-label="Projects carousel. Hover or focus a project to pause automatic scrolling."
       >
         <div className="flex -ml-4 sm:-ml-5">
-          {ALL_PROJECTS.map((project) => (
+          {list.loading?<ListSkeleton />:list.error?<p role="alert">{list.error}</p>:(list.data?.projects||[]).map((project) => (
             <div key={project.slug} className="min-w-0 shrink-0 grow-0 basis-[88%] pl-4 sm:basis-1/2 sm:pl-5 xl:basis-1/3">
               <ProjectCard project={project} />
             </div>

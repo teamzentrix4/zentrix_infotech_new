@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { currentAdminUser, hasPermission, recordAdminActivity, sameOrigin } from '@/lib/adminAuth';
-import { listCities } from '@/lib/cities';
+import { citiesList } from '@/lib/listModules';
 import { pool } from '@/lib/db';
 import { normalizeCityExploreSlug } from '@/lib/cityLinks';
 
@@ -24,7 +24,8 @@ async function handle(request) {
   if (!hasPermission(user, 'cities')) return fail('Permission denied.', 403);
   try {
     if (request.method === 'GET') {
-      return NextResponse.json({ cities: await listCities({ includeHidden: true }) }, { headers: { 'Cache-Control': 'no-store' } });
+      const {items,pagination}=await citiesList(new URL(request.url).searchParams,true);
+      return NextResponse.json({cities:items,pagination}, {headers:{'Cache-Control':'no-store'}});
     }
     if (!sameOrigin(request)) return fail('Invalid request.', 403);
     const body = await request.json().catch(() => null);
@@ -59,6 +60,7 @@ async function handle(request) {
     await recordAdminActivity(user, remove ? 'city_deleted' : create ? 'city_created' : 'city_updated', 'city', String(city.id), { slug: city.slug });
     return NextResponse.json({ city }, { status: create ? 201 : 200 });
   } catch (error) {
+    if (error.status === 400) return fail(error.message);
     if (error.code === '23505') return fail('This slug is already in use. Choose another one.', 409);
     console.error('City directory error', error.code || error.message);
     return fail('Unable to access cities. Check the database setup.', 503);
