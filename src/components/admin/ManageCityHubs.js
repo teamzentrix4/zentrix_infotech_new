@@ -5,6 +5,19 @@ import './manage-seo.css';
 import './manage-city-hubs.css';
 
 const clone = value => JSON.parse(JSON.stringify(value));
+function normalizeDirectory(directory = {}) {
+  if ((Array.isArray(directory.groups) || Array.isArray(directory.directLinks)) && !Array.isArray(directory.links)) return { ...directory, groups: directory.groups || [], directLinks: directory.directLinks || [] };
+  const groups = new Map(), directLinks = [];
+  for (const link of directory.links || []) {
+    const category = link.category?.trim();
+    if (!category) directLinks.push({ title: link.title || '', href: link.href || '' });
+    else {
+      if (!groups.has(category)) groups.set(category, []);
+      groups.get(category).push({ title: link.title || '', href: link.href || '' });
+    }
+  }
+  return { ...directory, groups: [...groups].map(([title, links]) => ({ title, links })), directLinks };
+}
 export default function ManageCityHubs() {
   const [cities, setCities] = useState([]), [slug, setSlug] = useState(''), [form, setForm] = useState(null);
   const [step, setStep] = useState(0);
@@ -27,7 +40,7 @@ export default function ManageCityHubs() {
       if (response.status === 404) return { page: { slug, city_name: city.name, status: 'draft', data: blankCityHub(city) } };
       if (!response.ok) throw new Error(result.error || 'Unable to load hub.');
       return result;
-    }).then(result => setForm({ ...result.page.data, slug, city_name: city.name, status: result.page.status })).catch(err => setError(err.message));
+    }).then(result => setForm({ ...result.page.data, directory: normalizeDirectory(result.page.data.directory), slug, city_name: city.name, status: result.page.status })).catch(err => setError(err.message));
   }, [slug, cities]);
   function update(path, value) {
     setForm(previous => {
@@ -61,7 +74,7 @@ export default function ManageCityHubs() {
           intro: { ...base.intro, ...object(imported.intro), paragraphs: Array.isArray(imported.intro?.paragraphs) ? imported.intro.paragraphs : base.intro.paragraphs },
           whyChooseUs: { ...base.whyChooseUs, ...object(imported.whyChooseUs), items: Array.isArray(imported.whyChooseUs?.items) ? imported.whyChooseUs.items : base.whyChooseUs.items },
           industries: { ...base.industries, ...object(imported.industries), items: Array.isArray(imported.industries?.items) ? imported.industries.items : base.industries.items },
-          directory: { ...base.directory, ...object(imported.directory), links: Array.isArray(imported.directory?.links) ? imported.directory.links : base.directory.links },
+          directory: normalizeDirectory({ ...base.directory, ...object(imported.directory) }),
           cta: { ...base.cta, ...object(imported.cta) },
           services: Array.isArray(imported.services) ? imported.services : base.services,
           faqs: Array.isArray(imported.faqs) ? imported.faqs : base.faqs,
@@ -89,7 +102,11 @@ export default function ManageCityHubs() {
     {renderItems('Industry cards', ['industries', 'items'], form.industries.items, [['title', 'Title'], ['description', 'Description', true]], { title: '', description: '' })}</>}
     {step === 4 && <>
     {group('Service directory', <div className="city-hub-edit-grid">{input('Kicker', form.directory.kicker, value => update(['directory', 'kicker'], value))}{input('Heading', form.directory.heading, value => update(['directory', 'heading'], value))}{input('Description', form.directory.description, value => update(['directory', 'description'], value), true)}</div>)}
-    {renderItems('Directory links', ['directory', 'links'], form.directory.links, [['category', 'Accordion group'], ['title', 'Link label'], ['href', 'URL']], { category: 'General / City / Blog', title: '', href: '' })}
+    {group('Directory links', <div className="city-hub-directory-edit-list">
+      {form.directory.directLinks.map((link, index) => <article key={`direct-${index}`}><b>Direct link {index + 1}</b><button type="button" onClick={() => remove(['directory', 'directLinks'], index)}>Remove</button><div className="city-hub-edit-grid">{input('Link label', link.title, value => arrayItem(['directory', 'directLinks'], index, 'title', value))}{input('URL', link.href, value => arrayItem(['directory', 'directLinks'], index, 'href', value))}</div></article>)}
+      {form.directory.groups.map((directoryGroup, groupIndex) => <article key={`group-${groupIndex}`}><b>Accordion group {groupIndex + 1}</b><button type="button" onClick={() => remove(['directory', 'groups'], groupIndex)}>Remove group</button><div className="city-hub-edit-grid">{input('Group heading', directoryGroup.title, value => arrayItem(['directory', 'groups'], groupIndex, 'title', value))}</div><div className="city-hub-directory-nested">{directoryGroup.links.map((link, linkIndex) => <div className="city-hub-directory-nested-item" key={linkIndex}><b>Link {linkIndex + 1}</b><button type="button" onClick={() => remove(['directory', 'groups', groupIndex, 'links'], linkIndex)}>Remove link</button><div className="city-hub-edit-grid">{input('Link label', link.title, value => arrayItem(['directory', 'groups', groupIndex, 'links'], linkIndex, 'title', value))}{input('URL', link.href, value => arrayItem(['directory', 'groups', groupIndex, 'links'], linkIndex, 'href', value))}</div></div>)}<button type="button" onClick={() => add(['directory', 'groups', groupIndex, 'links'], { title: '', href: '' })}>+ Add link to this group</button></div></article>)}
+      {!form.directory.groups.length && !form.directory.directLinks.length && <p className="city-hub-directory-empty">Add direct links or create an accordion group with multiple links.</p>}
+    </div>, <div className="city-hub-directory-actions"><button type="button" onClick={() => add(['directory', 'directLinks'], { title: '', href: '' })}>+ Add direct link</button><button type="button" onClick={() => add(['directory', 'groups'], { title: '', links: [{ title: '', href: '' }] })}>+ Add accordion group</button></div>)}
     {group('Contact callout', <div className="city-hub-edit-grid">{input('Heading', form.cta.heading, value => update(['cta', 'heading'], value))}{input('Description', form.cta.description, value => update(['cta', 'description'], value), true)}{input('Button text', form.cta.buttonText, value => update(['cta', 'buttonText'], value))}{input('Button link', form.cta.buttonLink, value => update(['cta', 'buttonLink'], value))}</div>)}
     {renderItems('FAQs', ['faqs'], form.faqs, [['question', 'Question', true], ['answer', 'Answer', true]], { question: '', answer: '' })}</>}
     <div className="seo-wizard-footer"><button type="button" disabled={step === 0} onClick={() => setStep(value => Math.max(0, value - 1))}>← Previous</button><div><span>Step {step + 1} of {tabs.length}</span><button type="button" className="seo-primary" disabled={step === tabs.length - 1} onClick={() => setStep(value => Math.min(tabs.length - 1, value + 1))}>Next →</button></div></div>

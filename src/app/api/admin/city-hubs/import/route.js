@@ -27,7 +27,7 @@ export async function POST(request) {
     const city = cityMatch?.[1]?.trim() || 'Moradabad', data = blankCityHub({ name: city, slug: slugMatch?.[1]?.trim() || 'moradabad' });
     const splitPair = value => { const parts = value.split('|').map(part => part.trim()); return [parts[0] || '', parts.slice(1, -1).join(' | '), parts.at(-1) || '']; };
     const lines = rawText.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-    data.services = []; data.whyChooseUs.items = []; data.industries.items = []; data.directory.links = []; data.faqs = [];
+    data.services = []; data.whyChooseUs.items = []; data.industries.items = []; data.directory.links = []; data.directory.groups = []; data.directory.directLinks = []; data.faqs = [];
     let pendingQuestion = '';
     for (const line of lines) {
       const at = line.indexOf(':'); if (at < 0) continue;
@@ -54,7 +54,10 @@ export async function POST(request) {
       else if (key === 'INDUSTRIES HEADING') data.industries.heading = value;
       else if (key === 'INDUSTRY') { const parts = value.split('|').map(part => part.trim()); data.industries.items.push({ title: parts[0] || '', description: parts.slice(1).join(' | ') }); }
       else if (key === 'DIRECTORY HEADING') data.directory.heading = value;
-      else if (key === 'DIRECTORY LINK') { const parts = value.split('|').map(part => part.trim()); data.directory.links.push({ category: parts.length > 2 ? parts[0] : 'General / City / Blog', title: parts.length > 2 ? parts[1] : parts[0], href: parts.at(-1) || '' }); }
+      else if (key === 'DIRECTORY LINK') { const parts = value.split('|').map(part => part.trim()); const title = parts.length > 2 ? parts[0] : 'General / City / Blog'; const link = { title: parts.length > 2 ? parts[1] : parts[0], href: parts.at(-1) || '' }; let group = data.directory.groups.find(item => item.title === title); if (!group) { group = { title, links: [] }; data.directory.groups.push(group); } group.links.push(link); }
+      else if (key === 'DIRECT LINK') { const parts = value.split('|').map(part => part.trim()); data.directory.directLinks.push({ title: parts[0] || '', href: parts.at(-1) || '' }); }
+      else if (key === 'DIRECTORY GROUP') data.directory.groups.push({ title: value, links: [] });
+      else if (key === 'GROUP LINK') { const parts = value.split('|').map(part => part.trim()); const title = parts[0] || ''; let group = data.directory.groups.find(item => item.title === title); if (!group) { group = { title, links: [] }; data.directory.groups.push(group); } group.links.push({ title: parts[1] || '', href: parts.at(-1) || '' }); }
       else if (key === 'CTA HEADING') data.cta.heading = value;
       else if (key === 'CTA DESCRIPTION') data.cta.description = value;
       else if (key === 'CTA BUTTON') [data.cta.buttonText, , data.cta.buttonLink] = splitPair(value);

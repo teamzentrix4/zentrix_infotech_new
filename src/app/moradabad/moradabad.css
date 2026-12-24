@@ -469,6 +469,9 @@
 .moradabad-faq-answer[hidden] { display: none; }
 
 .moradabad-directory { padding: 48px 0 48px; border-top: 1px solid rgb(var(--border)); }
+.moradabad-directory-direct { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:54px; margin:0 0 9px; padding:14px 16px; border:1px solid rgb(var(--border)); border-radius:12px; color:rgb(var(--text-heading)); background:rgb(var(--card-bg)); text-decoration:none; transition:border-color .2s,color .2s,transform .2s; }
+.moradabad-directory-direct:hover { border-color:var(--moradabad-accent); color:var(--moradabad-accent); transform:translateY(-1px); }
+.moradabad-directory-direct span:last-child { color:var(--moradabad-accent); }
 .moradabad-reviews-strip {
   width: 100%;
   margin-top: 12px;

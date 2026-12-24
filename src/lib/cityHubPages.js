@@ -5,6 +5,29 @@ const text = (value, max = 12000) => typeof value === 'string' ? decodeEntities(
 const normalizeLoaded = value => typeof value === 'string' ? decodeEntities(value) : Array.isArray(value) ? value.map(normalizeLoaded) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, normalizeLoaded(item)])) : value;
 const list = (value, mapper, max = 60) => Array.isArray(value) ? value.slice(0, max).map(mapper) : [];
 const item = (value, fields) => Object.fromEntries(fields.map(([key, max]) => [key, text(value?.[key], max)]));
+function directoryContent(value) {
+  const groups = Array.isArray(value?.groups) ? value.groups : [];
+  const directLinks = Array.isArray(value?.directLinks) ? value.directLinks : [];
+  if (Array.isArray(value?.groups) || Array.isArray(value?.directLinks)) {
+    return {
+      groups: list(groups, group => ({ title: text(group?.title, 180), links: list(group?.links, link => item(link, [['title', 180], ['href', 500]]), 100) }), 60),
+      directLinks: list(directLinks, link => item(link, [['title', 180], ['href', 500]]), 100),
+    };
+  }
+  const grouped = new Map(), standalone = [];
+  for (const link of Array.isArray(value?.links) ? value.links : []) {
+    const normalized = item(link, [['category', 180], ['title', 180], ['href', 500]]);
+    if (!normalized.category) standalone.push({ title: normalized.title, href: normalized.href });
+    else {
+      if (!grouped.has(normalized.category)) grouped.set(normalized.category, []);
+      grouped.get(normalized.category).push({ title: normalized.title, href: normalized.href });
+    }
+  }
+  return {
+    groups: [...grouped].map(([title, links]) => ({ title, links })),
+    directLinks: standalone,
+  };
+}
 
 export function validateCityHub(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Invalid city hub content.');
@@ -17,7 +40,7 @@ export function validateCityHub(input) {
     services: list(input.services, value => item(value, [['title', 180], ['description', 2000], ['href', 500]]), 30),
     whyChooseUs: { ...item(input.whyChooseUs, [['kicker', 120], ['heading', 220], ['description', 3000]]), items: list(input.whyChooseUs?.items, value => item(value, [['title', 180], ['description', 2000]]), 30) },
     industries: { ...item(input.industries, [['kicker', 120], ['heading', 220], ['description', 3000]]), items: list(input.industries?.items, value => item(value, [['title', 180], ['description', 2000]]), 30) },
-    directory: { ...item(input.directory, [['kicker', 120], ['heading', 220], ['description', 3000]]), links: list(input.directory?.links, value => item(value, [['category', 180], ['title', 180], ['href', 500]]), 100) },
+    directory: { ...item(input.directory, [['kicker', 120], ['heading', 220], ['description', 3000]]), ...directoryContent(input.directory) },
     cta: item(input.cta, [['heading', 220], ['description', 3000], ['buttonText', 100], ['buttonLink', 500]]),
     faqs: list(input.faqs, value => item(value, [['question', 500], ['answer', 5000]]), 50),
   };
