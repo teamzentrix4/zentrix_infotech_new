@@ -23,6 +23,7 @@ export default function CityDirectory({ seed }) {
   const list = useServerList('/api/cities', { initial: { limit: 100, sortBy: 'id', sortOrder: 'asc', city: '', state: '' }, seed, syncUrl: true });
   const query = list.query.search, term = query.trim(), cities = list.data?.cities || [];
   const [selectedRegion, setSelectedRegion] = useState('');
+  const [selectedPopularCity, setSelectedPopularCity] = useState(null);
   const regions = useMemo(() => cities.reduce((result, city) => { const region = city.region || 'Other locations'; (result[region] ||= []).push(city); return result; }, {}), [cities]);
   const regionNames = Object.keys(regions).sort((a, b) => a.localeCompare(b));
   const popular = popularNames.map(name => cities.find(city => city.name.toLowerCase() === name.toLowerCase())).filter(Boolean).slice(0, 12);
@@ -42,7 +43,7 @@ export default function CityDirectory({ seed }) {
     <section className="cities-intro cities-wrap"><p>Find your city below to see how we support businesses with SEO, local SEO, Google Ads, social media and website development. We work online with clients across India and keep the process clear with regular updates.</p></section>
 
     <section className="cities-popular cities-wrap"><div className="cities-section-heading"><h2>Popular Cities</h2><p>The cities where businesses most often ask us for SEO and lead generation.</p></div>
-      {list.loading ? <div className="cities-loading">Loading city pages…</div> : list.error ? <div className="cities-empty" role="alert">{list.error}<button type="button" onClick={list.reload}>Retry</button></div> : <div className="cities-popular-grid">{(popular.length ? popular : cities.slice(0, 12)).map((city, index) => <Link className={`cities-popular-card ${index === 11 ? 'is-highlight' : ''}`} href={cityExploreHref(city)} key={city.id}><PinIcon/><strong>{city.name}</strong><span>{city.region}</span></Link>)}</div>}
+      {list.loading ? <div className="cities-loading">Loading city pages…</div> : list.error ? <div className="cities-empty" role="alert">{list.error}<button type="button" onClick={list.reload}>Retry</button></div> : <div className="cities-popular-grid">{(popular.length ? popular : cities.slice(0, 12)).map(city => <Link className={`cities-popular-card ${selectedPopularCity === city.id ? 'is-highlight' : ''}`} onClick={() => setSelectedPopularCity(city.id)} href={cityExploreHref(city)} key={city.id}><PinIcon/><strong>{city.name}</strong><span>{city.region}</span></Link>)}</div>}
     </section>
 
     <section className="cities-all"><div className="cities-wrap"><div className="cities-section-heading"><h2>All Cities by State</h2><p>Choose your state, then your city. Each page explains our services for businesses in that city.</p></div>
