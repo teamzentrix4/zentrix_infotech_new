@@ -3,7 +3,24 @@ const dates = { dateFrom: dateFilter('created_at'), dateTo: endDateFilter('creat
 const status = { allowed: ['draft','published','unpublished','other'], sql: p => `CASE ${p} WHEN 'unpublished' THEN status <> 'published' WHEN 'other' THEN status NOT IN ('draft','published') ELSE status = ${p} END` };
 const equal = column => ({ sql: p => `lower(COALESCE(${column},'')) = lower(${p})` });
 const citySource = `SELECT c.id,c.name,c.slug,c.description,c.image_url,c.visible,c.explore_slug,c.updated_at,(h.status='published') AS hub_published,
- CASE lower(c.name) WHEN 'moradabad' THEN 'Uttar Pradesh' WHEN 'noida' THEN 'Uttar Pradesh' WHEN 'bareilly' THEN 'Uttar Pradesh' WHEN 'delhi' THEN 'National Capital Territory' ELSE 'Service location' END AS region FROM city_cards c LEFT JOIN city_hub_pages h ON h.city_slug=c.slug`;
+ CASE lower(c.slug)
+  WHEN 'agra' THEN 'Uttar Pradesh' WHEN 'aligarh' THEN 'Uttar Pradesh' WHEN 'allahabad' THEN 'Uttar Pradesh' WHEN 'ghaziabad' THEN 'Uttar Pradesh' WHEN 'bareilly' THEN 'Uttar Pradesh' WHEN 'firozabad' THEN 'Uttar Pradesh' WHEN 'gorakhpur' THEN 'Uttar Pradesh' WHEN 'jhansi' THEN 'Uttar Pradesh' WHEN 'kanpur' THEN 'Uttar Pradesh' WHEN 'loni' THEN 'Uttar Pradesh' WHEN 'lucknow' THEN 'Uttar Pradesh' WHEN 'meerut' THEN 'Uttar Pradesh' WHEN 'moradabad' THEN 'Uttar Pradesh' WHEN 'noida' THEN 'Uttar Pradesh' WHEN 'saharanpur' THEN 'Uttar Pradesh' WHEN 'varanasi' THEN 'Uttar Pradesh'
+  WHEN 'vadodara' THEN 'Gujarat' WHEN 'surat' THEN 'Gujarat' WHEN 'rajkot' THEN 'Gujarat' WHEN 'jamnagar' THEN 'Gujarat' WHEN 'bhavnagar' THEN 'Gujarat' WHEN 'ahmedabad' THEN 'Gujarat'
+  WHEN 'ajmer' THEN 'Rajasthan' WHEN 'bikaner' THEN 'Rajasthan' WHEN 'jaipur' THEN 'Rajasthan' WHEN 'jodhpur' THEN 'Rajasthan' WHEN 'kota' THEN 'Rajasthan' WHEN 'udaipur' THEN 'Rajasthan'
+  WHEN 'ambattur' THEN 'Tamil Nadu' WHEN 'chennai' THEN 'Tamil Nadu' WHEN 'coimbatore' THEN 'Tamil Nadu' WHEN 'madurai' THEN 'Tamil Nadu' WHEN 'salem' THEN 'Tamil Nadu' WHEN 'tiruchirappalli' THEN 'Tamil Nadu' WHEN 'tirunelveli' THEN 'Tamil Nadu'
+  WHEN 'amravati' THEN 'Maharashtra' WHEN 'aurangabad' THEN 'Maharashtra' WHEN 'bhiwandi' THEN 'Maharashtra' WHEN 'jalgaon' THEN 'Maharashtra' WHEN 'kalyan-dombivli' THEN 'Maharashtra' WHEN 'kolhapur' THEN 'Maharashtra' WHEN 'malegaon' THEN 'Maharashtra' WHEN 'mira-bhayander' THEN 'Maharashtra' WHEN 'nagpur' THEN 'Maharashtra' WHEN 'nanded-waghala' THEN 'Maharashtra' WHEN 'nashik' THEN 'Maharashtra' WHEN 'navi-mumbai' THEN 'Maharashtra' WHEN 'pimpri-chinchwad' THEN 'Maharashtra' WHEN 'pune' THEN 'Maharashtra' WHEN 'sangli-miraj-kupwad' THEN 'Maharashtra' WHEN 'solapur' THEN 'Maharashtra' WHEN 'thane' THEN 'Maharashtra' WHEN 'ulhasnagar' THEN 'Maharashtra' WHEN 'vasai-virar' THEN 'Maharashtra'
+  WHEN 'amritsar' THEN 'Punjab' WHEN 'jalandhar' THEN 'Punjab' WHEN 'ludhiana' THEN 'Punjab'
+  WHEN 'asansol' THEN 'West Bengal' WHEN 'durgapur' THEN 'West Bengal' WHEN 'haora' THEN 'West Bengal' WHEN 'howrah' THEN 'West Bengal' WHEN 'kolkata' THEN 'West Bengal' WHEN 'maheshtala' THEN 'West Bengal' WHEN 'siliguri' THEN 'West Bengal'
+  WHEN 'bangalore' THEN 'Karnataka' WHEN 'bengaluru' THEN 'Karnataka' WHEN 'belgaum' THEN 'Karnataka' WHEN 'gulbarga' THEN 'Karnataka' WHEN 'hubli-and-dharwad' THEN 'Karnataka' WHEN 'mangalore' THEN 'Karnataka'
+  WHEN 'bhilai-nagar' THEN 'Chhattisgarh' WHEN 'raipur' THEN 'Chhattisgarh'
+  WHEN 'bhopal' THEN 'Madhya Pradesh' WHEN 'gwalior' THEN 'Madhya Pradesh' WHEN 'indore' THEN 'Madhya Pradesh' WHEN 'jabalpur' THEN 'Madhya Pradesh' WHEN 'ujjain' THEN 'Madhya Pradesh'
+  WHEN 'bhubaneswar' THEN 'Odisha' WHEN 'cuttack' THEN 'Odisha'
+  WHEN 'delhi' THEN 'Delhi' WHEN 'chandigarh' THEN 'Chandigarh'
+  WHEN 'dehradun' THEN 'Uttarakhand' WHEN 'dhanbad' THEN 'Jharkhand' WHEN 'jamshedpur' THEN 'Jharkhand' WHEN 'ranchi' THEN 'Jharkhand'
+  WHEN 'faridabad' THEN 'Haryana' WHEN 'gurgaon' THEN 'Haryana' WHEN 'guwahati' THEN 'Assam' WHEN 'hyderabad' THEN 'Telangana' WHEN 'warangal' THEN 'Telangana'
+  WHEN 'jammu' THEN 'Jammu and Kashmir' WHEN 'srinagar' THEN 'Jammu and Kashmir' WHEN 'kochi' THEN 'Kerala' WHEN 'thiruvananthapuram' THEN 'Kerala'
+  WHEN 'guntur' THEN 'Andhra Pradesh' WHEN 'nellore' THEN 'Andhra Pradesh' WHEN 'vijayawada' THEN 'Andhra Pradesh' WHEN 'visakhapatnam' THEN 'Andhra Pradesh' WHEN 'gaya' THEN 'Bihar' WHEN 'patna' THEN 'Bihar'
+  ELSE 'Other locations' END AS region FROM city_cards c LEFT JOIN city_hub_pages h ON h.city_slug=c.slug`;
 export function citiesList(params, admin = false, executor) {
  return queryList(params, { source: citySource + (admin ? '' : ' WHERE visible'), search: "name || ' ' || slug || ' ' || description || ' ' || region", defaultSort:'id', defaultOrder:'asc', limit:admin?20:12,
   sorts:{id:'id',name:'lower(name)',created_at:'id',updated_at:'updated_at'},

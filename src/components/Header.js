@@ -82,7 +82,6 @@ export default function Header() {
     { name: 'Products', href: '/products' },
     { name: 'Portfolio', href: '/projects' },
     { name: 'Blog', href: '/blog' },
-    { name: 'Cities', href: '/cities' },
     { name: 'About Us', href: '/about' },
   ];
 

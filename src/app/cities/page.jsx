@@ -11,6 +11,6 @@ export const metadata = {
 
 export default async function CitiesPage({ searchParams }) {
   let seed = null;
-  try { const {items,pagination}=await citiesList(new URLSearchParams(searchParams)); seed={cities:items,pagination}; } catch {}
+  try { const params = new URLSearchParams(searchParams); params.set('limit', '100'); const {items,pagination}=await citiesList(params); seed={cities:items,pagination}; } catch {}
   return <CityDirectory seed={seed} />;
 }
