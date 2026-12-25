@@ -77,8 +77,9 @@ export default function ClientLogosMarquee() {
                 <img
                   src={logo.src}
                   alt={logo.alt}
-                  className={`max-h-full max-w-full w-auto h-auto object-contain brightness-[0.35] opacity-80 hover:opacity-100 hover:brightness-[0.2] dark:brightness-100 dark:opacity-75 dark:hover:opacity-100 dark:hover:brightness-110 transition-[opacity,filter,transform] duration-300 ${logo.className || ''}`}
-                  loading="lazy"
+                  className={`max-h-full max-w-full w-auto h-auto object-contain brightness-[0.35] opacity-80 hover:opacity-100 hover:brightness-[0.2] dark:brightness-110 dark:opacity-100 dark:hover:opacity-100 dark:hover:brightness-110 transition-[opacity,filter,transform] duration-300 ${logo.className || ''}`}
+                  loading="eager"
+                  decoding="async"
                   style={{ imageRendering: '-webkit-optimize-contrast' }}
                 />
               </div>
@@ -93,8 +94,9 @@ export default function ClientLogosMarquee() {
                 <img
                   src={logo.src}
                   alt={logo.alt}
-                  className={`max-h-full max-w-full w-auto h-auto object-contain brightness-[0.35] opacity-80 hover:opacity-100 hover:brightness-[0.2] dark:brightness-100 dark:opacity-75 dark:hover:opacity-100 dark:hover:brightness-110 transition-[opacity,filter,transform] duration-300 ${logo.className || ''}`}
-                  loading="lazy"
+                  className={`max-h-full max-w-full w-auto h-auto object-contain brightness-[0.35] opacity-80 hover:opacity-100 hover:brightness-[0.2] dark:brightness-110 dark:opacity-100 dark:hover:opacity-100 dark:hover:brightness-110 transition-[opacity,filter,transform] duration-300 ${logo.className || ''}`}
+                  loading="eager"
+                  decoding="async"
                   style={{ imageRendering: '-webkit-optimize-contrast' }}
                 />
               </div>
