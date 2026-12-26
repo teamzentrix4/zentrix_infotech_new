@@ -125,7 +125,7 @@ function sectionsFrom(content) {
     const callout = tagMatches(chunk, 'h3')[0]?.text || tagMatches(chunk, 'h4')[0]?.text || '';
     const bullets = tagMatches(chunk, 'li').map(item => item.text).filter(Boolean).slice(0, 30);
     const body = paragraphs.join('\n\n').slice(0, 12000);
-    if (body || bullets.length || callout) sections.push({ heading: heading.text.slice(0, 200), layout: callout ? 'highlight' : 'standard', callout: callout.slice(0, 200), body, bullets });
+    if (body || bullets.length || callout) sections.push({ heading: heading.text.slice(0, 200), layout: 'standard', callout: callout.slice(0, 200), body, bullets });
   }
   if (!sections.length) {
     const body = tagMatches(content, 'p').map(item => item.text).filter(text => text.length > 20).join('\n\n').slice(0, 12000);

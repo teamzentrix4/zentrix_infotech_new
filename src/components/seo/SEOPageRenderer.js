@@ -54,14 +54,16 @@ export default function SEOPageRenderer({ page }) {
       const callout=isSeoTemplateLabel(s.callout)?'':s.callout;
       if(!heading&&!callout&&!s.bodyHtml?.trim()&&!s.body?.trim()&&!s.imageUrl&&!s.bullets?.some(Boolean))return null;
       const Heading=s.headingTag;const html=s.bodyHtml?sanitizeHtml(s.bodyHtml,{allowedTags:['p','br','h2','h3','h4','strong','b','em','i','u','s','strike','code','pre','ul','ol','li','a','blockquote','img','table','thead','tbody','tr','th','td'],allowedAttributes:{a:['href','title'],img:['src','alt']},allowedSchemes:['http','https','mailto'],allowProtocolRelative:false}):'';
-      const body=html?<div className="seo-rich-content" dangerouslySetInnerHTML={{__html:html}}/>:s.body?.split(/\n\s*\n/).map((v,j)=><p key={j}>{v}</p>);
+      const body=html?<div dangerouslySetInnerHTML={{__html:html}}/>:s.body?.split(/\n\s*\n/).map((v,j)=><p key={j}>{v}</p>);
       const extra=<>{s.imageUrl&&<img src={s.imageUrl} alt={s.imageAlt||''}/>} {s.bullets?.length>0&&<ul>{s.bullets.filter(Boolean).map((v,j)=><li key={j}>{v}</li>)}</ul>}</>;
       const highlighted = s.layoutType === 'highlight';
       const content = <>
         {heading && <Heading>{heading}</Heading>}
         {callout && callout.trim() !== heading?.trim() && <h3>{callout}</h3>}
-        {body}
-        {extra}
+        <div className="seo-rich-content">
+          {body}
+          {extra}
+        </div>
       </>;
       return <section key={i} className={highlighted ? 'seo-content-highlight' : ''}>
         {highlighted ? <div className="seo-highlight-box">{content}</div> : content}
